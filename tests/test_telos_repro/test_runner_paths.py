@@ -46,7 +46,7 @@ def test_single_plot_uses_configured_input_and_figure_roots(tmp_path: Path) -> N
         description="",
         plot_mode="mouse",
         default_args=["--root", "runs/mouse_cross_species_gencode"],
-        golden_figure_subdir="mouse_cross_species_gencode",
+        figure_subdir="mouse_cross_species_gencode",
     )
 
     argv = build_plot_argv(plot, repo_root, paths)

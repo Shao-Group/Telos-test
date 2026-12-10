@@ -1,0 +1,124 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+note: downloading inputenc.sty
+note: downloading fontenc.sty
+note: downloading t1lmr.fd
+note: downloading ec-lmr10.tfm
+note: downloading parskip.sty
+note: downloading etoolbox.sty
+note: downloading tocloft.sty
+note: downloading caption.sty
+note: downloading caption3.sty
+note: downloading ltcaption.sty
+note: downloading ts1cmr.fd
+note: downloading ec-lmr17.tfm
+note: downloading ec-lmr12.tfm
+note: downloading cmr12.tfm
+note: downloading cmmi12.tfm
+note: downloading ec-lmbx12.tfm
+note: downloading ec-lmbx10.tfm
+note: downloading t1lmtt.fd
+note: downloading ec-lmtt10.tfm
+note: downloading ec-lmri10.tfm
+warning: suppl.tex:320: Overfull \hbox (3.12085pt too wide) in alignment at lines 315--320
+warning: suppl.tex:326: Overfull \hbox (3.12085pt too wide) in alignment at lines 320--326
+warning: suppl.tex:330: Overfull \hbox (3.12085pt too wide) in alignment at lines 326--330
+warning: suppl.tex:333: Overfull \hbox (3.12085pt too wide) in alignment at lines 330--333
+warning: suppl.tex:350: Underfull \hbox (badness 10000) in paragraph at lines 349--350
+warning: suppl.tex:363: Underfull \hbox (badness 1297) in paragraph at lines 363--363
+warning: suppl.tex:376: Underfull \hbox (badness 10000) in paragraph at lines 376--376
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:395: Overfull \hbox (3.12085pt too wide) in alignment at lines 333--395
+warning: suppl.tex:412: Overfull \hbox (0.5108pt too wide) in alignment at lines 403--412
+warning: suppl.tex:418: Overfull \hbox (0.5108pt too wide) in alignment at lines 412--418
+warning: suppl.tex:422: Overfull \hbox (0.5108pt too wide) in alignment at lines 418--422
+warning: suppl.tex:425: Overfull \hbox (0.5108pt too wide) in alignment at lines 422--425
+note: downloading ec-lmr7.tfm
+note: downloading ec-lmr5.tfm
+warning: suppl.tex:451: Overfull \hbox (0.5108pt too wide) in alignment at lines 425--451
+note: Running BibTeX on suppl.aux ...
+note: downloading plain.bst
+note: Rerunning TeX because bibtex was run ...
+warning: suppl.tex:320: Overfull \hbox (3.12085pt too wide) in alignment at lines 315--320
+warning: suppl.tex:326: Overfull \hbox (3.12085pt too wide) in alignment at lines 320--326
+warning: suppl.tex:330: Overfull \hbox (3.12085pt too wide) in alignment at lines 326--330
+warning: suppl.tex:333: Overfull \hbox (3.12085pt too wide) in alignment at lines 330--333
+warning: suppl.tex:350: Underfull \hbox (badness 10000) in paragraph at lines 349--350
+warning: suppl.tex:363: Underfull \hbox (badness 1297) in paragraph at lines 363--363
+warning: suppl.tex:376: Underfull \hbox (badness 10000) in paragraph at lines 376--376
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:395: Overfull \hbox (3.12085pt too wide) in alignment at lines 333--395
+warning: suppl.tex:412: Overfull \hbox (0.5108pt too wide) in alignment at lines 403--412
+warning: suppl.tex:418: Overfull \hbox (0.5108pt too wide) in alignment at lines 412--418
+warning: suppl.tex:422: Overfull \hbox (0.5108pt too wide) in alignment at lines 418--422
+warning: suppl.tex:425: Overfull \hbox (0.5108pt too wide) in alignment at lines 422--425
+warning: suppl.tex:451: Overfull \hbox (0.5108pt too wide) in alignment at lines 425--451
+warning: suppl.bbl:7: 
+Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning:   you may need to load the `fontspec` package and use (e.g.) \setmainfont to
+warning:   choose a different font that covers the unrepresentable character(s)
+warning: suppl.bbl:20: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: suppl.bbl:30: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+note: Rerunning TeX because "suppl.aux" changed ...
+warning: suppl.tex:320: Overfull \hbox (3.12085pt too wide) in alignment at lines 315--320
+warning: suppl.tex:326: Overfull \hbox (3.12085pt too wide) in alignment at lines 320--326
+warning: suppl.tex:330: Overfull \hbox (3.12085pt too wide) in alignment at lines 326--330
+warning: suppl.tex:333: Overfull \hbox (3.12085pt too wide) in alignment at lines 330--333
+warning: suppl.tex:350: Underfull \hbox (badness 10000) in paragraph at lines 349--350
+warning: suppl.tex:363: Underfull \hbox (badness 1297) in paragraph at lines 363--363
+warning: suppl.tex:376: Underfull \hbox (badness 10000) in paragraph at lines 376--376
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:390: Underfull \hbox (badness 10000) in paragraph at lines 390--390
+warning: suppl.tex:395: Overfull \hbox (3.12085pt too wide) in alignment at lines 333--395
+warning: suppl.tex:412: Overfull \hbox (0.5108pt too wide) in alignment at lines 403--412
+warning: suppl.tex:418: Overfull \hbox (0.5108pt too wide) in alignment at lines 412--418
+warning: suppl.tex:422: Overfull \hbox (0.5108pt too wide) in alignment at lines 418--422
+warning: suppl.tex:425: Overfull \hbox (0.5108pt too wide) in alignment at lines 422--425
+warning: suppl.tex:451: Overfull \hbox (0.5108pt too wide) in alignment at lines 425--451
+warning: suppl.bbl:7: 
+Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning:   you may need to load the `fontspec` package and use (e.g.) \setmainfont to
+warning:   choose a different font that covers the unrepresentable character(s)
+warning: suppl.bbl:20: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: suppl.bbl:30: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: downloading lm-ec.enc
+note: downloading lmr17.pfb
+note: downloading lmr12.pfb
+note: downloading lmbx12.pfb
+note: downloading lmr10.pfb
+note: downloading lmtt10.pfb
+note: downloading lmbx10.pfb
+note: downloading lmri10.pfb
+note: downloading cmex10.pfb
+note: downloading lmr7.pfb
+note: downloading cmr7.pfb
+note: downloading cmmi7.pfb
+note: Writing `suppl.log` (20.6865234375 KiB)
+note: Writing `suppl.pdf` (337.404296875 KiB)
+note: Writing `suppl.blg` (185 B)
+note: Skipped writing 6 intermediate files (use --keep-intermediates to keep them)

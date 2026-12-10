@@ -1,0 +1,349 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main-diff.tex:296: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:327: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:387: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:400: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:444: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:464: Overfull \vbox (16.03769pt too high) has occurred while \output is active
+warning: main-diff.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:474: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:625: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:689: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:722: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:776: Underfull \hbox (badness 1024) in paragraph at lines 774--776
+warning: main-diff.tex:776: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:801: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:801: Overfull \vbox (47.96451pt too high) has occurred while \output is active
+warning: main-diff.tex:801: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:821: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:821: Overfull \vbox (48.78772pt too high) has occurred while \output is active
+warning: main-diff.tex:821: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:876: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:901: Underfull \hbox (badness 1009) in paragraph at lines 878--901
+warning: main-diff.tex:901: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1009: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1083: Underfull \hbox (badness 4156) in paragraph at lines 1069--1083
+warning: main-diff.tex:1083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1083: Overfull \vbox (56.59065pt too high) has occurred while \output is active
+warning: main-diff.tex:1083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1091: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1129: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1168: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1157--1168
+warning: main-diff.tex:1193: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1193: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1239: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1266: Underfull \hbox (badness 7944) in paragraph at lines 1246--1266
+warning: main-diff.tex:1270: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1287: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1282--1287
+warning: main-diff.tex:1317: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1317: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1320: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1358: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1371: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1365--1371
+warning: main-diff.tex:1424: Underfull \hbox (badness 10000) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \hbox (badness 1783) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \hbox (badness 1681) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1424: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1446: Underfull \hbox (badness 10000) in paragraph at lines 1429--1446
+warning: main-diff.tex:1446: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1471: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1517: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1555: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1579: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1645: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1690: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1726: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1769: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: main-diff.tex:1812: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1829: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1957: Underfull \hbox (badness 1308) in paragraph at lines 1839--1957
+warning: main-diff.tex:1957: Underfull \hbox (badness 3701) in paragraph at lines 1839--1957
+warning: main-diff.tex:1959: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1998: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2083: Underfull \hbox (badness 2173) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 10000) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 5741) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 1275) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 4518) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2110: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2174: Underfull \vbox (badness 10000) has occurred while \output is active
+note: Running BibTeX on main-diff.aux ...
+note: warnings were issued by BibTeX; use --print and/or --keep-logs for details.
+note: Rerunning TeX because bibtex was run ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main-diff.tex:296: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:327: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:387: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:400: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:444: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:464: Overfull \vbox (16.03769pt too high) has occurred while \output is active
+warning: main-diff.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:474: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:625: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:689: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:722: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:776: Underfull \hbox (badness 1024) in paragraph at lines 774--776
+warning: main-diff.tex:776: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:801: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:801: Overfull \vbox (47.96451pt too high) has occurred while \output is active
+warning: main-diff.tex:801: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:821: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:821: Overfull \vbox (48.78772pt too high) has occurred while \output is active
+warning: main-diff.tex:821: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:876: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:901: Underfull \hbox (badness 1009) in paragraph at lines 878--901
+warning: main-diff.tex:901: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1009: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1083: Underfull \hbox (badness 4156) in paragraph at lines 1069--1083
+warning: main-diff.tex:1083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1083: Overfull \vbox (56.59065pt too high) has occurred while \output is active
+warning: main-diff.tex:1083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1091: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1129: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1168: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1157--1168
+warning: main-diff.tex:1193: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1193: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1239: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1266: Underfull \hbox (badness 7944) in paragraph at lines 1246--1266
+warning: main-diff.tex:1270: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1287: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1282--1287
+warning: main-diff.tex:1317: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1317: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1320: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1358: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1371: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1365--1371
+warning: main-diff.tex:1424: Underfull \hbox (badness 10000) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \hbox (badness 1783) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \hbox (badness 1681) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1424: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1446: Underfull \hbox (badness 10000) in paragraph at lines 1429--1446
+warning: main-diff.tex:1446: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1471: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1517: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1555: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1579: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1645: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1690: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1726: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1769: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: main-diff.tex:1812: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1829: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1957: Underfull \hbox (badness 1308) in paragraph at lines 1839--1957
+warning: main-diff.tex:1957: Underfull \hbox (badness 3701) in paragraph at lines 1839--1957
+warning: main-diff.tex:1959: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1998: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2083: Underfull \hbox (badness 2173) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 10000) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 5741) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 1275) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 4518) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2110: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:24: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:71: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:127: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:147: Underfull \hbox (badness 1377) in paragraph at lines 143--147
+warning: main-diff.bbl:178: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:229: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:273: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:284: Underfull \hbox (badness 1205) in paragraph at lines 281--284
+warning: main-diff.bbl:314: Underfull \hbox (badness 5652) in paragraph at lines 311--314
+warning: main-diff.bbl:321: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2174: Underfull \vbox (badness 10000) has occurred while \output is active
+note: Rerunning TeX because "main-diff.aux" changed ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main-diff.tex:296: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:327: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:387: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:400: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:444: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:464: Overfull \vbox (16.36897pt too high) has occurred while \output is active
+warning: main-diff.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:474: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:625: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:689: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:722: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:776: Underfull \hbox (badness 1024) in paragraph at lines 774--776
+warning: main-diff.tex:776: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:801: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:801: Overfull \vbox (51.93863pt too high) has occurred while \output is active
+warning: main-diff.tex:801: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:821: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:821: Overfull \vbox (48.76794pt too high) has occurred while \output is active
+warning: main-diff.tex:821: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:876: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:901: Underfull \hbox (badness 1009) in paragraph at lines 878--901
+warning: main-diff.tex:901: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1009: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1083: Underfull \hbox (badness 4156) in paragraph at lines 1069--1083
+warning: main-diff.tex:1083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1083: Overfull \vbox (60.02306pt too high) has occurred while \output is active
+warning: main-diff.tex:1083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1091: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1129: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1168: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1157--1168
+warning: main-diff.tex:1193: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1193: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1239: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1266: Underfull \hbox (badness 7944) in paragraph at lines 1246--1266
+warning: main-diff.tex:1270: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1287: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1282--1287
+warning: main-diff.tex:1317: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1317: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1320: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1358: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1371: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1365--1371
+warning: main-diff.tex:1424: Underfull \hbox (badness 10000) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \hbox (badness 1783) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \hbox (badness 1681) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1424: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1446: Underfull \hbox (badness 10000) in paragraph at lines 1429--1446
+warning: main-diff.tex:1446: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1471: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1517: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1555: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1579: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1645: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1690: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1726: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1769: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: main-diff.tex:1812: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1814: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1957: Underfull \hbox (badness 1308) in paragraph at lines 1839--1957
+warning: main-diff.tex:1957: Underfull \hbox (badness 3701) in paragraph at lines 1839--1957
+warning: main-diff.tex:1957: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1997: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2053: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2083: Underfull \hbox (badness 2020) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 10000) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 5105) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 4120) in paragraph at lines 2053--2083
+warning: main-diff.tex:2109: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:18: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:65: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:121: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:147: Underfull \hbox (badness 1377) in paragraph at lines 143--147
+warning: main-diff.bbl:172: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:224: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:273: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:284: Underfull \hbox (badness 1205) in paragraph at lines 281--284
+warning: main-diff.bbl:314: Underfull \hbox (badness 5652) in paragraph at lines 311--314
+warning: main-diff.bbl:314: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2174: Underfull \vbox (badness 10000) has occurred while \output is active
+note: Rerunning TeX because "main-diff.aux" changed ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main-diff.tex:296: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:327: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:387: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:400: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:444: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:464: Overfull \vbox (16.36897pt too high) has occurred while \output is active
+warning: main-diff.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:474: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:625: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:689: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:722: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:776: Underfull \hbox (badness 1024) in paragraph at lines 774--776
+warning: main-diff.tex:776: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:801: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:801: Overfull \vbox (51.93863pt too high) has occurred while \output is active
+warning: main-diff.tex:801: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:821: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:821: Overfull \vbox (48.76794pt too high) has occurred while \output is active
+warning: main-diff.tex:821: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:876: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:901: Underfull \hbox (badness 1009) in paragraph at lines 878--901
+warning: main-diff.tex:901: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1009: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1083: Underfull \hbox (badness 4156) in paragraph at lines 1069--1083
+warning: main-diff.tex:1083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1083: Overfull \vbox (60.02306pt too high) has occurred while \output is active
+warning: main-diff.tex:1083: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1091: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1129: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1168: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1157--1168
+warning: main-diff.tex:1193: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1193: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1239: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1266: Underfull \hbox (badness 7944) in paragraph at lines 1246--1266
+warning: main-diff.tex:1270: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1287: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1282--1287
+warning: main-diff.tex:1317: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1317: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1320: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1358: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1371: Overfull \hbox (3.08203pt too wide) in paragraph at lines 1365--1371
+warning: main-diff.tex:1424: Underfull \hbox (badness 10000) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \hbox (badness 1783) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \hbox (badness 1681) in paragraph at lines 1403--1424
+warning: main-diff.tex:1424: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1424: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1446: Underfull \hbox (badness 10000) in paragraph at lines 1429--1446
+warning: main-diff.tex:1446: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1471: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1517: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1555: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1579: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1645: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1690: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1726: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1769: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: main-diff.tex:1812: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1814: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1957: Underfull \hbox (badness 1308) in paragraph at lines 1839--1957
+warning: main-diff.tex:1957: Underfull \hbox (badness 3701) in paragraph at lines 1839--1957
+warning: main-diff.tex:1957: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:1997: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2053: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2083: Underfull \hbox (badness 2020) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 10000) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 5105) in paragraph at lines 2053--2083
+warning: main-diff.tex:2083: Underfull \hbox (badness 4120) in paragraph at lines 2053--2083
+warning: main-diff.tex:2109: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:18: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:65: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:121: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:147: Underfull \hbox (badness 1377) in paragraph at lines 143--147
+warning: main-diff.bbl:172: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:224: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:273: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.bbl:284: Underfull \hbox (badness 1205) in paragraph at lines 281--284
+warning: main-diff.bbl:314: Underfull \hbox (badness 5652) in paragraph at lines 311--314
+warning: main-diff.bbl:314: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main-diff.tex:2174: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+warning: PDF file is tagged... Ignoring tags.
+warning: Object @figure.1 already defined.
+warning: Object @figure.2 already defined.
+warning: Object @figure.3 already defined.
+warning: Object @figure.4 already defined.
+warning: Object @figure.5 already defined.
+warning: Object @figure.6 already defined.
+warning: Object @figure.7 already defined.
+warning: Object @figure.8 already defined.
+warning: Object @figure.9 already defined.
+warning: Object @figure.10 already defined.
+warning: Object @figure.11 already defined.
+warning: Object @figure.12 already defined.
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: PDF file is tagged... Ignoring tags.
+warning: Object @figure.13 already defined.
+note: Writing `main-diff.pdf` (2.440265655517578 MiB)
+note: Writing `main-diff.blg` (1.5712890625 KiB)
+note: Writing `main-diff.log` (64.2607421875 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

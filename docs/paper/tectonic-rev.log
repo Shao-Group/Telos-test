@@ -1,0 +1,191 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main.tex:202: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:216: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:264: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:289: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:341: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:341: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:351: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:380: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:410: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:459: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:478: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:495: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:510: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:639: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:701: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:709: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:716: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:762: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:790: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:839: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:858: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:867: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:899: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:912: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:976: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:999: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1028: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1091: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1131: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1182: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1223: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: main.tex:1252: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1268: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1305: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1339: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1372: Underfull \hbox (badness 10000) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 3323) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 1502) in paragraph at lines 1367--1372
+warning: main.tex:1374: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1453: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1453: Underfull \vbox (badness 10000) has occurred while \output is active
+note: Running BibTeX on main.aux ...
+note: warnings were issued by BibTeX; use --print and/or --keep-logs for details.
+note: Rerunning TeX because bibtex was run ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main.tex:202: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:216: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:264: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:289: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:341: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:341: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:351: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:380: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:410: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:495: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:495: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:510: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:639: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:702: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:709: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:716: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:762: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:790: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:839: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:858: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:867: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:899: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:912: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:976: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:999: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1028: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1091: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1131: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1182: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1223: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: main.tex:1252: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1268: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1305: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1339: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1372: Underfull \hbox (badness 10000) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 3323) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 1502) in paragraph at lines 1367--1372
+warning: main.tex:1374: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:1: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:49: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:101: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:147: Underfull \hbox (badness 1377) in paragraph at lines 143--147
+warning: main.bbl:154: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:204: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:253: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:278: Underfull \hbox (badness 1205) in paragraph at lines 275--278
+warning: main.bbl:298: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:309: Underfull \hbox (badness 5652) in paragraph at lines 306--309
+warning: main.tex:1453: Underfull \vbox (badness 10000) has occurred while \output is active
+note: Rerunning TeX because "main.aux" changed ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main.tex:202: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:216: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:264: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:289: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:341: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:341: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:351: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:380: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:410: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:464: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:495: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:495: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:510: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:639: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:702: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:709: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:716: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:762: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:790: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:839: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:858: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:867: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:899: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:912: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:976: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:999: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1028: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1091: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1131: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1182: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1223: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: main.tex:1252: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1268: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1305: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1339: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:1372: Underfull \hbox (badness 10000) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 1975) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 1009) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 1270) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 5119) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 2856) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 2653) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 10000) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 5105) in paragraph at lines 1367--1372
+warning: main.tex:1372: Underfull \hbox (badness 1502) in paragraph at lines 1367--1372
+warning: main.tex:1374: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:1: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:49: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:101: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:147: Underfull \hbox (badness 1377) in paragraph at lines 143--147
+warning: main.bbl:154: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:204: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:253: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:278: Underfull \hbox (badness 1205) in paragraph at lines 275--278
+warning: main.bbl:298: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.bbl:309: Underfull \hbox (badness 5652) in paragraph at lines 306--309
+warning: main.tex:1453: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+warning: PDF file is tagged... Ignoring tags.
+warning: Object @figure.1 already defined.
+warning: Object @figure.2 already defined.
+warning: Object @figure.3 already defined.
+warning: Object @figure.4 already defined.
+warning: Object @figure.5 already defined.
+warning: Object @figure.6 already defined.
+warning: Object @figure.7 already defined.
+warning: Object @figure.8 already defined.
+warning: Object @figure.9 already defined.
+warning: Object @figure.10 already defined.
+warning: Object @figure.11 already defined.
+warning: Object @figure.12 already defined.
+warning: Trying to include PDF file with version (1.7), which is newer than current output PDF setting (1.5).
+warning: PDF file is tagged... Ignoring tags.
+warning: Object @figure.13 already defined.
+note: Writing `main.log` (27.96875 KiB)
+note: Writing `main.pdf` (2.1080541610717773 MiB)
+note: Writing `main.blg` (1.56640625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

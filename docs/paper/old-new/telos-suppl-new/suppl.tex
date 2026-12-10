@@ -1,0 +1,509 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Supplementary Materials                                          %%
+%% Boosting Transcript Assembly via Delineating Transcript Start    %%
+%% and End Sites                                                    %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt]{article}
+
+%%%% Standard Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathrsfs}
+\usepackage[table]{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\raggedbottom
+
+\title{Additional file 1\\[4pt]\large Supplementary information for\\
+``Telos improves transcript assembly by delineating transcript start and end sites''}
+\author{Irtesam Mahmud Khan \and Xiaofei Carl Zang \and Ange Teng \and
+Tasfia Zahin \and Mingfu Shao}
+\date{}
+
+\begin{document}
+
+\renewcommand{\contentsname}{List of Supplementary Notes}
+
+\captionsetup[figure]{name={\bf Fig.}}
+\captionsetup[table]{name={\bf Table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\listfigurename}{List of Supplementary Figures}
+\renewcommand{\listtablename}{List of Supplementary Tables}
+
+\def\lenx{0.6em}
+\def\leny{1.6em}
+\cftsetindents{subsection}{\lenx}{\leny}
+\cftsetindents{figure}{\lenx}{\leny}
+\cftsetindents{table}{\lenx}{\leny}
+
+\maketitle
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage\newpage
+
+%%======================================================================%%
+\section*{Supplementary Note~1: Datasets}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{1}Datasets}
+
+Table~\ref{tab:dataset-list} lists the datasets used to train and evaluate Telos, with their accession numbers, samples, and sequencing platforms.
+
+\begin{table}[h]
+\centering
+\caption[Datasets used for training and evaluation of Telos]{Datasets used for training and evaluation of Telos. Evaluation datasets include independent human cell-line transcriptomes, cross-species mouse transcriptomes, and primary human tissue samples spanning four sequencing technologies.}
+\label{tab:dataset-list}
+\begin{tabular}{p{2.1cm}llp{3cm}l}
+\toprule
+\textbf{Category} & \textbf{Dataset ID} & \textbf{Species} & \textbf{Sample} & \textbf{Platform} \\
+\midrule
+
+\multirow{4}{*}{Human-Train}
+& dRNA NA12878~\cite{Workman2019} & Human & NA12878  & ONT dRNA \\
+& ENCFF023EXJ & Human & WTC11  & ONT cDNA \\
+& ENCFF450VAU & Human & GM12878  & PacBio cDNA \\
+& SRR307903 & Human & BJ  & Illumina \\
+\midrule
+
+\multirow{18}{*}{Human-Test}
+& ENCFF771DIX & Human & WTC11  & ONT dRNA \\
+& ENCFF155CFF & Human & WTC11  & ONT dRNA \\
+& ERR6053059 & Human & HEK293T  & ONT dRNA \\
+& ERR6053079 & Human & K562  & ONT cDNA \\
+& cDNA NA12878~\cite{Workman2019} & Human & NA12878  & ONT cDNA \\
+& ENCFF263YFG & Human & WTC11  & ONT cDNA \\
+& ENCFF694DIE & Human & GM12878  & PacBio cDNA \\
+& ENCFF563QZR & Human & WTC11  & PacBio cDNA \\
+& ENCFF370NFS & Human & WTC11  & PacBio cDNA \\
+& SRR307911 & Human & H1-hESC  & Illumina \\
+& SRR545695 & Human & CD14+ cells & Illumina \\
+& SRR315334 & Human & HeLa-S3  & Illumina \\
+& SRR534307 & Human & MCF-7  & Illumina \\
+& SRR545723 & Human & HMEpC cells & Illumina \\
+& SRR315323 & Human & NHEK cells & Illumina \\
+& SRR534319 & Human & CD20+ cells & Illumina \\
+& SRR534291 & Human & IMR90  & Illumina \\
+& SRR387661 & Human & K562  & Illumina \\
+\midrule
+
+\multirow{4}{*}{Mouse-Test}
+& ENCFF683TBO & Mouse & F121-9  & ONT cDNA \\
+& ENCFF765AEC & Mouse & F121-9  & ONT dRNA \\
+& ENCFF874VSI & Mouse & F121-9  & PacBio cDNA \\
+& ENCSR982PLD & Mouse & F121-9  & Illumina \\
+\midrule
+
+\multirow{4}{*}{Tissue-Test}
+& SRR31255649 & Human & Kidney & ONT cDNA \\
+& SRR36400176 & Human & Brain & ONT dRNA \\
+& ENCFF185VYD & Human & Heart left ventricle & PacBio cDNA \\
+& ENCSR321PGV & Human & Lower leg skin & Illumina \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\clearpage\newpage
+
+%%======================================================================%%
+\section*{Supplementary Note~2: Per-dataset AuPR on the \textit{Human-Test} cohort}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{2}Per-dataset AuPR on the Human-Test cohort}
+
+Fig.~\ref{fig:gencode-bars} shows the per-dataset AuPR of Stage~I TSS and TES classification and of transcript-level scoring on the \textit{Human-Test} cohort, with GENCODE as the ground truth. The corresponding precision--recall curves are shown in the main text.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/figS1-gencode.pdf}
+    \caption[Per-dataset AuPR on the \textit{Human-Test} cohort]{Per-dataset AuPR on the \textit{Human-Test} cohort. The rows show the AuPR for TSS (top), TES (middle), and transcript (bottom) scoring on each dataset, grouped by sequencing technology, with models trained and evaluated on GENCODE. Blue bars show StringTie assemblies, and orange bars show IsoQuant (long reads) or Scallop2 (short reads) assemblies. For each assembler, the hatched bar shows the abundance-based baseline, and the light and dark solid bars show Telos-RF and Telos-XGB, respectively.}
+    \label{fig:gencode-bars}
+\end{figure}
+
+\clearpage\newpage
+
+%%======================================================================%%
+\section*{Supplementary Note~3: Robustness to the feature-extraction window size}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{3}Robustness to the feature-extraction window size}
+
+Stage~I features are extracted from a fixed-width window centered on each
+candidate site.
+To assess the sensitivity of Telos to this choice, we repeated training and
+evaluation while varying the half-window size from $\pm25$ to $\pm200$~nt
+(Fig.~\ref{fig:window_sweep}).
+Performance improves slightly from $\pm25$ to $\pm50$~nt and plateaus around
+$\pm100$~nt, with negligible gains for larger windows at the cost of
+substantially increased feature-extraction runtime.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/window_sweep.pdf}
+    \caption[Robustness of Telos to the feature-extraction window size]{Robustness of Telos to the feature-extraction window size. Each panel shows the AuPR on the \textit{Human-Test} cohort as the half-window size around each candidate site varies from $\pm25$ to $\pm200$~nt. Rows show TSS, TES, and transcript scoring, and columns show sequencing technologies (PacBio, ONT cDNA, ONT dRNA, and Illumina short reads). Grey triangles, orange circles, and blue squares show the abundance-based baseline, Telos-RF, and Telos-XGB, respectively.}
+    \label{fig:window_sweep}
+\end{figure}
+
+\clearpage\newpage
+
+%%======================================================================%%
+\section*{Supplementary Note~4: Feature importance for Stage~I models}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{4}Feature importance for Stage~I models}
+
+To characterize which signal categories drive Stage~I classification, we
+computed normalized feature importances for each combination of sequencing
+technology and site type. Figs.~\ref{fig:fi-rf}
+and~\ref{fig:fi-xgb} show the top-10 features for Telos-RF and Telos-XGB,
+respectively.
+
+For TSS prediction, the leading features captured read-start accumulation and
+the downstream rise in coverage that marks transcription initiation
+\cite{Workman2019,CalvoRoitberg2024}. In the Telos-XGB models,
+\texttt{coverage\_after} was the strongest feature for cDNA (normalized
+importance: 0.259) and dRNA (0.219), whereas
+\texttt{read\_start\_density} ranked first for PacBio (0.229).
+Related coverage-shift measures were also consistently informative.
+
+For TES prediction, the dominant features shifted to read-end density,
+upstream coverage, and soft clipping. \texttt{num\_clips} ranked first in the
+PacBio Telos-XGB model (0.268), second in the dRNA model (0.045), and 
+appeared among the top-ranked TES features in multiple long-read configurations. \texttt{softclip\_bias} provided
+complementary signal, particularly for PacBio and cDNA. Such clipping is
+expected when reads extend beyond the cleavage site or contain untemplated
+poly(A) sequence that does not align~\cite{Soneson2019,Workman2019}, and is
+consistent with mammalian polyadenylation-site context~\cite{Tian2005}. In dRNA data,
+\texttt{read\_end\_density} was the strongest feature (0.257), consistent
+with the protocol's $3'$-to-$5'$ sequencing direction and accurate capture of
+$3'$ termini~\cite{Workman2019}.
+
+Short-read models showed a distinct pattern. \texttt{strand\_ratio} was the
+strongest TSS feature for both Telos-RF (0.098) and Telos-XGB (0.205), while
+sequence-composition and $k$-mer features contributed proportionally more to
+TES prediction because short reads rarely span complete transcript termini.
+
+Across technologies and site types, Telos-RF and Telos-XGB prioritized the
+same feature classes. Together with their similar predictive performance and
+the robustness to context-window size
+(Fig.~\ref{fig:window_sweep}), this agreement indicates that
+Telos primarily uses biologically meaningful boundary signals rather than
+classifier-specific patterns.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/fi-rf.pdf}
+    \caption[Most important Stage~I features of Telos-RF]{Most important Stage~I features of Telos-RF. The bars show the mean normalized importance of the ten most important features for TSS (left) and TES (right) classification, for each sequencing technology (rows). Bar colors indicate the feature category: read alignment, soft clip, nucleotide composition, 3-mer statistics, or 3-mer counts.}
+    \label{fig:fi-rf}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/fi-xgb.pdf}
+    \caption[Most important Stage~I features of Telos-XGB]{Most important Stage~I features of Telos-XGB. Layout and colors are as in Fig.~\ref{fig:fi-rf}.}
+    \label{fig:fi-xgb}
+\end{figure}
+\clearpage\newpage
+
+%%======================================================================%%
+\section*{Supplementary Note~5: Cross-annotation evaluation}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{5}Cross-annotation evaluation}
+
+To assess whether Telos generalizes across reference annotations, we evaluated all six pairwise combinations of training and testing annotations among GENCODE, RefSeq, and Ensembl, with the annotation used for training differing from that used for evaluation. The GENCODE-trained, RefSeq-evaluated combination is reported in the main manuscript. The remaining five pairings are provided here (Figs.~\ref{fig:xanno-ensembl-gencode}--\ref{fig:xanno-refseq-ensembl}). Each figure shows StringTie and the alternative assembler (IsoQuant for long reads, Scallop2 for short reads) side by side for every test dataset.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/figS-xanno-ensembl_to_gencode.pdf}
+    \caption[Cross-annotation: Ensembl$\to$GENCODE]{Cross-annotation performance of Telos with models trained on Ensembl labels and evaluated against GENCODE. The rows show the AuPR for TSS (top), TES (middle), and transcript (bottom) scoring on each \textit{Human-Test} dataset, grouped by sequencing technology. Blue bars show StringTie assemblies, and orange bars show IsoQuant (long reads) or Scallop2 (short reads) assemblies. For each assembler, the hatched bar shows the abundance-based baseline, and the light and dark solid bars show Telos-RF and Telos-XGB, respectively.}
+    \label{fig:xanno-ensembl-gencode}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/figS-xanno-ensembl_to_refseq.pdf}
+    \caption[Cross-annotation: Ensembl$\to$RefSeq]{Cross-annotation performance of Telos with models trained on Ensembl labels and evaluated against RefSeq. The rows show the AuPR for TSS (top), TES (middle), and transcript (bottom) scoring on each \textit{Human-Test} dataset, grouped by sequencing technology. Colors and shading are as in Fig.~\ref{fig:xanno-ensembl-gencode}.}
+    \label{fig:xanno-ensembl-refseq}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/figS-xanno-gencode_to_ensembl.pdf}
+    \caption[Cross-annotation: GENCODE$\to$Ensembl]{Cross-annotation performance of Telos with models trained on GENCODE labels and evaluated against Ensembl. The rows show the AuPR for TSS (top), TES (middle), and transcript (bottom) scoring on each \textit{Human-Test} dataset, grouped by sequencing technology. Colors and shading are as in Fig.~\ref{fig:xanno-ensembl-gencode}.}
+    \label{fig:xanno-gencode-ensembl}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/figS-xanno-refseq_to_gencode.pdf}
+    \caption[Cross-annotation: RefSeq$\to$GENCODE]{Cross-annotation performance of Telos with models trained on RefSeq labels and evaluated against GENCODE. The rows show the AuPR for TSS (top), TES (middle), and transcript (bottom) scoring on each \textit{Human-Test} dataset, grouped by sequencing technology. Colors and shading are as in Fig.~\ref{fig:xanno-ensembl-gencode}.}
+    \label{fig:xanno-refseq-gencode}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{suppl-figures/figS-xanno-refseq_to_ensembl.pdf}
+    \caption[Cross-annotation: RefSeq$\to$Ensembl]{Cross-annotation performance of Telos with models trained on RefSeq labels and evaluated against Ensembl. The rows show the AuPR for TSS (top), TES (middle), and transcript (bottom) scoring on each \textit{Human-Test} dataset, grouped by sequencing technology. Colors and shading are as in Fig.~\ref{fig:xanno-ensembl-gencode}.}
+    \label{fig:xanno-refseq-ensembl}
+\end{figure}
+
+\clearpage\newpage
+
+%%======================================================================%%
+\section*{Supplementary Note~6: Exact commands for alignment, assembly, training, and evaluation}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{6}Exact commands for alignment, assembly, training, and evaluation}
+
+The commands below are those used to generate the results in the main text. They are implemented in the Snakemake workflow and experiment drivers of the reproduction repository (Telos-test), which also lists the tool versions. \texttt{\$T} is the number of threads.
+
+\textbf{Alignment} (minimap2 2.20, HISAT2 2.2.0, SAMtools 1.10).
+\begin{verbatim}
+# ONT cDNA
+minimap2 -ax splice -t $T genome.fa reads.fq | samtools sort --threads $T -o aln.bam -
+# ONT direct RNA
+minimap2 -ax splice -uf -k14 -t $T genome.fa reads.fq | samtools sort --threads $T -o aln.bam -
+# PacBio Iso-Seq
+minimap2 -ax splice:hq -t $T genome.fa reads.fq | samtools sort --threads $T -o aln.bam -
+# Illumina (paired-end)
+hisat2 -x genome_index -p $T -1 R1.fq -2 R2.fq --dta --rna-strandness RF \
+  | samtools sort --threads $T -o aln.bam -
+samtools index aln.bam
+\end{verbatim}
+
+
+\textbf{Assembly} (StringTie 3.0.3, IsoQuant 3.6.3, Scallop2 1.1.2). We use default parameters without supplying an annotation to the assemblers.
+\begin{verbatim}
+stringtie -p $T -L -o stringtie.gtf aln.bam                      # long reads (StringTie 3.0.3)
+stringtie -p $T -o stringtie.gtf aln.bam                         # short reads
+isoquant.py --threads $T --reference genome.fa --bam aln.bam \
+  --data_type nanopore -o isoquant_out                           # pacbio for PacBio
+scallop2 -i aln.bam -o scallop2.gtf                              # Scallop2 1.1.2
+\end{verbatim}
+For IsoQuant, the transcript models in \texttt{OUT.transcript\_models.gtf} are used, and the TPM values from \texttt{OUT.transcript\_model\_tpm.tsv} are written into the \texttt{cov} attribute of each transcript, so that the IsoQuant baseline ranks transcripts by TPM. StringTie and Scallop2 baselines rank transcripts by the coverage reported by the assembler.
+
+\textbf{Labels} (gffcompare 0.12.10). Each assembly is compared with the reference annotation. Transcripts with class code ``='' in the \texttt{.tmap} file are considered positives:
+\begin{verbatim}
+gffcompare -r annotation.gtf -o asm asm.gtf
+\end{verbatim}
+A candidate TSS or TES is labeled positive if it lies within $\pm50$~nt of an annotated TSS or TES.
+
+\textbf{Training and prediction} (Telos v2.0.0). One model is trained per sequencing technology on the \textit{Human-Train} dataset, with the StringTie and second-assembler assemblies pooled and chromosomes 1--10 used for training. A new sample is scored with
+\begin{verbatim}
+telos predict --bam aln.bam --gtf asm.gtf --model-dir models/ \
+  --config config.yaml --outdir out/ --backend both
+\end{verbatim}
+and the complete benchmark grid (training, prediction on every test dataset, and site- and transcript-level evaluation) is run with
+\begin{verbatim}
+telos-repro run cross_annotation_repro   # Telos-test; writes reports/benchmark_summary.csv
+\end{verbatim}
+
+\textbf{Site-level evaluation.} For each candidate TSS or TES on the evaluation chromosomes (all sequences except chromosomes 1--10), AuPR is the average precision (scikit-learn) of the Stage~I probabilities. The baseline scores each site by the mean abundance of the assembled transcripts that contribute it.
+
+\textbf{Transcript-level evaluation (post-filtering and precision--recall).}
+\begin{enumerate}
+\item The assembly and the reference annotation are both restricted to the evaluation chromosomes (\texttt{gtfformat filter-chrom}).
+\item The Telos transcript probability is written into the coverage attribute of each transcript (\texttt{gtfformat update-transcript-cov}) while the baseline keeps the assembler's coverage or TPM.
+\item The scored assembly is compared with the restricted reference using \texttt{gffcompare -r ref.gtf}.
+\item The score threshold is swept (\texttt{gtfcuff roc}). At each threshold, recall is the number of distinct reference transcripts matched with class code ``='' divided by the number of multi-exon reference transcripts, and precision is the matched count divided by the number of assembled transcripts above the threshold. AuPR is the area under the resulting curve.
+\end{enumerate}
+\texttt{gtfformat} and \texttt{gtfcuff} are from rnaseqtools (\url{https://github.com/Kingsford-Group/rnaseqtools}). We use equivalent python implementation in our reproduction repo.
+
+\clearpage\newpage
+
+%%======================================================================%%
+\section*{Supplementary Note~7: Features used by Telos and model hyperparameters}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{7}Features used by Telos and model hyperparameters}
+
+Table~\ref{tab:features} lists the site-level features used in Stage~I, Table~\ref{tab:hyperparams} the model hyperparameters, and Table~\ref{tab:transcript_features} the transcript-level features used in Stage~II.
+
+\begin{longtable}{p{0.13\textwidth}p{0.3\textwidth}p{0.50\textwidth}}
+    \caption{Summary of features for TSS/TES classification.} \\
+    \toprule
+    \textbf{Category} & \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endfirsthead
+    
+    \multicolumn{3}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+    \toprule
+    \textbf{Category} & \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endhead
+    
+    \midrule
+    \multicolumn{3}{r}{{Continued on next page}} \\
+    \endfoot
+    
+    \bottomrule
+    \endlastfoot
+    
+    \multirow{9}{*}{\shortstack{read\\ alignment}} 
+      & read\_start\_density & Density of read start positions around the site. \\
+      & read\_end\_density   & Density of read end positions around the site. \\
+      & mean\_mapq           & Average mapping quality of reads overlapping the site. \\
+      & std\_mapq            & Standard deviation of mapping qualities. \\
+      & strand\_ratio        & Ratio of forward vs. reverse strand reads. \\
+      & coverage\_before     & Average read coverage upstream of the site. \\
+      & coverage\_after      & Average read coverage downstream of the site. \\
+      & delta\_coverage      & Change in read coverage across the site. \\
+      & coverage\_sharpness & Max coverage change between adjacent bins (the feature window was split into smaller sized bins), normalized by local mean coverage. \\
+      & max\_coverage\_gradient & Maximum absolute difference in coverage between adjacent windows. \\
+      & local\_avg\_coverage & Mean coverage across the analyzed windows around the site.  \\
+      & coverage\_efficiency & Total reads overlapping the region divided by (coverage\_before + coverage\_after). \\
+      & coverage\_log\_ratio & log2(coverage\_after / coverage\_before), stabilized to avoid division by zero. \\
+      & coverage\_ratio & The ratio between coverage\_after and coverage\_before. \\
+      & 5'\_degradation\_score & Negative slope of read-start density across windows\\
+      & norm\_delta\_coverage & (coverage\_after - coverage\_before) / (coverage\_after + coverage\_before). \\
+      & norm\_read\_density & Number of read starts divided by coverage\_after (coverage-normalized density).\\
+      & nearest\_splice\_dist & Distance from site to nearest splice junction in the input assembly. \\
+      & read\_start\_clustering & Fraction of read starts within 5 bp of the site (clustering measure). \\
+      & read\_start\_coeff\_var & Variance of read starts divided by their mean position \\
+      & read\_start\_variance & Variance of read start positions near the site. \\
+      & up/down\_stream\_ratio & Read starts upstream of the site divided by starts downstream. \\ 
+      & weighted\_start\_density & Sum of 1/distance for read starts relative to the site. \\
+      
+    
+    \midrule
+    \multirow{6}{*}{\shortstack{soft-clip\\ statistic}} 
+      & start/end soft-clip mean, median, max, count & Summary statistics of soft-clip lengths at the 5$'$ and 3$'$ ends of reads. \\
+      & avg\_clip\_length          & Average length of soft clipping across reads. \\
+      & max\_clip\_length          & Maximum soft-clip length observed at the site. \\
+      & num\_clips                 & Number of clipped reads at the site. \\
+      & softclip\_bias             & Asymmetry of soft-clip distribution around the site. Defined as the fraction of soft-clipped reads in a tight window compared to the total reads in a wider (original) window. \\
+      & start\_entropy, end\_entropy & Sequence entropy of clipped bases at the 5$'$ and 3$'$ ends. \\
+      & softclip\_skewness & Skewness of the distribution of soft-clip lengths. \\
+      & softclip\_length\_var & Variance of soft-clip lengths. \\
+      & softclip\_sparsity & Total number of soft clips divided by total overlapping reads. \\
+    \midrule
+    \multirow{6}{*}{\shortstack{nucleotide\\ composition}} 
+      & gc\_content     & Fraction of G+C bases in the surrounding soft clipped sequences. \\
+      & purine\_ratio   & Fraction of purine bases (A+G) compared to all bases in the neighborhood soft clipped sequences. \\
+      & max\_polyA, max\_polyT, max\_polyG, max\_polyC & Longest homopolymer run of the corresponding bases. \\
+    \midrule
+    \multirow{9}{*}[2em]{\shortstack{ 3-mer\\ statistics}} 
+      & k3\_gc\_kmers\_ratio         & Ratio of GC-rich 3-mers to all 3-mers. \\
+      & k3\_gc\_rich\_kmers          & Count of GC-rich 3-mers. \\
+      & k3\_at\_rich\_kmers          & Count of AT-rich 3-mers. \\
+      & k3\_purine\_rich\_kmers      & Count of purine-rich (A/G) 3-mers. \\
+      & k3\_repeat\_kmers           & Count of repetitive 3-mers (e.g.\ AAA, TTT). \\
+      & k3\_unique\_kmers           & Number of unique 3-mers around the site. \\
+      & k3\_kmer\_diversity         & Diversity index of 3-mers. \\
+      & k3\_kmer\_entropy           & Shannon entropy of 3-mer distribution. \\
+      & k3\_most\_frequent\_ratio & Proportion of the most frequent 3-mer relative to all k-mers. \\
+    \midrule
+    \multirow{2}{*}{\shortstack{k-mer\\ counts}} 
+      & kmer\_AAA, kmer\_TTT, kmer\_TAA, kmer\_TAG, kmer\_TGA, kmer\_ATG, kmer\_GGG, kmer\_CCC, kmer\_CAG, kmer\_GAG, kmer\_CGC, kmer\_CCG, kmer\_GCC, kmer\_GCG, kmer\_GTG, kmer\_AAT  & \multirow{2}{*}{\shortstack{Counts of selected biologically\\ relevant 3-mers in soft clipped sequences.}} 
+      % \\
+      % & &
+    %\bottomrule
+    \label{tab:features}
+    \end{longtable}
+
+\clearpage
+
+\begin{table}[htbp]
+\centering
+\caption[Hyperparameter settings for Stage I and Stage II models]{Hyperparameter settings for the Stage~I (random forest, XGBoost) and
+Stage~II (LightGBM) models. Parameters not listed were left at their library
+defaults; a fixed random seed of $42$ was used throughout.}
+\label{tab:hyperparams}
+\begin{tabular}{lll}
+\toprule
+\textbf{Model} & \textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+\multirow{5}{*}{Random Forest (Stage~I)}
+  & \texttt{n\_estimators}   & 300 \\
+  & \texttt{max\_depth}      & None (unbounded) \\
+  & \texttt{max\_features}   & $\sqrt{p}$ \\
+  & \texttt{class\_weight}   & balanced\_subsample \\
+  & \texttt{criterion}       & gini (default) \\
+\midrule
+\multirow{7}{*}{XGBoost (Stage~I)}
+  & \texttt{n\_estimators}    & 300 \\
+  & \texttt{max\_depth}       & 6 \\
+  & \texttt{learning\_rate}   & 0.1 \\
+  & \texttt{subsample}        & 0.8 \\
+  & \texttt{colsample\_bytree}& 0.8 \\
+  & \texttt{reg\_lambda}      & 3 \\
+  & \texttt{reg\_alpha}       & 0.5 \\
+\midrule
+\multirow{12}{*}{LightGBM (Stage~II)}
+  & \texttt{n\_estimators}       & 300 \\
+  & \texttt{max\_depth}          & 6 \\
+  & \texttt{learning\_rate}      & 0.03 \\
+  & \texttt{num\_leaves}         & 15 \\
+  & \texttt{feature\_fraction}   & 0.7 \\
+  & \texttt{bagging\_fraction}   & 0.7 \\
+  & \texttt{bagging\_freq}       & 3 \\
+  & \texttt{reg\_alpha}          & 0.2 \\
+  & \texttt{reg\_lambda}         & 0.2 \\
+  & \texttt{min\_child\_samples} & 20 \\
+  & \texttt{min\_split\_gain}    & 0.01 \\
+  & \texttt{subsample\_for\_bin} & 200000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{longtable}{>{}p{0.3\textwidth}p{0.65\textwidth}}
+    %\begin{table}[!htb]
+    %\renewcommand{\arraystretch}{1.5}
+      \caption{Transcript-level feature descriptions}\\
+    %  \begin{tabular}{>{\small }p{0.35\linewidth} p{0.65\linewidth}}
+    %  \begin{tabular}{>{\ttfamily}p{0.25\linewidth} p{0.45\linewidth}}
+        \toprule
+        \textbf{Feature} & \textbf{Description} \\
+        \midrule
+        \endfirsthead
+    
+    \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+    \toprule
+    \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endhead
+    
+    \midrule
+    \multicolumn{2}{r}{{Continued on next page}} \\
+    \endfoot
+    
+    \bottomrule
+    \endlastfoot
+    
+        transcript\_length & Absolute distance between $tes\_pos$ and $tss\_pos$. \\
+        log\_transcript\_length & $\log(1+\text{transcript\_length})$; log-scaled length to reduce skew. \\
+        tss\_confidence & Confidence score for the TSS ($probability\_tss$). \\
+        tes\_confidence & Confidence score for the TES ($probability\_tes$). \\
+        min\_confidence & $\min(\text{tss\_confidence},\ \text{tes\_confidence})$; weakest boundary confidence. \\
+        confidence\_product & $\text{tss\_confidence} \times \text{tes\_confidence}$; joint boundary confidence. \\
+        exon\_density & $\text{exon\_count} / \text{transcript\_length}$ (length clipped $\ge 1$); exons per bp. \\
+        exon\_interaction & $\text{confidence\_product} \times \text{exon\_count}$; boundaries × exon count. \\
+        coverage\_per\_exon & $\text{coverage} / \text{exon\_count}$  coverage normalized by exon number. \\
+        avg\_exon\_length & $\text{total\_exon\_length} / \text{exon\_count}$  mean exon size. \\
+        exon\_length\_ratio & $\text{max\_exon\_length} / \text{min\_exon\_length}$ exon size heterogeneity. \\
+        coverage\_length\_ratio & $\text{coverage} / \text{transcript\_length}$  coverage per bp. \\
+        coverage\_interaction & $\text{confidence\_product} \times \text{coverage}$; boundaries × expression. \\
+        confidence\_sum & $\text{tss\_confidence} + \text{tes\_confidence}$; total boundary support. \\
+        confidence\_diff & $|\text{tss\_confidence} - \text{tes\_confidence}|$; boundary asymmetry. \\
+        terminal\_exon\_ratio & $\text{first\_exon\_length} / \text{last\_exon\_length}$  5' vs 3' terminal exon balance. \\
+        exon\_efficiency & $\text{mean\_exon\_length} / \text{transcript\_length}$ average exon size relative to transcript. \\
+        log\_coverage & $\log(1+\text{coverage})$\\
+        log\_total\_reads & $\log(1+\text{total\_reads})$  \\
+        exon\_length\_entropy & $\log\!\left(1+\frac{\text{max\_exon\_length}-\text{min\_exon\_length}}{\max(1,\ \text{mean\_exon\_length})}\right)$; proxy for exon length dispersion. \\
+        exon\_length\_skewness & $\frac{\text{max\_exon\_length}-\text{mean\_exon\_length}}{\max(1,\ \text{exon\_length\_std})}$; asymmetry of exon length distribution. 
+    %\bottomrule
+    %  \end{tabular}
+      \label{tab:transcript_features}
+    \end{longtable}
+
+\clearpage\newpage
+\bibliographystyle{plain}
+\bibliography{ref}
+
+\end{document}

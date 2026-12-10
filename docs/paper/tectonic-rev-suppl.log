@@ -1,0 +1,107 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+warning: suppl.tex:299: Overfull \hbox (28.99353pt too wide) in paragraph at lines 299--299
+warning: suppl.tex:301: Overfull \hbox (12.08939pt too wide) in paragraph at lines 300--301
+warning: suppl.tex:309: Overfull \hbox (28.99353pt too wide) in paragraph at lines 309--309
+warning: suppl.tex:309: Overfull \hbox (55.24345pt too wide) in paragraph at lines 309--309
+warning: suppl.tex:326: Overfull \hbox (7.99359pt too wide) in paragraph at lines 326--326
+warning: suppl.tex:333: Overfull \hbox (7.38405pt too wide) in paragraph at lines 332--333
+warning: suppl.tex:352: Overfull \hbox (3.12085pt too wide) in alignment at lines 347--352
+warning: suppl.tex:358: Overfull \hbox (3.12085pt too wide) in alignment at lines 352--358
+warning: suppl.tex:362: Overfull \hbox (3.12085pt too wide) in alignment at lines 358--362
+warning: suppl.tex:365: Overfull \hbox (3.12085pt too wide) in alignment at lines 362--365
+warning: suppl.tex:382: Underfull \hbox (badness 10000) in paragraph at lines 381--382
+warning: suppl.tex:395: Underfull \hbox (badness 1297) in paragraph at lines 395--395
+warning: suppl.tex:408: Underfull \hbox (badness 10000) in paragraph at lines 408--408
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:427: Overfull \hbox (3.12085pt too wide) in alignment at lines 365--427
+warning: suppl.tex:481: Overfull \hbox (0.5108pt too wide) in alignment at lines 472--481
+warning: suppl.tex:487: Overfull \hbox (0.5108pt too wide) in alignment at lines 481--487
+warning: suppl.tex:491: Overfull \hbox (0.5108pt too wide) in alignment at lines 487--491
+warning: suppl.tex:494: Overfull \hbox (0.5108pt too wide) in alignment at lines 491--494
+warning: suppl.tex:520: Overfull \hbox (0.5108pt too wide) in alignment at lines 494--520
+note: Running BibTeX on suppl.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: suppl.tex:299: Overfull \hbox (28.99353pt too wide) in paragraph at lines 299--299
+warning: suppl.tex:301: Overfull \hbox (12.08939pt too wide) in paragraph at lines 300--301
+warning: suppl.tex:309: Overfull \hbox (28.99353pt too wide) in paragraph at lines 309--309
+warning: suppl.tex:309: Overfull \hbox (55.24345pt too wide) in paragraph at lines 309--309
+warning: suppl.tex:326: Overfull \hbox (7.99359pt too wide) in paragraph at lines 326--326
+warning: suppl.tex:333: Overfull \hbox (7.38405pt too wide) in paragraph at lines 332--333
+warning: suppl.tex:352: Overfull \hbox (3.12085pt too wide) in alignment at lines 347--352
+warning: suppl.tex:358: Overfull \hbox (3.12085pt too wide) in alignment at lines 352--358
+warning: suppl.tex:362: Overfull \hbox (3.12085pt too wide) in alignment at lines 358--362
+warning: suppl.tex:365: Overfull \hbox (3.12085pt too wide) in alignment at lines 362--365
+warning: suppl.tex:382: Underfull \hbox (badness 10000) in paragraph at lines 381--382
+warning: suppl.tex:395: Underfull \hbox (badness 1297) in paragraph at lines 395--395
+warning: suppl.tex:408: Underfull \hbox (badness 10000) in paragraph at lines 408--408
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:427: Overfull \hbox (3.12085pt too wide) in alignment at lines 365--427
+warning: suppl.tex:481: Overfull \hbox (0.5108pt too wide) in alignment at lines 472--481
+warning: suppl.tex:487: Overfull \hbox (0.5108pt too wide) in alignment at lines 481--487
+warning: suppl.tex:491: Overfull \hbox (0.5108pt too wide) in alignment at lines 487--491
+warning: suppl.tex:494: Overfull \hbox (0.5108pt too wide) in alignment at lines 491--494
+warning: suppl.tex:520: Overfull \hbox (0.5108pt too wide) in alignment at lines 494--520
+warning: suppl.bbl:7: 
+Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning:   you may need to load the `fontspec` package and use (e.g.) \setmainfont to
+warning:   choose a different font that covers the unrepresentable character(s)
+warning: suppl.bbl:20: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: suppl.bbl:30: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+note: Rerunning TeX because "suppl.aux" changed ...
+warning: suppl.tex:299: Overfull \hbox (28.99353pt too wide) in paragraph at lines 299--299
+warning: suppl.tex:301: Overfull \hbox (12.08939pt too wide) in paragraph at lines 300--301
+warning: suppl.tex:309: Overfull \hbox (28.99353pt too wide) in paragraph at lines 309--309
+warning: suppl.tex:309: Overfull \hbox (55.24345pt too wide) in paragraph at lines 309--309
+warning: suppl.tex:326: Overfull \hbox (7.99359pt too wide) in paragraph at lines 326--326
+warning: suppl.tex:333: Overfull \hbox (7.38405pt too wide) in paragraph at lines 332--333
+warning: suppl.tex:352: Overfull \hbox (3.12085pt too wide) in alignment at lines 347--352
+warning: suppl.tex:358: Overfull \hbox (3.12085pt too wide) in alignment at lines 352--358
+warning: suppl.tex:362: Overfull \hbox (3.12085pt too wide) in alignment at lines 358--362
+warning: suppl.tex:365: Overfull \hbox (3.12085pt too wide) in alignment at lines 362--365
+warning: suppl.tex:382: Underfull \hbox (badness 10000) in paragraph at lines 381--382
+warning: suppl.tex:395: Underfull \hbox (badness 1297) in paragraph at lines 395--395
+warning: suppl.tex:408: Underfull \hbox (badness 10000) in paragraph at lines 408--408
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:422: Underfull \hbox (badness 10000) in paragraph at lines 422--422
+warning: suppl.tex:427: Overfull \hbox (3.12085pt too wide) in alignment at lines 365--427
+warning: suppl.tex:481: Overfull \hbox (0.5108pt too wide) in alignment at lines 472--481
+warning: suppl.tex:487: Overfull \hbox (0.5108pt too wide) in alignment at lines 481--487
+warning: suppl.tex:491: Overfull \hbox (0.5108pt too wide) in alignment at lines 487--491
+warning: suppl.tex:494: Overfull \hbox (0.5108pt too wide) in alignment at lines 491--494
+warning: suppl.tex:520: Overfull \hbox (0.5108pt too wide) in alignment at lines 494--520
+warning: suppl.bbl:7: 
+Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning:   you may need to load the `fontspec` package and use (e.g.) \setmainfont to
+warning:   choose a different font that covers the unrepresentable character(s)
+warning: suppl.bbl:20: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: suppl.bbl:30: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `suppl.pdf` (311.95703125 KiB)
+note: Writing `suppl.blg` (197 B)
+note: Writing `suppl.log` (22.134765625 KiB)
+note: Skipped writing 6 intermediate files (use --keep-intermediates to keep them)

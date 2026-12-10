@@ -108,7 +108,7 @@ the workflow writes:
 `genome/derived/<ref_id>/annotation.gffcompare.gtf`
 
 keeping only `transcript` and `exon` lines that have both `gene_id` and `transcript_id`
-(same logic as `scripts/legacy/run_all_fastq_bundles.sh` for RefSeq `*.gffcmp.gtf`). That file
+(the filter used for the RefSeq `*.gffcmp.gtf` references). That file
 is what gffcompare and `bundle_manifest.yaml` use.
 
 Note: older `genome/derived/*/annotation.filtered.gtf` from `genome_prepare.sh` is a

@@ -1,0 +1,3 @@
+Can't exec "kpsewhich": No such file or directory at /tmp/claude-6902058/-datadisk1-ixk5174-project-repo-Telos-test/fc20a8da-edef-4c33-be8e-1ac868acdd61/scratchpad/texenv/bin/latexdiff line 1210, <DATA> line 95841.
+Use of uninitialized value in string ne at /tmp/claude-6902058/-datadisk1-ixk5174-project-repo-Telos-test/fc20a8da-edef-4c33-be8e-1ac868acdd61/scratchpad/texenv/bin/latexdiff line 1210, <DATA> line 95841.
+WARNING: listings package not detected. Disabling mark-up in verbatim environments 

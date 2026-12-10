@@ -1,0 +1,390 @@
+Editor’s Comments:
+
+Dear Dr Shao,
+
+Your manuscript, "Boosting Transcript Assembly via Delineating Transcript Start and End Sites", has now been assessed. Please accept my apologies for the delay in replying to you about it. It has now been seen by two referees and their comments are accessible from the link below. 
+
+As you will see, the reports are broadly favorable, so we are interested in publishing the manuscript, but we feel that the issues raised must be addressed in full, in the form of a revised manuscript, before we make a firm commitment to publication. In particular, Referee 1 has requested that you need to provide the correct methodological details to make sure the tool is working. Referee 1 has also raised the concern that the claim that Telos outperforms existing approaches is not supported. Referee 2 has raised the concern about the insufficient explanation of model architecture and input features, incomplete annotation details and risk of overfitting to a specific reference annotation, “annotation-agnostic” claims, and limited evidence of generalizability beyond human cell line data. 
+
+When revising your manuscript, please ensure that all the points raised by all referees are addressed. 
+
+We are considering your manuscript as a 'Methodology' article. This is our format for publishing articles that describe a methodological innovation that is a significant advance over published methods and likely to be of broad utility, but that do not provide significant biological insights. When revising the manuscript, please ensure the manuscript conforms to our style for Methods articles (see https://link.springer.com/journal/13059/submission-guidelines/methodology); specifically, the abstract should be under 100 words. 
+
+Please note that if we decide to publish your manuscript we will require that the source code is made publicly available under an open source license compliant with Open Source Initiative, with the license clearly stated in the manuscript. The source code should be deposited in a public repository, such as for instance github, with the accession links included in the manuscript. We also ask that the version of source code used in the manuscript is deposited in a DOI-assigning repository, such as zenodo, with the link also included. All this information should be listed in a separate Availability of Data and Materials section of the manuscript. 
+
+When making edits to any of the following sections in the manuscript text, we ask that you also update these sections on the submission platform itself: Title, Abstract, Availability of Data and Materials, Acknowledgements, Competing Interests, Author contributions. 
+
+If you are able to fully address these points, we would encourage you to submit a revised manuscript to Genome Biology. Please find more detailed instructions below. 
+
+We hope to receive your revised manuscript within the next six weeks or so. Please contact us and include your submission ID, if the delay is likely to be longer than six weeks, or if you have any problems or questions. 
+
+We look forward to receiving your revised manuscript. 
+
+Kind regards,
+
+Kin Fai Au, Guest Editor
+Wenjing She, Senior Editor
+Genome Biology
+Support contact: genomebiologyeditorial@springernature.com
+Submission ID: 1d2d0366-779d-4618-8dcb-8b19b262e9b7
+
+
+
+
+Reviewer 1
+
+General comments
+
+The paper “Boosting Transcript Assembly via Delineating Transcript Start and End Sites”
+presents a new machine-learning-based approach for examining correctness of transcript start
+and end sites and ranking predicted transcript models using various RNA-Seq data. While
+multiple tools address the problem of genome-based transcript assembly, most of them focus on
+detecting intron chains. A new algorithm for correcting TSS/TES positions can be a valuable
+addition to the scientific community.
+I was able to easily download and install the tool. However, it was quite complicated to run it
+(see below). For me, usability is one of the most important aspects in publishing scientific
+software. Without being able to actually test the tool, I am not able to fully examine the value of
+the submitted manuscript.
+Furthermore, I have substantial concerns regarding the methodology being used and its novelty
+overall. Below I provide several questions and comments that in my opinion may improve the
+manuscript and the tool itself.
+
+
+Major comments
+
+1. When running Telos, I encountered the following error during step 2:
+
+
+
+
+I eventually found kmer_embeddings in the Telos-test repository and ran step 2. Further,
+got this error at step 3 (possibly due to the fact that 0 TSS candidates were extracted at
+step 2):
+
+I switched to a larger dataset, where I encountered another issue at a later step (#4). The
+README suggests running src/train_all.py, which cannot be found in any of the
+repositories.
+I also tried running other scripts, and src/train_model.py seems to be the one that was
+assumed in the README. Unfortunately, it also failed with the following error:
+
+
+
+I then ran all the steps on my local machine and it finally worked. However, neither the
+README nor the help messages give any guidance on which files should be used for
+which parameters at steps 5 and 6. I relied purely on my guesses and eventually it
+worked.
+I recommend the authors to fix listed issues, test their tool on a clean system and rework
+the README. The current version is barely usable.
+
+
+Response: TODO. 
+
+
+
+
+2. The output folder contains a lot of files. Although the folder structure is described in the
+README, the exact meaning of each file is not entirely clear. The authors state “We
+present Telos, a two-stage machine learning framework for precise detection of TSSs
+and TESs and for transcript ranking”. Hence, I expect the final result to be either a GTF
+file with updated TES and TSS positions - something that can be used to compare with
+the initial GTF and assess the performance. I was not able to detect such a GTF. The
+updated_cov folder contained several GTFs, but they only contained partial annotations
+with transcripts presumably used for training and validation.
+In the manuscript the authors also state “The output is a ranked list of assembled
+transcripts with confidence scores that can be used independently or as input to
+downstream analyses such as differential isoform usage, gene model refinement, or
+expression filtering”. However, I was not able to locate such a list in the output directory
+as well. Moreover, it is not clear now that such a list can be used for differential
+expression and model refinement.
+Either something is missing from the output, or I completely misunderstand the purpose
+of the designed software.
+Response: TODO.
+
+
+
+
+3. Running Telos requires 7 separate steps (including running gffcompare). Is there any
+particular reason why this was not organised as a single pipeline in Python or Nextflow?
+
+Response: TODO.
+
+
+
+
+
+
+4. The authors state “This enables Telos to generalize beyond known annotations,
+effectively identifying novel TSSs/TESs and facilitating its use across diverse or newly
+sequenced organisms”. I understand the reference annotation is used for training only.
+However, as Telos requires the reference GTF and gffcompare mapping between
+reference and known annotation to be provided as input, how can a user exploit it for
+newly sequenced organisms without established reference annotation?
+Response: 
+
+
+
+5. The manuscript states: “In all methods, ground-truth are again defined using the
+annotation, where we labeled transcripts as true if they matched a known isoform in the
+annotation and false otherwise.”. As a consequence, every novel transcript produced by
+an assembler is labeled as false in both training and evaluation. This includes novel
+TSS/TES positions for known intron chains, as well as novel isoforms even if they are
+well supported by sequencing data.
+This setup effectively discourages discovery of novel isoforms, which is a central goal of
+the assemblers (StringTie, IsoQuant) used as input to Telos. It also assumes that the
+reference annotation is complete for all datasets, which is generally not the case,
+especially for long-read transcriptomics. Because all novel structures are treated as
+negatives, the classifier is trained to suppress novelty, and the subsequent evaluation (also
+based entirely on the reference annotation, albeit a different part) will naturally favor
+such behavior. Thus, it is expected that the developed ranking approach yields good
+results in such evaluation.
+
+Response: We plan to add novel isoforms ( isoforms supported by multiple assemblers ) to our set of ground truths. Train on annotation only data and test on annotation with novel isoforms or do both training and testing on annotation+novel.
+
+
+
+6. The authors claim that “... Telos consistently outperforms baseline approaches across a
+variety of sequencing datasets” supported by PR curves and barplots. However, the
+comparison is essentially between Telos (a learned multi-feature ranking) and a baseline
+that ranks transcripts solely by coverage. Under this setup, the demonstrated
+improvement essentially reduces to showing that a multi-feature ML ranking outperforms
+a single-feature coverage-based ranking, which is expected and does not necessarily
+demonstrate superiority over current best practices.
+Finally, as tested assemblers do not perform ranking by themselves, I am entirely sure
+that it is correct to claim that Telos outperforms existing approaches.
+With respect to the above statements, I also encourage the authors to improve the
+manuscript clarity, so it would be transparent, what exactly is being evaluated.
+
+Response: Ranking transcripts by abundance is a well-established practice. Our methods improve the current common practice by adding a filtration at the end of it.
+
+
+
+Minor comments
+1. As mentioned above, the user manual can be substantially improved. For example, it
+would benefit from, for example:
+a. A more detailed output description;
+b. Input requirements (e.g. BAM file has to be sorted and indexed);
+c. Detailed description of parameters for every step.
+Response: TODO.
+
+
+
+
+2. Overall, the installation process requires several separate steps. I believe it can be
+simplified as well, e.g. using conda.
+Response: TODO.
+
+
+
+3. Telos outputs a lot of information to the log during the run, most of which seems to be
+irrelevant for the user.
+Response: TODO. Multiple levels of verbosity.
+
+
+4. The authors upload all their code for testing Telos in a separate repository. However,
+some of these scripts contain local paths, which complicates their usage. Moreover, as the
+authors provide no intermediate files, reproducing paper results would require running
+third-party tools on raw data. Providing at least one small / medium-sized working
+dataset with intermediate GTF and BAM files would be nice.
+Response: TODO.
+
+
+
+
+
+
+Reviewer 2
+Khan et al. present Telos, a machine learning framework for distinguishing transcript start/end sites (TSS/TES) using read alignment-derived features. The authors demonstrate that their method can accurately detect TSS/TES matching a reference annotation, given a set of candidate TSS/TES identified by a transcript assembler. They also demonstrate that Telos can score individual transcripts while incorporating its assessment of their TSS/TES, which has the potential to remove false positive transcripts assembled from noisy RNA-seq data.
+
+Telos is a novel method that incorporates an extensive list of engineered features that do not explicitly rely on a reference annotation or genomic coordinates during prediction. The authors show that Telos improves TSS/TES accuracy across various types of RNA-seq datasets, both long and short read, which in turn enables accurate post-assembly transcript filtering. This work addresses a gap in methods specifically designed for TSS/TES refinement, and the authors have demonstrated that machine learning techniques can be useful in this domain. This is a commendable contribution to the ongoing challenge of transcriptome identification from RNA-seq data. I thank the authors for their work.
+
+However, there are a few comments that need to be addressed for this work to be published. These comments will ensure that Telos is described accurately, reaching its appropriate audience with correct expectations as to what the model is capable of.
+
+Major comments
+
+1. Insufficient explanation of model architecture and input features
+
+1.1 Missing feature importance analysis
+
+The authors provide a comprehensive list of features used to train their Stage I (TSS and TES scoring) and Stage II (transcript scoring) models in Appendices A and B. Appendix A alone contains more than 40 features, yet the authors do not sufficiently explain how each of these features contributes to model prediction. Currently, feature descriptions appear in only two places:
+
+[Discussion; p.22] "Previous studies have shown that soft-clipping patterns are found in transcript start/end sites in ONT reads… Our analysis of feature importance also validates this phenomenon, as multiple soft clip-derived features are consistently considered one of the top-ranked features by the Random Forest model."
+
+[Methods; p.25] "These features are designed to capture local patterns of read density, coverage shifts… all of which are informative for TSS/TES classification."
+
+The authors imply in the Discussion that they have conducted a feature importance analysis, noting that soft clip-derived features are informative. However, the text is missing description of this analysis and its results, leaving the trained model largely uninterpretable.
+Understanding which features are most informative to model predictions is a warranted exercise. Feature importance analysis can reveal potential failure modes; if high-importance features are compromised by noise under specific conditions, library preparations, or sequencing platforms, model performance may suffer. Analyzing individual feature importance increases model transparency and interpretability, which would strengthen the appeal of the model to the audience and enable proactive investigation of model vulnerabilities.
+
+The authors should conduct and report a systematic feature importance analysis. Ablation studies, where individual features or feature groups are removed to assess performance changes, would be appropriate. Alternative techniques, comparable to an ablation study, are also acceptable.
+Response: We thank the reviewer for his insights. We conducted feature importance analysis and the results are presented at Supplementary Figure X.
+
+
+
+
+1.2 Missing hyperparameter details and justification
+
+The authors omit exact parameter details for their Stage I and Stage II classifiers, including model depth, number of estimators, and learning rate during training. Additionally, the justification for various engineering decisions is absent. Most notably, the choice of the 100-nucleotide window size used when deriving features from read alignments.
+
+Window size has been shown to affect splice site prediction accuracy in previous work, with some studies suggesting that longer windows improve performance1. The authors should explain whether and how model performance is influenced by these hyperparameters.
+
+The authors must provide sufficient technical details, either in the main text or supplementary materials, to demonstrate that their model is a reliable and reproducible tool for transcript identification. This should include a sensitivity analysis for key hyperparameters.
+
+
+Response: We want to run all the experiments for different hyper parameter settings. 
+
+
+
+2. Incomplete annotation details and risk of overfitting to a specific reference annotation
+
+2.1 Ambiguous description of which reference annotation was used for labeling
+
+The authors state:
+
+[Methods; p.26] "For long-reads datasets (ONT-cDNA, ONT direct RNA, and PacBio), we experiment with GENCODE annotations aligned to the GRCh38 reference genome. For short-reads data, we use Ensembl gene annotations as labeling, also aligned to GRCh38."
+This description is confusing and ambiguous. First, unless I am misunderstanding the experimental setup, the authors are consistently using human cell line samples, meaning the same annotation could be used for both long- and short-read data. The authors should clarify why GENCODE is used for long-read data while Ensembl is used for short-read data.
+Second, the authors omit version details of the annotations used. Gene annotations are regularly updated, with genes and isoforms changing across versions. The authors must clearly state which version of GENCODE/Ensembl was used for both training and testing to ensure reproducibility. This information should appear early in the Results section as well as in the Methods.
+Response: We train different models for different annotations and test across annotations.
+
+
+
+
+
+
+2.2 Potential overfitting to a reference annotation
+
+A more significant concern is that the authors rely on only one annotation source for labeling. While GENCODE/Ensembl is widely accepted, RefSeq and CHESS are also established sources. The literature notes that these sources often disagree due to differences in datasets, annotation pipelines, and curation criteria. These differences can introduce non-biological biases stemming from philosophical differences in annotation approaches. The authors acknowledge this limitation:
+
+[Discussion; p.21] "Telos can be improved in several ways. First, Telos currently relies on curated annotations (e.g., RefSeq, GENCODE, Ensembl) to label training data, which may omit biologically valid but unannotated."
+
+I appreciate the authors' awareness of this limitation. However, it remains both possible and warranted for the authors to go beyond using GENCODE alone as ground truth.
+
+The authors should either (1) examine the impact of using a different annotation (e.g., RefSeq) for establishing ground truth during testing or (2) incorporate multiple annotation sources to construct a ground truth that more closely approximates the true biological set of TSS, TES, and transcripts. The first suggestion is simple. The authors can keep the Telos model as is (i.e., trained using GENCODE), but the testing would need to be done using a RefSeq annotation. This would prevent the model performance from being inflated due to it learning annotation-specific biases. The second suggestion is slightly more involved. The authors can take the intersection or union of available annotations for GRCh38 to construct a more comprehensive ground truth. The authors should also consider gene/transcript support level information, particularly whether entries are automated or have strong experimental support.
+
+Without such measures, the published model may be overfit to annotation-specific biases yet the benchmarks would not be able to catch that. Since the model is claimed to classify correct TSS/TES sites, these biases could be misinterpreted and propagated as real biological signals, potentially misleading users.
+
+
+Response: We train different models for different annotations and test across annotations. We can also take the union of them and test on same split. 
+
+
+
+
+
+2.3 Clarification needed on “annotation-agnostic” claims
+
+The authors state:
+
+[Introduction; p.5] "While Telos is trained using genome annotations as ground truth, it does not rely on annotations or genomic coordinates during prediction. This enables Telos to generalize beyond known annotations…"
+
+The phrase "annotation-agnostic" and related claims about generalizing beyond known annotations may be misleading to readers. While it is true that the model does not perform coordinate lookup during prediction, the training labels are derived entirely from annotations. As a result, the model's definition of a "correct" TSS/TES is inherently shaped by the annotation used for training.
+
+This is a known limitation of supervised learning approaches that rely on reference annotations as ground truth; the model may only learn to recognize patterns associated with annotated sites, which may not fully capture the diversity of true biological TSS/TES. As mentioned in the previous point, this also poses the danger that the model may learn annotation-specific biases. While this limitation is shared across many methods in the field and does not prevent Telos from being useful, the current phrasing overstates the model's independence from annotations and may create unrealistic expectations about generalizability to novel or unannotated transcripts.
+
+The authors should revise or remove the term "annotation-agnostic" and temper claims about generalizing beyond known annotations. A more precise description might emphasize that the model learns alignment-derived features associated with annotated TSS/TES sites, rather than implying independence from annotation biases.
+
+
+Response: We remove the claim. 
+
+
+
+3. Limited evidence of generalizability beyond human cell line data
+
+3.1 Concerns about cell line-specific characteristics
+
+The authors have trained and tested Telos solely on human cell line RNA-seq data. Cell lines exhibit transcriptomic landscapes that differ from primary tissue RNA-seq data (e.g., GTEx) in several ways. One concern is that cell lines may lose low-abundance, tissue-specific isoforms that are typically challenging for transcript structure identification. Cell line samples may contain predominantly constitutively expressed isoforms that are well-represented in annotations and have sufficient read coverage, making the problem artificially easier and evaluation metrics appear optimistic. The authors should either evaluate the trained model on primary tissue RNA-seq data or explicitly state that the model has not been verified on non-cell line data and thus may underperform in such contexts.
+Response: We want to test on some tissue data as well. 
+
+
+
+
+3.2 Missing information on cross-species generalizability
+
+The authors omit information on how generalizable the trained model is to organisms other than human. They should either evaluate performance on a different model organism such as Drosophila melanogaster or Mus musculus, or explicitly state that the model has been validated only on human data and may require retraining for other species.
+Response: TODO: Train on human and test on mouse data. 
+
+
+Minor comments
+
+1. Figures do not appear in the order they are cited in the main text. For example, Figure 9 is mentioned in the Introduction (p.4), where a general claim about the status quo would suffice rather than a strong claim about tool performance.
+Response: 
+
+
+2. The authors write in the Introduction that:
+
+[Introduction; p.4] "Some of the tools also rely on reference annotation, which is not readily available for novel isoforms and for new organisms."
+
+It is unclear how Telos resolves this limitation. As noted in Major Comment #2, Telos is also trained using a reference annotation, and the authors do not demonstrate that the model generalizes to novel isoforms or new organisms. Unless I am mistaken, this sentence should be deleted or revised, as it implies that the work addresses this limitation.
+Response: Those methods need annotations for inference which Telos does not. 
+
+
+
+
+
+
+3. For Figure 2, an arrow should be added between the "Reads alignment" box and "TES features: {f(ss)}…" since the Stage I model uses features derived from read alignment BAM files.
+
+
+Response: TODO.
+
+
+
+
+
+
+4. The authors wrote in the Results that:
+
+[Results; p.7] "…while corresponding cDNA data offers higher throughput but is more susceptible to 5' truncation artifacts."
+
+Please include reference(s) comparing long-read RNA-seq libraries. This area is still under active investigation, and library-specific characteristics are not yet fully characterized. The authors should cite specific references or present independent results supporting this statement.
+Response: TODO.
+
+
+
+
+
+
+5. The Telos-XGB and Telos-RF lines in Figures 3 ~ 6 and Figures 10 ~ 11 are essentially indistinguishable. Please revise these figures for improved readability (e.g., using different line styles or markers).
+Response: TODO.
+
+
+
+
+6. The authors wrote in the Results that:
+
+[Results; p.11] "Interestingly, we observe an atypical behavior in the IsoQuant baseline predictions for TSS classification: as recall decreases with transcript abundance, precision also decreases…"
+
+None of the figures in the Results section display transcript abundance. The authors should include corresponding results either in the main text or as supplementary figures.
+Response: The precision recall curve is drawn according to the ranking of the predictions and we are using abundance as the criterion for ranking here. 
+
+
+7. In Results (p.16), the authors use Jaccard similarity to examine TSS/TES sets predicted by assemblers before and after Telos score-based filtering. It would be helpful to briefly describe the rationale for using Jaccard similarity (e.g., "Jaccard similarity is commonly employed to quantify set-based overlap").
+Response: TODO.
+
+
+8. The authors wrote in the Method that:
+
+[Methods; p.26] "…annotations aligned to the GRCh38 reference genome."
+
+Annotations are rarely described as being "aligned to" a genome. A more accurate phrasing would be "gene annotations based on the GRCh38 human genome assembly" or similar.
+Response: TODO.
+
+
+9. The authors wrote in the Discussion that:
+
+[Discussion; p.21] "First, Telos currently relies on curated annotations (e.g., RefSeq, GENCODE, Ensembl) to label training data, which may omit biologically valid but unannotated."
+
+This sentence is grammatically incomplete. Please revise (e.g., "…which may omit biologically valid but unannotated transcripts").
+Response: TODO.
+
+
+10. The 3rd, 4th, and 5th paragraphs of the Discussion, where the authors describe Telos's limited improvement for ONT direct RNA-seq datasets, are highly speculative and redundant. If the authors wish to explain why ONT direct RNA-seq poses particular challenges for Telos, they should provide supporting evidence and then clearly describe limitations and opportunities for improvement. Currently, the text is confusing and reads as unsubstantiated speculation.
+Response: TODO.
+
+
+
+
+
+
+References
+
+Jaganathan, K., Panagiotopoulou, S. K., McRae, J. F., Darbandi, S. F., Knowles, D., Li, Y. I., ... & Farh, K. K. H. (2019). Predicting splicing from primary sequence with deep learning. Cell, 176(3), 535-548.
+
+

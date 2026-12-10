@@ -437,5 +437,3 @@ should be taken from machine-readable CSV/TSV files, not read back from PDF pixe
   output root. Do not mix historical `telos_v2` outputs with current `telos_repro` outputs.
 - Feature cache: reuse only when BAM/GTF/config inputs are unchanged. Delete or redirect
   the cache when testing a changed feature definition.
-- Do not use `scripts/legacy/run_exp1.sh` or `scripts/legacy/run_exp2.sh`; they are retained
-  only as historical records and refer to machine-local paths and the removed `src_v2` tree.

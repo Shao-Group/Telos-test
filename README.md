@@ -125,14 +125,14 @@ See [figures/CATALOG.md](figures/CATALOG.md) for the output catalog.
 | Layer | Responsibility |
 |---|---|
 | Product Telos | train, predict, features, labels, and model artifacts |
-| This repository | bundle matrices, paper evaluations, experiments, plots, and parity |
+| This repository | bundle matrices, paper evaluations, experiments, and plots |
 
 Paper-only code lives under `src/telos_repro/` and `src/experiments/`. It should not be
 merged into the product Telos repository unless explicitly requested. Machine-local
 paths belong only in ignored configuration files.
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
-[docs/HANDOFF.md](docs/HANDOFF.md).
+[docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ## License
 

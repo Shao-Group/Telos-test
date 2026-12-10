@@ -104,8 +104,8 @@ def build_plot_argv(
         # For one plot, --outdir is that plot's directory. For ``all``, it is
         # the common parent; plot_experiments adds one subdirectory per family.
         outdir = figures_root
-        if plot.id != "all" and plot.golden_figure_subdir:
-            outdir = figures_root / plot.golden_figure_subdir
+        if plot.id != "all" and plot.figure_subdir:
+            outdir = figures_root / plot.figure_subdir
         argv.extend(["--outdir", str(outdir)])
     argv.extend(extra)
     return argv
@@ -140,21 +140,11 @@ def status_experiment(
     if local_outdir and local_outdir.is_dir() and exp.summary_glob:
         local_summaries = sorted(str(p) for p in local_outdir.glob(exp.summary_glob))
 
-    golden_summaries: list[str] = []
-    golden_root = None
-    if exp.golden_run_subdir and "goldens_runs_root" in paths:
-        golden_root = path_value(paths, "goldens_runs_root") / exp.golden_run_subdir
-        if golden_root.is_dir() and exp.summary_glob:
-            golden_summaries = sorted(str(p) for p in golden_root.glob(exp.summary_glob))
-
     return {
         "id": exp.id,
         "outdir": str(local_outdir) if local_outdir else None,
         "outdir_exists": bool(local_outdir and local_outdir.is_dir()),
         "local_summary_count": len(local_summaries),
-        "golden_root": str(golden_root) if golden_root else None,
-        "golden_exists": bool(golden_root and golden_root.is_dir()),
-        "golden_summary_count": len(golden_summaries),
     }
 
 

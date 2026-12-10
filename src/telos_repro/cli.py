@@ -1,4 +1,4 @@
-"""``telos-repro`` CLI: list | status | run | plot | parity."""
+"""``telos-repro`` CLI: list | status | run | plot."""
 
 from __future__ import annotations
 
@@ -59,14 +59,9 @@ def _cmd_status(args: argparse.Namespace) -> int:
 
     for row in rows:
         local = "yes" if row["outdir_exists"] else "no"
-        golden = "yes" if row["golden_exists"] else "no"
-        print(
-            f"{row['id']:40s}  local={local} summaries={row['local_summary_count']}  "
-            f"golden={golden} summaries={row['golden_summary_count']}"
-        )
+        print(f"{row['id']:40s}  local={local} summaries={row['local_summary_count']}")
         if args.verbose:
             print(f"  outdir:  {row['outdir']}")
-            print(f"  golden:  {row['golden_root']}")
     return 0
 
 
@@ -96,54 +91,12 @@ def _cmd_plot(args: argparse.Namespace) -> int:
     return run_argv(argv, repo_root=root, paths=paths, dry_run=args.dry_run)
 
 
-def _cmd_parity(args: argparse.Namespace) -> int:
-    from telos_repro.parity import run_tier0, run_tier1_compare, write_report
-    from telos_repro.paths import find_repo_root, load_paths, path_value
-
-    root = find_repo_root()
-    paths = load_paths(root)
-    reports_dir = path_value(paths, "runs_root") / "parity_reports"
-
-    if args.tier == "0":
-        report = run_tier0(
-            backend=args.backend,
-            skip_train=args.skip_train,
-            skip_predict=args.skip_predict,
-            dry_run=args.dry_run,
-        )
-    elif args.tier == "1":
-        local = (
-            Path(args.local_summary)
-            if args.local_summary
-            else path_value(paths, "runs_root")
-            / "parity_tier1"
-            / "sr__train_gencode__test_gencode"
-            / "reports"
-            / "benchmark_summary.csv"
-        )
-        golden = Path(args.golden_summary) if args.golden_summary else None
-        report = run_tier1_compare(local_summary=local, golden_summary=golden, abs_tol=args.abs_tol)
-    else:
-        print(f"unknown tier: {args.tier}", file=sys.stderr)
-        return 2
-
-    out = Path(args.report) if args.report else reports_dir / f"tier{args.tier}.json"
-    write_report(report, out)
-    print(json.dumps(report, indent=2))
-    print(f"wrote {out}", file=sys.stderr)
-    status = report.get("status")
-    if status in ("ok", "dry_run"):
-        return 0
-    if status and str(status).startswith("blocked"):
-        return 3
-    return 1
-
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="telos-repro",
         description=(
-            "Paper reproduction add-on for product Telos: list/status/run/plot/parity. "
+            "Paper reproduction add-on for product Telos: list/status/run/plot. "
             "Train/predict use product telos via telos_repro.backend."
         ),
     )
@@ -154,7 +107,7 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument("-v", "--verbose", action="store_true")
     pl.set_defaults(func=_cmd_list)
 
-    ps = sub.add_parser("status", help="Show local vs golden summary presence")
+    ps = sub.add_parser("status", help="Show which experiments have local results")
     ps.add_argument("experiment", nargs="?", help="Experiment id (default: all)")
     ps.add_argument("-v", "--verbose", action="store_true")
     ps.add_argument("--json", action="store_true")
@@ -176,21 +129,6 @@ def build_parser() -> argparse.ArgumentParser:
     pp.add_argument("target", help="Plot id or experiment id with a linked plot")
     pp.set_defaults(func=_cmd_plot, extra=[])
 
-    pa = sub.add_parser("parity", help="Track B Tier-0/1 parity vs frozen goldens")
-    pa.add_argument("tier", choices=("0", "1"), help="0=import/smoke train+predict; 1=CSV compare")
-    pa.add_argument("--backend", choices=("telos",), default=None)
-    pa.add_argument(
-        "--skip-train",
-        action="store_true",
-        help="Tier-0: reuse frozen shared-train models (predict-only smoke)",
-    )
-    pa.add_argument("--skip-predict", action="store_true", help="Tier-0: stop after train/import")
-    pa.add_argument("-n", "--dry-run", action="store_true", help="Tier-0: resolve paths only")
-    pa.add_argument("--local-summary", help="Tier-1: local benchmark_summary.csv")
-    pa.add_argument("--golden-summary", help="Tier-1: frozen golden CSV (default: sr gencode→gencode)")
-    pa.add_argument("--abs-tol", type=float, default=1e-6, help="Tier-1 absolute metric tolerance")
-    pa.add_argument("--report", help="Write JSON report path")
-    pa.set_defaults(func=_cmd_parity)
 
     return p
 

@@ -10,10 +10,6 @@ fastq_root: fastq
 runs_root: runs
 figures_root: plot_v2
 
-# Optional: reference summaries/figures for maintainer parity only
-# goldens_runs_root: /path/to/reference/runs
-# goldens_figures_root: /path/to/reference/plot_v2
-
 # Prefer a bare command on PATH, or an absolute path to the binary:
 gffcompare_bin: gffcompare
 

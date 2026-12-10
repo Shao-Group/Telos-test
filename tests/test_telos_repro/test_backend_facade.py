@@ -10,7 +10,6 @@ from unittest import mock
 
 from telos_repro.backend.select import get_backend_name, resolve_backend
 from telos_repro.backend.types import PredictRequest, TrainRequest, as_predict_request, as_train_request
-from telos_repro.parity import compare_summaries
 
 
 class TestBackendSelect(unittest.TestCase):
@@ -64,53 +63,6 @@ class TestRequestConversion(unittest.TestCase):
         self.assertIsInstance(req, PredictRequest)
         self.assertTrue(req.stage1_no_parallel)
         self.assertEqual(req.backend, "xgb")
-
-
-class TestCompareSummaries(unittest.TestCase):
-    def test_exact_match(self) -> None:
-        header = (
-            "test_id,assembler_id,stage2_test_aupr_rf,stage2_test_aupr_xgb,"
-            "stage2_test_aupr_baseline,transcript_pr_auc_model_rf,"
-            "transcript_pr_auc_model_xgb,transcript_pr_auc_baseline\n"
-        )
-        row = "t1,stringtie,0.7,0.71,0.6,100.0,101.0,90.0\n"
-        with tempfile.TemporaryDirectory() as td:
-            local = Path(td) / "local.csv"
-            golden = Path(td) / "golden.csv"
-            local.write_text(header + row)
-            golden.write_text(header + row)
-            out = compare_summaries(local, golden)
-            self.assertTrue(out["ok"])
-            self.assertEqual(out["diffs"], [])
-
-    def test_drift_fails(self) -> None:
-        header = (
-            "test_id,assembler_id,stage2_test_aupr_rf,stage2_test_aupr_xgb,"
-            "stage2_test_aupr_baseline,transcript_pr_auc_model_rf,"
-            "transcript_pr_auc_model_xgb,transcript_pr_auc_baseline\n"
-        )
-        with tempfile.TemporaryDirectory() as td:
-            local = Path(td) / "local.csv"
-            golden = Path(td) / "golden.csv"
-            local.write_text(header + "t1,stringtie,0.9,0.71,0.6,100.0,101.0,90.0\n")
-            golden.write_text(header + "t1,stringtie,0.7,0.71,0.6,100.0,101.0,90.0\n")
-            out = compare_summaries(local, golden)
-            self.assertFalse(out["ok"])
-            self.assertTrue(any(d["column"] == "stage2_test_aupr_rf" for d in out["diffs"]))
-
-    def test_empty_assembler_id_normalized(self) -> None:
-        header = (
-            "test_id,assembler_id,stage2_test_aupr_rf,stage2_test_aupr_xgb,"
-            "stage2_test_aupr_baseline,transcript_pr_auc_model_rf,"
-            "transcript_pr_auc_model_xgb,transcript_pr_auc_baseline\n"
-        )
-        with tempfile.TemporaryDirectory() as td:
-            local = Path(td) / "local.csv"
-            golden = Path(td) / "golden.csv"
-            local.write_text(header + "SRR1__stringtie,,0.7,0.71,0.6,100.0,101.0,90.0\n")
-            golden.write_text(header + "SRR1__stringtie,stringtie,0.7,0.71,0.6,100.0,101.0,90.0\n")
-            out = compare_summaries(local, golden)
-            self.assertTrue(out["ok"], out)
 
 
 if __name__ == "__main__":

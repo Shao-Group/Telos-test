@@ -1,0 +1,475 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Supplementary Materials                                          %%
+%% Boosting Transcript Assembly via Delineating Transcript Start    %%
+%% and End Sites                                                    %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt]{article}
+
+%%%% Standard Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathrsfs}
+\usepackage[table]{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\raggedbottom
+
+\title{Supplementary Materials for\\
+``Boosting Transcript Assembly via Delineating Transcript Start and End Sites''}
+\author{Irtesam Mahmud Khan \and Xiaofei Carl Zang \and Ange Teng \and
+Tasfia Zahin \and Mingfu Shao}
+\date{}
+
+\begin{document}
+
+\renewcommand{\contentsname}{List of Supplementary Notes}
+
+\captionsetup[figure]{name={\bf Supplementary Figure}}
+\captionsetup[table]{name={\bf Supplementary Table}}
+\renewcommand{\listfigurename}{List of Supplementary Figures}
+\renewcommand{\listtablename}{List of Supplementary Tables}
+
+\def\lenx{0.6em}
+\def\leny{1.6em}
+\cftsetindents{subsection}{\lenx}{\leny}
+\cftsetindents{figure}{\lenx}{\leny}
+\cftsetindents{table}{\lenx}{\leny}
+
+\maketitle
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage\newpage
+
+%%======================================================================%%
+%% Supplementary Note 1: Feature importance
+%%======================================================================%%
+\section*{Supplementary Note~1: Feature Importance For Stage~I Models}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{1}Feature Importance For Stage I Models}
+
+To characterise which signal categories drive Stage~I classification, we
+computed normalised feature importances for each combination of sequencing
+technology and site type. Supplementary Figures~\ref{fig:fi-rf}
+and~\ref{fig:fi-xgb} show the top-10 features for Telos-RF and Telos-XGB,
+respectively.
+
+For TSS prediction, the leading features captured read-start accumulation and
+the downstream rise in coverage that marks transcription initiation
+\cite{Workman2019,CalvoRoitberg2024}. In the Telos-XGB models,
+\texttt{coverage\_after} was the strongest feature for cDNA (normalised
+importance: 0.259) and dRNA (0.219), whereas
+\texttt{read\_start\_density} ranked first for PacBio (0.229).
+Related coverage-shift measures were also consistently informative.
+
+For TES prediction, the dominant features shifted to read-end density,
+upstream coverage, and soft clipping. \texttt{num\_clips} ranked first in the
+PacBio Telos-XGB model (0.268), second in the dRNA model (0.045), and 
+appeared among the top-ranked TES features in multiple long-read configurations. \texttt{softclip\_bias} provided
+complementary signal, particularly for PacBio and cDNA. Such clipping is
+expected when reads extend beyond the cleavage site or contain untemplated
+poly(A) sequence that does not align~\cite{Soneson2019,Workman2019}, and is
+consistent with mammalian polyadenylation-site context~\cite{Tian2005}. In dRNA data,
+\texttt{read\_end\_density} was the strongest feature (0.257), consistent
+with the protocol's $3'$-to-$5'$ sequencing direction and accurate capture of
+$3'$ termini~\cite{Workman2019}.
+
+Short-read models showed a distinct pattern. \texttt{strand\_ratio} was the
+strongest TSS feature for both Telos-RF (0.098) and Telos-XGB (0.205), while
+sequence-composition and $k$-mer features contributed proportionally more to
+TES prediction because short reads rarely span complete transcript termini.
+
+Across technologies and site types, Telos-RF and Telos-XGB prioritised the
+same feature classes. Together with their similar predictive performance and
+the robustness to context-window size
+(Supplementary Figure~\ref{fig:window_sweep}), this agreement indicates that
+Telos primarily uses biologically meaningful boundary signals rather than
+classifier-specific patterns.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{fi-rf.pdf}
+    \caption[Top-10 Stage~I features for Telos-RF]{Top-10 Stage~I features
+    ranked by normalised importance for the Telos-RF classifier.
+    Columns correspond to TSS (left) and TES (right) classification, and rows
+    correspond to sequencing technology (PacBio, ONT cDNA, ONT dRNA, and
+    short-read Illumina).
+    Within each panel, vertical bars show the ten most important features,
+    with bar color denoting the feature category (e.g.\ coverage-based,
+    read-alignment, and $3$-mer counts/sequence-composition features).
+    All importances are computed on the Stage~I models and feature set.}
+    \label{fig:fi-rf}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{fi-xgb.pdf}
+    \caption[Top-10 Stage~I features for Telos-XGB]{Top-10 Stage~I features
+    ranked by normalised importance for the Telos-XGB classifier.
+    Layout, panel arrangement, and color coding as in
+    Supplementary Figure~\ref{fig:fi-rf}.}
+    \label{fig:fi-xgb}
+\end{figure}
+
+\clearpage\newpage
+
+%%======================================================================%%
+%% Supplementary Note 2: Window-size robustness
+%%======================================================================%%
+\section*{Supplementary Note~2: Robustness To The Feature-Extraction Window Size}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{2}Robustness To The Feature-Extraction Window Size}
+
+Stage~I features are extracted from a fixed-width window centred on each
+candidate site.
+To assess the sensitivity of Telos to this choice, we repeated training and
+evaluation while varying the half-window size from $\pm25$ to $\pm200$~nt
+(Supplementary Figure~\ref{fig:window_sweep}).
+Performance improves slightly from $\pm25$ to $\pm50$~nt and plateaus around
+$\pm100$~nt, with negligible gains for larger windows at the cost of
+substantially increased feature-extraction runtime.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{window_sweep.pdf}
+    \caption[Robustness to the feature-extraction window size]{Robustness of
+    Telos to the feature-extraction window size on the \textit{Human-Test}
+    cohort.
+    Each panel plots AuPR as a function of the half-window size, varied from
+    $\pm25$ to $\pm200$~nt.
+    Rows correspond to the evaluation criterion (TSS, TES, and transcript
+    level) and columns correspond to sequencing technology (PacBio, 
+    ONT cDNA, ONT dRNA, and short-read Illumina).
+    Within each panel, blue, orange, and green lines denote the
+    abundance-based baseline, Telos-RF, and Telos-XGB, respectively.}
+    \label{fig:window_sweep}
+\end{figure}
+
+\clearpage\newpage
+
+%%======================================================================%%
+%% Supplementary Note 3: Cross-annotation evaluation
+%%======================================================================%%
+\section*{Supplementary Note~3: Cross-Annotation Evaluation}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{3}Cross-Annotation Evaluation}
+
+To assess whether Telos generalises across reference annotations, we evaluated
+all six pairwise combinations of training and testing annotations among GENCODE,
+RefSeq, and Ensembl, with the annotation used for training differing from that
+used for evaluation.
+The GENCODE-trained, RefSeq-evaluated combination is reported in the main
+manuscript; the remaining pairings are provided here
+(Supplementary Figures~\ref{fig:ens-gen-stringtie}--\ref{fig:ref-ens-other}).
+For each pairing we show two figures: one for StringTie assemblies and one for
+the alternative assemblers (IsoQuant for long reads and Scallop2 for short
+reads).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{ens-gen-stringtie.pdf}
+    \caption[Cross-annotation: Ensembl$\to$GENCODE, StringTie]{Cross-annotation
+    performance of Telos on the \textit{Human-Test} cohort for StringTie
+    assemblies, with models trained on Ensembl-derived labels and evaluated
+    against GENCODE annotations.
+    Rows show AuPR at the TSS, TES, and transcript level, respectively.
+    Within each panel, every test dataset (nine long-read and nine short-read)
+    is represented by three bars.
+    Blue, orange, and green bars correspond to the abundance-based baseline,
+    Telos-RF, and Telos-XGB, respectively, as indicated by the legend.
+    Datasets are grouped by sequencing technology and separated by vertical
+    lines.}
+    \label{fig:ens-gen-stringtie}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{ens-gen-other.pdf}
+    \caption[Cross-annotation: Ensembl$\to$GENCODE, IsoQuant/Scallop2]{Cross-annotation
+    performance of Telos on the \textit{Human-Test} cohort for IsoQuant
+    (long-read) and Scallop2 (short-read) assemblies, with models trained on
+    Ensembl-derived labels and evaluated against GENCODE annotations.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:ens-gen-other}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{ens-ref-stringtie.pdf}
+    \caption[Cross-annotation: Ensembl$\to$RefSeq, StringTie]{Cross-annotation
+    performance of Telos for StringTie assemblies, with models trained on
+    Ensembl-derived labels and evaluated against RefSeq annotations on the
+    \textit{Human-Test} cohort.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:ens-ref-stringtie}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{ens-ref-other.pdf}
+    \caption[Cross-annotation: Ensembl$\to$RefSeq, IsoQuant/Scallop2]{Cross-annotation
+    performance of Telos for IsoQuant (long-read) and Scallop2 (short-read)
+    assemblies, with models trained on Ensembl-derived labels and evaluated
+    against RefSeq annotations.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:ens-ref-other}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{gen-ens-stringtie.pdf}
+    \caption[Cross-annotation: GENCODE$\to$Ensembl, StringTie]{Cross-annotation
+    performance of Telos for StringTie assemblies, with models trained on
+    GENCODE-derived labels and evaluated against Ensembl annotations on the
+    \textit{Human-Test} cohort.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:gen-ens-stringtie}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{gen-ens-other.pdf}
+    \caption[Cross-annotation: GENCODE$\to$Ensembl, IsoQuant/Scallop2]{Cross-annotation
+    performance of Telos for IsoQuant (long-read) and Scallop2 (short-read)
+    assemblies, with models trained on GENCODE-derived labels and evaluated
+    against Ensembl annotations.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:gen-ens-other}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{ref-gen-stringtie.pdf}
+    \caption[Cross-annotation: RefSeq$\to$GENCODE, StringTie]{Cross-annotation
+    performance of Telos for StringTie assemblies, with models trained on
+    RefSeq-derived labels and evaluated against GENCODE annotations on the
+    \textit{Human-Test} cohort.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:ref-gen-stringtie}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{ref-gen-other.pdf}
+    \caption[Cross-annotation: RefSeq$\to$GENCODE, IsoQuant/Scallop2]{Cross-annotation
+    performance of Telos for IsoQuant (long-read) and Scallop2 (short-read)
+    assemblies, with models trained on RefSeq-derived labels and evaluated
+    against GENCODE annotations.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:ref-gen-other}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{ref-ens-stringtie.pdf}
+    \caption[Cross-annotation: RefSeq$\to$Ensembl, StringTie]{Cross-annotation
+    performance of Telos for StringTie assemblies, with models trained on
+    RefSeq-derived labels and evaluated against Ensembl annotations on the
+    \textit{Human-Test} cohort.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:ref-ens-stringtie}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{ref-ens-other.pdf}
+    \caption[Cross-annotation: RefSeq$\to$Ensembl, IsoQuant/Scallop2]{Cross-annotation
+    performance of Telos for IsoQuant (long-read) and Scallop2 (short-read)
+    assemblies, with models trained on RefSeq-derived labels and evaluated
+    against Ensembl annotations.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}
+    \label{fig:ref-ens-other}
+\end{figure}
+
+\clearpage
+
+
+
+    \section*{Supplementary Note~4: Features Used By Telos}
+    \addcontentsline{toc}{subsection}{\makebox[\leny][l]{4}Features Used By Telos}
+
+    % \subsection*{Features In Telos Stage I}\label{secA1}
+    
+    \begin{longtable}{p{0.13\textwidth}p{0.3\textwidth}p{0.50\textwidth}}
+    \caption{Summary of features for TSS/TES classification.} \\
+    \toprule
+    \textbf{Category} & \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endfirsthead
+    
+    \multicolumn{3}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+    \toprule
+    \textbf{Category} & \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endhead
+    
+    \midrule
+    \multicolumn{3}{r}{{Continued on next page}} \\
+    \endfoot
+    
+    \bottomrule
+    \endlastfoot
+    
+    \multirow{9}{*}{\shortstack{read\\ alignment}} 
+      & read\_start\_density & Density of read start positions around the site. \\
+      & read\_end\_density   & Density of read end positions around the site. \\
+      & mean\_mapq           & Average mapping quality of reads overlapping the site. \\
+      & std\_mapq            & Standard deviation of mapping qualities. \\
+      & strand\_ratio        & Ratio of forward vs. reverse strand reads. \\
+      & coverage\_before     & Average read coverage upstream of the site. \\
+      & coverage\_after      & Average read coverage downstream of the site. \\
+      & delta\_coverage      & Change in read coverage across the site. \\
+      & coverage\_sharpness & Max coverage change between adjacent bins (the feature window was split into smaller sized bins), normalized by local mean coverage. \\
+      & max\_coverage\_gradient & Maximum absolute difference in coverage between adjacent windows. \\
+      & local\_avg\_coverage & Mean coverage across the analyzed windows around the site.  \\
+      & coverage\_efficiency & Total reads overlapping the region divided by (coverage\_before + coverage\_after). \\
+      & coverage\_log\_ratio & log2(coverage\_after / coverage\_before), stabilized to avoid division by zero. \\
+      & coverage\_ratio & The ratio between coverage\_after and coverage\_before. \\
+      & 5'\_degradation\_score & Negative slope of read-start density across windows\\
+      & norm\_delta\_coverage & (coverage\_after - coverage\_before) / (coverage\_after + coverage\_before). \\
+      & norm\_read\_density & Number of read starts divided by coverage\_after (coverage-normalized density).\\
+      & nearest\_splice\_dist & Distance from site to nearest splice junction in the input assembly. \\
+      & read\_start\_clustering & Fraction of read starts within 5 bp of the site (clustering measure). \\
+      & read\_start\_coeff\_var & Variance of read starts divided by their mean position \\
+      & read\_start\_variance & Variance of read start positions near the site. \\
+      & up/down\_stream\_ratio & Read starts upstream of the site divided by starts downstream. \\ 
+      & weighted\_start\_density & Sum of 1/distance for read starts relative to the site. \\
+      
+    
+    \midrule
+    \multirow{6}{*}{\shortstack{soft-clip\\ statistic}} 
+      & start/end soft-clip mean, median, max, count & Summary statistics of soft-clip lengths at the 5$'$ and 3$'$ ends of reads. \\
+      & avg\_clip\_length          & Average length of soft clipping across reads. \\
+      & max\_clip\_length          & Maximum soft-clip length observed at the site. \\
+      & num\_clips                 & Number of clipped reads at the site. \\
+      & softclip\_bias             & Asymmetry of soft-clip distribution around the site. Defined as the fraction of soft-clipped reads in a tight window compared to the total reads in a wider (original) window. \\
+      & start\_entropy, end\_entropy & Sequence entropy of clipped bases at the 5$'$ and 3$'$ ends. \\
+      & softclip\_skewness & Skewness of the distribution of soft-clip lengths. \\
+      & softclip\_length\_var & Variance of soft-clip lengths. \\
+      & softclip\_sparsity & Total number of soft clips divided by total overlapping reads. \\
+    \midrule
+    \multirow{6}{*}{\shortstack{nucleotide\\ composition}} 
+      & gc\_content     & Fraction of G+C bases in the surrounding soft clipped sequences. \\
+      & purine\_ratio   & Fraction of purine bases (A+G) compared to all bases in the neighborhood soft clipped sequences. \\
+      & max\_polyA, max\_polyT, max\_polyG, max\_polyC & Longest homopolymer run of the corresponding bases. \\
+    \midrule
+    \multirow{9}{*}[2em]{\shortstack{ 3-mer\\ statistics}} 
+      & k3\_gc\_kmers\_ratio         & Ratio of GC-rich 3-mers to all 3-mers. \\
+      & k3\_gc\_rich\_kmers          & Count of GC-rich 3-mers. \\
+      & k3\_at\_rich\_kmers          & Count of AT-rich 3-mers. \\
+      & k3\_purine\_rich\_kmers      & Count of purine-rich (A/G) 3-mers. \\
+      & k3\_repeat\_kmers           & Count of repetitive 3-mers (e.g.\ AAA, TTT). \\
+      & k3\_unique\_kmers           & Number of unique 3-mers around the site. \\
+      & k3\_kmer\_diversity         & Diversity index of 3-mers. \\
+      & k3\_kmer\_entropy           & Shannon entropy of 3-mer distribution. \\
+      & k3\_most\_frequent\_ratio & Proportion of the most frequent 3-mer relative to all k-mers. \\
+    \midrule
+    \multirow{2}{*}{\shortstack{k-mer\\ counts}} 
+      & kmer\_AAA, kmer\_TTT, kmer\_TAA, kmer\_TAG, kmer\_TGA, kmer\_ATG, kmer\_GGG, kmer\_CCC, kmer\_CAG, kmer\_GAG, kmer\_CGC, kmer\_CCG, kmer\_GCC, kmer\_GCG, kmer\_GTG, kmer\_AAT  & \multirow{2}{*}{\shortstack{Counts of selected biologically\\ relevant 3-mers in soft clipped sequences.}} 
+      % \\
+      % & &
+    %\bottomrule
+    \label{tab:features}
+    \end{longtable}
+    
+    
+    
+    % \subsection*{Features In Telos Stage II}\label{secA2}
+    
+    %\normalfont
+    %\begin{longtable}{p{0.12\textwidth}>{\ttfamily}p{0.55\textwidth}}
+    \begin{longtable}{>{}p{0.3\textwidth}p{0.65\textwidth}}
+    %\begin{table}[!htb]
+    %\renewcommand{\arraystretch}{1.5}
+      \caption{Transcript-level feature descriptions}\\
+    %  \begin{tabular}{>{\small }p{0.35\linewidth} p{0.65\linewidth}}
+    %  \begin{tabular}{>{\ttfamily}p{0.25\linewidth} p{0.45\linewidth}}
+        \toprule
+        \textbf{Feature} & \textbf{Description} \\
+        \midrule
+        \endfirsthead
+    
+    \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+    \toprule
+    \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endhead
+    
+    \midrule
+    \multicolumn{2}{r}{{Continued on next page}} \\
+    \endfoot
+    
+    \bottomrule
+    \endlastfoot
+    
+        transcript\_length & Absolute distance between $tes\_pos$ and $tss\_pos$. \\
+        log\_transcript\_length & $\log(1+\text{transcript\_length})$; log-scaled length to reduce skew. \\
+        tss\_confidence & Confidence score for the TSS ($probability\_tss$). \\
+        tes\_confidence & Confidence score for the TES ($probability\_tes$). \\
+        min\_confidence & $\min(\text{tss\_confidence},\ \text{tes\_confidence})$; weakest boundary confidence. \\
+        confidence\_product & $\text{tss\_confidence} \times \text{tes\_confidence}$; joint boundary confidence. \\
+        exon\_density & $\text{exon\_count} / \text{transcript\_length}$ (length clipped $\ge 1$); exons per bp. \\
+        exon\_interaction & $\text{confidence\_product} \times \text{exon\_count}$; boundaries × exon count. \\
+        coverage\_per\_exon & $\text{coverage} / \text{exon\_count}$  coverage normalized by exon number. \\
+        avg\_exon\_length & $\text{total\_exon\_length} / \text{exon\_count}$  mean exon size. \\
+        exon\_length\_ratio & $\text{max\_exon\_length} / \text{min\_exon\_length}$ exon size heterogeneity. \\
+        coverage\_length\_ratio & $\text{coverage} / \text{transcript\_length}$  coverage per bp. \\
+        coverage\_interaction & $\text{confidence\_product} \times \text{coverage}$; boundaries × expression. \\
+        confidence\_sum & $\text{tss\_confidence} + \text{tes\_confidence}$; total boundary support. \\
+        confidence\_diff & $|\text{tss\_confidence} - \text{tes\_confidence}|$; boundary asymmetry. \\
+        terminal\_exon\_ratio & $\text{first\_exon\_length} / \text{last\_exon\_length}$  5' vs 3' terminal exon balance. \\
+        exon\_efficiency & $\text{mean\_exon\_length} / \text{transcript\_length}$ average exon size relative to transcript. \\
+        log\_coverage & $\log(1+\text{coverage})$\\
+        log\_total\_reads & $\log(1+\text{total\_reads})$  \\
+        exon\_length\_entropy & $\log\!\left(1+\frac{\text{max\_exon\_length}-\text{min\_exon\_length}}{\max(1,\ \text{mean\_exon\_length})}\right)$; proxy for exon length dispersion. \\
+        exon\_length\_skewness & $\frac{\text{max\_exon\_length}-\text{mean\_exon\_length}}{\max(1,\ \text{exon\_length\_std})}$; asymmetry of exon length distribution. 
+    %\bottomrule
+    %  \end{tabular}
+      \label{tab:transcript_features}
+    \end{longtable}
+    
+    
+    %An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
+    
+    %%=============================================%%
+    %% For submissions to Nature Portfolio Journals %%
+    %% please use the heading ``Extended Data''.   %%
+    %%=============================================%%
+    
+    %%=============================================================%%
+    %% Sample for another appendix section			       %%
+    %%=============================================================%%
+    
+    %% \section{Example of another appendix section}\label{secA2}%
+    %% Appendices may be used for helpful, supporting or essential material that would otherwise 
+    %% clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
+    %% tables and equations etc.
+    
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{ref}
+
+\end{document}

@@ -7,7 +7,7 @@ Call sites in ``telos_repro.benchmark`` / CLI should use::
 Backend:
 - ``telos`` — pinned product package (``telos_checkout``)
 
-The vendored ``telos_v2`` train/predict stack was removed after Tier-1 golden parity.
+Training and prediction use the product ``telos`` package.
 Select via ``TELOS_REPRO_BACKEND`` or ``configs/paths.yaml`` key ``backend`` (must be ``telos``).
 """
 

@@ -1,0 +1,1605 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+% \documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+\documentclass[pdflatex,sn-vancouver-num, referee]{sn-jnl}% Vancouver Numbered Reference Style
+% \documentclass[pdflatex,sn-vancouver-ay,referee]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage[table]{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage{longtable}
+\usepackage{cleveref}
+\usepackage{float}
+\crefname{figure}{}{}
+\Crefname{figure}{}{}
+% \usepackage{lineno}
+% \linenumbers
+\setcounter{secnumdepth}{0} 
+% \usepackage{tabularray}
+
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\newenvironment{redparagraphs}{%
+    \color{red}%
+}{}
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Telos improves transcript assembly by delineating transcript start and end sites]{Telos improves transcript assembly by delineating transcript start and end sites}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+
+% \author{{Irtesam Mahmud} Khan}{Department of Computer Science and Engineering, The Pennsylvania State University, University Park, PA, 16802, USA}{}{https://orcid.org/0000-0002-0170-518X}{}
+% \author{{Xiaofei Carl} Zang}{Huck Institutes of the Life Sciences, The Pennsylvania State University, University Park, PA, 16802, USA}{}{https://orcid.org/0009-0009-8313-5157}{}
+% \author{Andy Teng}{}{}{}{}
+% \author{Mingfu Shao\footnote{correspondence: mxs2589@psu.edu}}{Department of Computer Science and Engineering, The Pennsylvania State University, University Park, PA, 16802, USA \and Huck Institutes of the Life Sciences, The Pennsylvania State University, University Park, PA, 16802, USA}{mxs2589@psu.edu}{https://orcid.org/0000-0001-6112-5139}{}%{[\blue funding]}
+
+\author[1]{\fnm{Irtesam Mahmud} \sur{Khan}}\email{ixk5174@psu.edu}
+
+\author[2,4]{\fnm{Xiaofei Carl} \sur{Zang}}\email{zangx@chop.edu}
+% \equalcont{These authors contributed equally to this work.}
+
+\author[3]{\fnm{Ange} \sur{Teng}}\email{071127andyteng@gmail.com}
+% \equalcont{These authors contributed equally to this work.}
+\author[1] {\fnm{Tasfia} \sur{Zahin}} \email{tkz5115@psu.edu}
+\author*[1,2,] {\fnm{Mingfu} \sur{Shao}} \email{mxs2589@psu.edu}
+
+\affil[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{The Pennsylvania State University}, 
+	\orgaddress{\street{201 Old Main}, \city{University Park}, \postcode{16802}, \state{PA}, \country{USA}}}
+
+\affil[2]{\orgdiv{Huck Institutes of the Life Sciences}, \orgname{The Pennsylvania State University}, 
+	\orgaddress{\street{201 Old Main}, \city{University Park}, \postcode{16802}, \state{PA}, \country{USA}}}
+
+\affil[3]{\orgname{High Technology High School}, \orgaddress{\street{765 Newman Springs Rd}, 
+	\city{Lincroft}, \postcode{07738}, \state{NJ}, \country{USA}}}
+
+\affil[4]{\orgdiv{Center for Computational and Genomic Medicine}, \orgname{The Children's Hospital of Philadelphia}, \orgaddress{\street{3501 Civic Center Blvd},
+    \city{Philadelphia}, \postcode{19104}, \state{PA}, \country{USA}}}
+
+
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+\abstract{Incomplete resolution of transcript start and end sites limits transcript assembly accuracy. Telos addresses this problem using a two-stage machine-learning framework that first scores candidate transcript boundaries and then integrates these predictions with abundance and structural features to rank assembled transcripts. Designed to complement existing assemblers, Telos is applicable across sequencing technologies. Benchmarking with ONT cDNA, direct RNA, PacBio, and Illumina RNA-seq datasets shows consistent performance improvements, with additional analyses supporting cross-species applicability. Telos demonstrates that explicit modeling of transcript boundaries can improve transcript reconstruction and provides a flexible framework for transcriptome analysis.}
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{transcript assembly, transcript start site, transcript end site, RNA-seq}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Background}\label{sec1}
+
+Messenger RNAs (mRNAs) play a central role in cellular functions.
+They are transcribed from DNA %sequences and serve as templates for protein translation.
+through a complex process, where RNA polymerase II %performs the primary role.
+%RNA Polymerase II starts the transcription process by 
+recognizes proximal promoter regions and synthesizes
+the precursor mRNA (pre-mRNA)
+from the transcription start site (TSS) to the transcription end site (TES).
+%Hence, the pre-mature mRNA contains nucleotide sequences from TSS to TES in the genome.
+%  are coordinates where gene transcription starts in the genome. They are usually located in the promoter region of a gene. Similarly, transcription end sites (TES) or polyadenylation site (PAS) are locations where transcription is terminated. 
+Both TSS and TES have important biological significance. Genes with multiple TSS are frequently observed across different organisms~\cite{Policastro2021}. Consequently, this can %result in alternative promoter regions that can 
+lead to mRNA isoforms with variable lengths of $5'$ untranslated regions (UTR) in the same gene. 
+Large-scale analysis such as FANTOM~CAGE~\cite{Noguchi2017} has shown that the majority of mammalian genes contain composite promoters packed with multiple nearby TSSs. This phenomenon can also vary across tissues. 
+Alternative TSSs not only generate different isoforms, but also contribute to the reliability and stability of the mRNA molecule~\cite{AlfonsoGonzalez2024}.
+Alternative TSS usage is commonly observed across diverse cancer types,
+influencing numerous cancer-related genes,
+and potentially offering a more accurate prognostic indicator~\cite{Demirciolu2019}. 
+Similarly to TSS, many genes
+			contain multiple TESs, producing mRNA isoforms with different $3'$
+			UTR lengths or even alternative last exons.  Likewise, this event
+			is recognized as an important regulatory mechanism in gene
+			expression and is implicated in processes from development to
+			cancer. For instance, many genes tend to express shorter $3'$ UTR
+			isoforms in proliferative or cancerous cells, avoiding microRNA
+			sites in longer UTRs~\cite{Xia2014}.  
+%Because of the importance of
+%both TSS and TES, high resolution map of these sites is crucial to our understanding of biology.
+
+
+TSS and TES are of high biological significance and have been extensively studied
+in various perspectives. In this work, we investigate their link with reference-based transcript assembly,
+a task referred to as reconstructing the full-length expressed
+transcripts from RNA-seq alignments.  A fully assembled transcript is represented as 
+the genomic coordinates~(with respect to the reference genome) of its exons,
+or equivalently, the TSS, coordinates of splicing junctions, and then the TES (Fig.~\ref{fig:splicing}).
+Transcript assembly methods must therefore identify the TSS, TES, and
+junctions, and thread them together into complete transcript models. While
+splicing junctions are relatively easy to detect due to strong signals from
+reads containing junctions, TSS and TES are much harder to pinpoint due to the lack of
+such clear indicators. This challenge in accurately identifying TSS and TES is
+a major contributor to the unsatisfying accuracy of current transcript assembly methods.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{splicing.pdf}
+    \caption{Illustration of alternative TSS and TES. In this example there are two TSSs and two TESs, marked with dashed red lines.}
+    % \caption{Fig \ref{fig:1}(A) shows the coverage of different RNA-Seq technology across the transcript length. This figure was obtained from \cite{CalvoRoitberg2024}. Fig \ref{fig:1}(B) shows the overall pipeline of this study.}
+    \label{fig:splicing}
+\end{figure}
+
+
+
+Existing assemblers differ in their approach in determining TSS and TES.
+State-of-the-art short read-based transcriptome assemblers, such as
+Scallop2~\cite{scallop2} and StringTie2~\cite{StringTie2}, use a simple greedy
+strategy that considers only TSS and TES as the furthest endpoints of each
+read cluster.  
+Long-read sequencing offers a compelling advantage---the ability to sequence
+full-length transcripts from $5'$ cap to $3'$ polyA tail in one read, a significant
+outperformance in capturing the termini of the molecules compared to short
+reads~\cite{Chen2025}.  In theory, TSS and TES can be simultaneously delineated
+for each isoform using full-length long reads.  
+Several computational methods
+can be used to identify TSS and TES from long-read RNA-Seq reads, but they all,
+nevertheless, entail compromises~\cite{CalvoRoitberg2024}.  FLAIR relies on
+annotated TSS positions, trimming or discarding reads that do not align
+with known start sites; this strategy ensures high accuracy but limits the
+detection of novel transcript boundaries~\cite{Tang2020}.  TALON clusters
+read ends to identify novel TSS and TES, filtering out internal priming
+artifacts at transcript ends~\cite{Wyman2019}. It offers high sensitivity
+but can produce false positives if thresholds are insufficiently strict.
+StringTie2 constructs splice graphs to assemble transcripts, refining
+transcript ends using short-read RNA-seq data~\cite{Kovaka2019}. This
+hybrid approach balances sensitivity and precision effectively but can exclude
+weakly supported novel ends.  Bambu employs a machine-learning model leveraging
+poly(A) signals and known annotations to validate TSSs/TESs,
+achieving high precision but potentially omitting genuine low-expression
+isoforms~\cite{Chen2023}. IsoQuant identifies TSS and TES through an
+intron-based transcript graph, selecting the longest read per splice variant to
+minimize artifacts from truncated reads, resulting in robust sensitivity and
+precision but occasionally merging biologically distinct isoforms differing
+only slightly in length~\cite{isoquant}.  SQANTI3 serves as a
+post-processing classifier, evaluating transcript completeness based on adapter
+sequences and poly(A) motifs~\cite{PardoPalacios2024}. Although highly
+effective for quality control, its accuracy depends strongly on input from
+other assembly tools. These assemblers employ differing heuristics for identifying TSS and TES, which can lead to inconsistent transcript-end predictions. Some existing methods additionally consult a reference annotation during inference. In contrast, Telos uses annotations to assign supervised training labels but does not consult a reference annotation or use the absolute genomic coordinate of a candidate site as a predictive feature when scoring new data. 
+%Additionally, long-read
+%sequencing, albeit powerful, faces several technical and computational
+%challenges, for example, truncated reads, intra-priming, and high error rate.
+
+There are specialized sequencing techniques such as CAGE~\cite{CAGE},
+QuantSeq~\cite{QuantSeq}, and 3'-end sequencing for polyA sites, that
+directly detect TSS/TES regions.  These methods produce valuable
+resources including FANTOM~\cite{Noguchi2017} and PolyASite databases~\cite{Moon2024}
+for research in TSS and TES. Some other studies can predict transcription initiation sites directly using genomic sequences~\cite{TSSFinder2021,dudnykTransInitiation2024}.
+All sequencing methods measure TSS/TES of the genome in isolation, losing connection 
+to expressed transcripts in a particular sample, and
+hence not relevant to transcript assembly.
+DeepBound~\cite{deepbound} predicts boundaries of transcripts by
+utilizing deep convolutional neural fields, but like CAGE and QuantSeq,
+it neglects connectivity between transcript boundaries and
+individual isoforms, which obstructs downstream applications.
+
+%% Despite the biological significance of TSS and TES, their accurate identification remains challenging.
+%% The most straightforward approach is to sequence their approximate positions using 
+%% specialized sequencing techniques such as CAGE~\cite{CAGE}, QuantSeq~\cite{QuantSeq}, and 3'-end sequencing for polyA sites. 
+%% Those technologies directly target TSS/TES regions,
+%% producing valuable resources such as the FANTOM~\cite{Noguchi2017} and PolyASite databases~\cite{Moon2024}. 
+%% % TODO Specific problems of CAGE, QUANTSeq etc
+%% However, these sequencing methods measure TSS/TES in isolation, losing knowledge of corresponding full-length isoforms.
+%% They are also dependent on certain read patterns, such as 5' caps and 3' polyA tails, and, consequently, are less comprehensive.
+%% Some other existing studies can predict transcription initiation sites directly using genomic sequences~\cite{TSSFinder2021,dudnykTransInitiation2024}, which lose context information of the cell and isoform.
+
+
+We present Telos, a machine-learning approach that boosts the assembly accuracy
+by modeling the TSSs and TESs.
+Telos takes an assembly~(a set of assembled transcripts) from any assembler
+as input, and predicts a quality score of each individual transcript and
+its TSS and TES.
+Telos uses a rich set of features we engineered to comprehensively
+describe the TSS and TES of the transcripts. A model is then trained
+using these features to infer the quality score. 
+It is important to note that while Telos uses genome annotations to label
+training data, it does not consult a reference annotation or use the absolute
+genomic coordinate of a candidate site as a predictive feature at prediction
+time: scoring depends only on the aligned reads and the candidate
+sites supplied by an assembler. As we show empirically, the alignment-derived
+features Telos learns transfer across annotation frameworks, to unannotated
+(novel) transcript ends, to an independent mammalian genome, and to primary
+tissues, indicating that the model captures general properties of authentic
+transcript termini rather than annotation-specific patterns. Through extensive
+experiments, we demonstrate that Telos consistently improves on the standard
+abundance-based ranking of assembled transcripts across a variety of sequencing
+datasets.
+
+\section{Results}\label{sec2}
+
+\subsection{Overview of Telos}
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.7\textwidth]{pipeline4.pdf}
+    \caption{Overall pipeline of Telos.}
+    % \caption{Fig \ref{fig:1}(A) shows the coverage of different RNA-Seq technology across the transcript length. This figure was obtained from \cite{CalvoRoitberg2024}. Fig \ref{fig:1}(B) shows the overall pipeline of this study.}
+    \label{fig:1}
+\end{figure}
+
+Telos is implemented as a two-stage classification framework (Fig.~\ref{fig:1}).
+In the first stage, Telos takes as input an aligned BAM file containing sequencing reads and
+a GTF file containing assembled transcripts. From the GTF file, Telos extracts
+candidate TSSs and TESs,
+and computes a set of engineered features for each site based on the
+distribution of nearby reads. These site-level features are then
+evaluated using a machine learning classifier, namely random forest (Telos-RF) or
+XGBoost (Telos-XGB) to estimate the probability that each TSS or TES is
+		  correct. In the second stage, Telos aggregates site-level information
+		  to evaluate transcripts as a whole. For each transcript, the features
+		  generated for its start and end sites, together with their predicted
+		  correctness probabilities, are concatenated. Additional
+		  transcript-level features are also incorporated, including basic
+		  statistics such as transcript length, minimum/maximum/mean exon
+		  length, and the lengths of the first and last exons. The resulting
+		  feature vector is then provided to a LightGBM classifier, which
+		  assigns a probability score reflecting the overall correctness of the
+		  predicted transcript.
+
+
+For each sequencing technology~(see~``\nameref{sec:datasets}''), Telos was trained on assemblies pooled from two independent transcript assemblers. This design dilutes assembler-specific biases and directs the model toward features intrinsic to biologically valid transcript boundaries, rather than artifacts of any single assembly algorithm. It also mitigates class imbalance arising from differences in assembler output size which is a non-trivial concern given the substantially larger candidate sets produced by tools such as StringTie relative to IsoQuant. Together, these properties reduce susceptibility to overfitting the error profile of a given assembler and improve generalization across assembly methods.
+
+
+\subsection{Datasets}
+\label{sec:datasets}
+To comprehensively train and evaluate Telos, we compiled a vast set of transcriptomic
+datasets spanning across diverse biological contexts and sequencing modalities~(Additional file~1: Table~S1). 
+The training dataset: \textit{Human-Train} set consists of four human cell-line datasets selected to represent the major sequencing modalities considered in this study: Oxford Nanopore Technologies (ONT)  direct RNA (dRNA) sequencing from NA12878, ONT cDNA sequencing from WTC11, Pacific Biosciences (PacBio) Iso-Seq sequencing from GM12878, and Illumina short-read RNA-seq from BJ cells. These technologies exhibit distinct coverage profiles, error characteristics, and transcript-end biases. For example, ONT dRNA sequencing preserves native RNA molecules but frequently exhibits reduced coverage toward transcript $5'$ ends, whereas cDNA-based protocols may under-represent transcript $3'$ ends. PacBio Iso-Seq provides highly accurate full-length transcript sequences, while short-read RNA-seq offers substantially greater sequencing depth but only indirect evidence of complete transcript structures. Because these technologies differ substantially in their underlying signal characteristics, Telos trains separate models for each sequencing modality. 
+
+
+The \textit{Human-Test} category contains eighteen independent human datasets comprising nine long-read and nine short-read transcriptomes generated from multiple cell types, sequencing batches, and experimental conditions. These datasets were not used during model training and serve as the primary benchmark throughout this study. Performance on this cohort evaluates the ability of Telos to generalize to unseen human datasets while remaining within the same species and sequencing technologies represented during training.
+
+To assess cross-species generalization, the \textit{Mouse-Test} category includes four \textit{Mus musculus} datasets from the F121-9 cell line spanning ONT cDNA, ONT dRNA, PacBio Iso-Seq, and Illumina sequencing. Because no mouse data were used during training, this evaluation provides a stringent test of whether the sequence- and assembly-derived features learned from human remain predictive in an independent mammalian genome.
+
+The \textit{Tissue-Test} category consists of primary human kidney, brain, heart, and skin transcriptomes generated using the same sequencing technologies. Unlike the immortalized cell lines used for training, primary tissues
+harbor heterogeneous cell populations and hence greater
+transcriptomic complexity, including tissue-specific and low-abundance
+isoforms.
+Evaluation on primary tissues therefore provides an important assessment
+of model robustness in biologically realistic settings beyond the
+training distribution.
+
+\subsection{Annotations}
+\label{sec:annotation}
+Reference annotations were used to define ground truth for both site-level
+and transcript-level analyses.
+For TSS and TES evaluation, a candidate transcript boundary was considered
+correct when it fell within $\pm50$~nt of an annotated TSS or TES, respectively; this tolerance accommodates minor alignment
+discrepancies and strand-specific sequencing offsets while preserving
+biologically meaningful resolution~\cite{CalvoRoitberg2024}.
+For transcript-level evaluation, an assembled transcript was considered
+correct only when its intron chain exactly matches that of an annotated isoform.
+ 
+Transcript annotation resources differ substantially in their curation
+strategies and transcriptome coverage.
+RefSeq emphasizes a conservative, highly curated set of transcript models
+with stringent experimental support~\cite{RefSeq}, whereas GENCODE
+and Ensembl provide more comprehensive catalogs of alternative isoforms,
+novel transcripts, and non-coding RNAs~\cite{Dyer2024}.
+As a consequence, transcript structures, TSSs, and TESs frequently
+disagree across annotation frameworks, and annotation choice can
+profoundly influence transcriptomic analyses~\cite{MANE}.
+Unless otherwise stated, all primary analyses used GENCODE annotations~\cite{gencode},
+with human datasets evaluated against GENCODE on GRCh38 genome and mouse
+datasets against GENCODE mouse annotations on GRCm39 genome.
+To assess whether Telos learns general characteristics of biologically
+valid transcript structures rather than annotation-specific patterns,
+we additionally performed cross-annotation experiments using
+Ensembl and RefSeq annotations.
+
+Finally, all models presented in this study were trained exclusively on chromosomes 1--10 and validations are done on the remaining chromosomes, ensuring complete genomic separation between training and evaluation even when testing on independent datasets.
+
+
+\subsection{Scoring TSS and TES}
+\label{sec:tss_tes_scoring}
+
+Although the primary goal of this study is to improve transcript assembly by
+scoring and ranking complete transcript models, the first stage of Telos
+focuses on independently evaluating TSS and TES sites produced by different
+assemblers. All Stage~I experiments reported in this section use the
+\textit{Human-Test} cohort described in the~``\nameref{sec:datasets}'' section
+(18 independent human cell-line datasets withheld from training). In each case, GENCODE annotation was used as the ground truth.
+
+In this stage, we assessed the performance of 
+classifier-assembler combinations 
+%%TODO: all *training* datasets? (we can simply remove the following 4 words)
+%%across all training datasets 
+%TODO: discuss mean abundance
+using precision-recall (PR) curves (Figs.~\cref{fig:lr-tss,fig:lr-tes,fig:sr-tss,fig:sr-tes}). For comparison, baseline PR curves were generated by ranking candidate sites solely on transcript abundance, computed as the mean abundance of the assembled transcripts that contributed each site. 
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.99\textwidth]{lr-tss.pdf}
+    % \vspace{-20px}
+    \caption{Precision-recall curves for TSS classification across long-read sequencing datasets. Panels (a)-(c), (d)-(f), and (g)-(i) show results for PacBio, cDNA, and direct RNA (dRNA) datasets, respectively, with each panel representing a distinct test dataset. Within each panel, curves are shown for assemblies derived from StringTie (blue) and IsoQuant (orange). Solid and dash-dot lines denote Telos--RF and Telos--XGB predictions, respectively; dashed lines indicate the abundance-based baseline.
+    }
+    \label{fig:lr-tss}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.99\columnwidth]{lr-tes.pdf}
+    \caption{Precision-recall curves for TES classification across long-read sequencing datasets. Panels (a)-(c), (d)-(f), and (g)-(i) show results for PacBio, cDNA, and direct RNA (dRNA) datasets, respectively, with each panel representing a distinct test dataset. Within each panel, curves are shown for assemblies derived from StringTie (blue) and IsoQuant (orange). Solid and dash-dot lines denote Telos--RF and Telos--XGB predictions, respectively; dashed lines indicate the abundance-based baseline.
+    }
+    \label{fig:lr-tes}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.99\columnwidth]{sr-tss.pdf}
+    \caption{Precision-recall curves for TSS classification across short-read sequencing datasets. Each panel shows PR curves for TSS prediction for a particular test dataset. Within each panel, curves are shown for assemblies derived from StringTie (blue) and Scallop2 (orange). Solid and dash-dot lines denote Telos--RF and Telos--XGB predictions, respectively; dashed lines indicate the abundance-based baseline.}
+    \label{fig:sr-tss}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.99\columnwidth]{sr-tes.pdf}
+    \caption{Precision-recall curves for TES classification across short-read sequencing datasets. Each panel shows PR curves for TES prediction for a particular test dataset. Within each panel, curves are shown for assemblies derived from StringTie (blue) and Scallop2 (orange). Solid and dash-dot lines denote Telos--RF and Telos--XGB predictions, respectively; dashed lines indicate the abundance-based baseline.}
+    \label{fig:sr-tes}
+\end{figure}
+
+
+
+To compare the area under precision-recall curve (AuPR) values for each test dataset, we summarized results as bar plots in Additional file~1: Fig.~S1. Telos demonstrates substantial improvements over abundance-based baselines across all dataset types and assemblers. For TSS detection, Telos achieves average improvements of 14.5-44.9\% across dataset groups, with the highest gains observed for PacBio datasets (26.0\% with StringTie, 23.9\% with IsoQuant) and short-reads datasets using Scallop2 assemblers (44.9\%). For TES detection, improvements range from 7.2-77.8\%, with short-reads datasets showing the most dramatic enhancements (29.1\% with StringTie, 77.8\% with Scallop2). Notably, dRNA datasets exhibit more modest improvements (7.0-8.0\%), while cDNA and PacBio datasets show consistent gains of 7.2-15.2\%. These results demonstrate that Telos provides robust performance improvements across diverse sequencing technologies and assembly approaches, with particularly strong benefits for short-read sequencing data.
+Observe also that both Telos-RF and Telos-XGB classifiers produce nearly identical results across datasets and assemblers, suggesting that classifier choice has minimal impact when supplied with a well-engineered feature set.
+
+
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=\linewidth]{tss-bars.pdf}
+%     \caption{AuPR for TSS prediction across the \textit{Human-Test}
+%     datasets.
+%     Each bar represents the AuPR values
+%     for a single dataset.
+%     Blue, orange and green bars correspond to the abundance-based baseline,
+%     Telos--RF, and Telos--XGB, respectively.
+%     Bars are grouped by sequencing technology (PacBio, ONT cDNA, ONT dRNA,
+%     and short-read Illumina).
+%     The upper panel uses StringTie as the underlying assembler; the lower
+%     panel shows results for IsoQuant (long reads) and Scallop2 (short reads)}
+%     \label{fig:stage1_barplot_tss}
+% \end{figure}
+
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=\linewidth]{tes-bars.pdf}
+%     \caption{AuPR for TES prediction across the \textit{Human-Test}
+%     datasets.
+%     Layout as in Figure~\ref{fig:stage1_barplot_tss}.
+%     Blue, orange and green bars correspond to the abundance-based baseline,
+%     Telos--RF, and Telos--XGB, respectively.
+%     Bars are grouped by sequencing technology, with the upper and lower
+%     panels corresponding to StringTie and IsoQuant/Scallop2 assemblies,
+%     respectively.}
+%     \label{fig:stage1_barplot_tes}
+% \end{figure}
+
+% Telos consistently achieves a significantly larger AuPR across all datasets, demonstrating clear improvements over the baseline. 
+Across short-read data, StringTie consistently outperforms Scallop2 as a
+baseline for TSS/TES classification (Figs.~\cref{fig:sr-tss,fig:sr-tes}). Interestingly, we observe atypical behavior in the IsoQuant abundance-ranked baseline for TSS classification: as the abundance threshold is increased, recall decreases but precision also decreases, rather than increasing as would normally be expected (Fig.~\cref{fig:lr-tss}). Abundance is the ranking variable used to generate the baseline PR curve. A similar pattern is observed for short-reads datasets, although the effect is less pronounced (Figs.~\cref{fig:sr-tss,fig:sr-tes}). In contrast, for StringTie predictions, precision does increase as recall decreases; however, the gains are often negligible in the high-recall region (Figs.~\cref{fig:lr-tss,fig:lr-tes,fig:sr-tss,fig:sr-tes}). Taken together, these results indicate that even for highly expressed transcripts, assemblers frequently fail to accurately predict TSS (and, to a lesser extent, TES) positions. Telos-XGB achieves the strongest overall performance, with the most
+pronounced improvements in the high-recall region across all datasets;
+Telos-RF likewise outperforms the baseline in all but one dataset
+(ONT cDNA NA12878).
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.99\textwidth]{jaccard-cs.pdf}
+	\caption{Agreement between assemblers on TSSs and TESs. Each bar shows the Jaccard similarity between the sites reported by StringTie and by IsoQuant or Scallop2 for each \textit{Human-Test} dataset, for TSSs (top) and TESs (bottom). Grey bars show all candidate sites (baseline), and orange and blue bars show the sites retained after removing those that Telos-RF and Telos-XGB, respectively, classify as false positives. Dashed vertical lines separate sequencing technologies. Two sites are considered the same if they lie within $\pm50$~nt of each other.}
+    \label{fig:overlap}
+\end{figure}
+
+
+
+The TSSs and TESs predicted by different assemblers vary substantially,
+highlighting the limited accuracy of existing methods. Jaccard similarity is commonly employed to quantify set-based overlap. 
+Fig.~\ref{fig:overlap} compares the Jaccard similarity of TSS/TES
+predictions from two assemblers before and after applying Telos to
+filter false positives. 
+Across all datasets, concordance between the two
+assemblers increases markedly after filtering, providing strong evidence that the majority of
+inconsistent predictions correspond to spurious endpoints that Telos
+effectively identifies and removes.
+Collectively, these findings demonstrate that the Stage~I model
+reliably discriminates between true and false TSSs/TESs across
+sequencing platforms and assemblers, establishing a solid foundation for
+transcript-level scoring in Stage~II.
+
+
+All features reported above were extracted using a context window of
+$\pm100$~nt centered on each candidate site.
+To assess sensitivity to this choice, we repeated training and
+evaluation with window sizes of $\pm25$ to $\pm200$~nt on the eighteen \textit{Human-Test} validation chromosomes
+(the TSS and TES rows of Additional file~1: Fig.~S2).
+Classification performance improved slightly from $\pm25$ to
+$\pm50$~nt, reflecting the gain from capturing the full coverage
+transition at transcript ends.
+Performance plateaued at $\pm100$~nt and did not increase appreciably
+with larger windows.
+Larger windows also increased feature-extraction runtime substantially.
+We therefore adopted $\pm100$~nt as the default, balancing classification
+accuracy with computational efficiency.
+
+
+To characterize which signal categories drive Stage~I classification,
+we computed feature importance from the random forest
+model and XGBoost importance, and examined the top-10 features
+across all technology-site type combinations
+(Additional file~1: Figs.~S3 and~S4).
+% Three coverage-shift features, namely \texttt{delta\_coverage},
+% \texttt{coverage\_gradient\_sharpness}, and \texttt{coverage\_efficiency}
+% appeared in the top~10 across all twelve
+% technology, site-type, and classifier conditions,
+% making them the most universally informative signals in the feature set.
+Coverage-shift and coverage-gradient features, including \texttt{delta\_coverage},
+\texttt{coverage\_sharpness}, and \texttt{coverage\_efficiency},
+recurred among the top-ranked features across technologies and model configurations,
+indicating that local changes in read coverage are broadly informative for transcript-end classification.
+For short-read TES prediction, $k$-mer composition features dominated
+the Telos-XGB model entirely: \texttt{k3\_most\_frequent\_kmer\_ratio}
+alone accounted for 49.0\% of total importance, with
+\texttt{k3\_repeat\_kmers} contributing a further 11.6\%.
+This reflects the well-characterized AU-rich sequence context and
+poly(A) signal hexamers that define mammalian transcription end
+sites~\cite{Tian2005}, which short reads can resolve with nucleotide
+precision.
+
+% True transcript termini correspond to abrupt transitions in local read
+% depth~\cite{Workman2019}; \texttt{delta\_coverage} directly quantifies
+% this drop, while \texttt{coverage\_gradient\_sharpness} captures how
+% steeply and focally it occurs.
+
+
+% For TSS prediction specifically, \texttt{coverage\_after} i.e., the mean
+% depth in the window downstream of the candidate site is ranked as the
+% single strongest feature in cDNA (XGBoost normalised importance: 0.259)
+% and dRNA (0.219) models.
+
+% % consistent with the step increase in coverage
+% % that marks transcript initiation.
+% In PacBio TSS models, \texttt{read\_start\_density} displaced
+% \texttt{coverage\_after} as the top feature (XGBoost: 0.229), reflecting
+% the high positional accuracy of PacBio read starts, which cluster tightly
+% at true TSSs~\cite{CalvoRoitberg2024}.
+ 
+% For TES prediction across long-read technologies, soft-clip statistics
+% constituted the second most important feature category.
+% \texttt{num\_clips} ranked first among all features in the PacBio TES
+% Telos-XGB model (importance: 0.268) and second in the dRNA TES Telos-XGB
+% model (0.045), and appeared in the top~10 in six of six TES conditions.
+
+
+% % Soft-clipped bases accumulate at read termini because the final
+% % nucleotides of a read frequently lack a precise genomic match when reads
+% % overhang the true $3'$ boundary~\cite{Soneson2019,CalvoRoitberg2024};
+% \texttt{softclip\_bias}, which measures the strand asymmetry of these
+% clipped bases, provided complementary signal particularly in PacBio and
+% cDNA models.
+% For dRNA TES prediction, \texttt{read\_end\_density} was dominant
+% (Telos-XGB: 0.257), a pattern attributable to the $3'$-to-$5'$ sequencing
+% direction of the dRNA protocol, which generates highly accurate $3'$
+% termini~\cite{Workman2019,Chen2025}.
+ 
+% Two technology-specific patterns merit particular attention.
+% In short-read TSS models, \texttt{strand\_ratio} was the most important
+% feature for both Telos-RF (0.098) and Telos-XGB (0.205), substantially
+% outranking all coverage features.
+% % Short-read libraries are typically strand-specific, so the proportion
+% % of reads mapping to the sense strand at a candidate TSS provides a
+% % strong, low-noise discriminator unavailable to unstranded long-read data.
+% %
+% %For short-read TES prediction, $k$-mer composition features dominated
+% %the Telos-XGB model entirely: \texttt{k3\_most\_frequent\_kmer\_ratio}
+% %alone accounted for 49.0\% of total importance, with
+% %\texttt{k3\_repeat\_kmers} contributing a further 11.6\%.
+% %This reflects the well-characterised AU-rich sequence context and
+% %poly(A) signal hexamers that define mammalian transcription end
+% %sites~\cite{Tian2005}, which short reads can resolve with nucleotide
+% %precision despite their fragmented transcript coverage.
+% %
+% % Finally, \texttt{five\_prime\_degradation\_score} appeared consistently
+% % in the top~10 for TSS prediction across cDNA, dRNA, and PacBio
+% % technologies, capturing the gradient of $5'$ read truncation that
+% % distinguishes artefactually truncated transcripts from genuine
+% % alternative TSSs.
+% The close agreement between Telos-RF and Telos-XGB importance rankings
+% across all conditions indicates that these signals reflect genuine
+% biological properties of transcript termini rather than
+% model-specific fitting artifacts.
+
+
+\subsection{Scoring transcripts}
+\label{sec:transcript_scoring}
+
+% \FloatBarrier
+
+We now present our results that Telos improves transcript assembly.
+It is well known that the predicted abundance (by an assembler) highly
+relates to their correctness~\cite{scallop,scallop2,StringTie2,stringtie,transcomb,isoquant}. 
+Hence, ranking transcripts by their abundances
+are a common practice in transcriptomic research.
+The precision-recall curves, by varying the abundance, is often drawn
+to compare different assemblers.
+This serves as our baseline method.
+Recall that Telos eventually
+assigns a confidence score to each transcript in the input assembly. 
+We draw the precision-recall curve by varying this score
+to compare with the baseline methods.
+We also report the area under the PR curves for quantitative evaluations.
+In all methods, ground-truth are again defined using the annotation, where we
+labeled transcripts as true if they matched a known isoform in the annotation
+and false otherwise. 
+Because the entire annotation was treated as the ``true set'', while the
+transcripts expressed in a given RNA-seq sample typically represent only a
+small subset of the annotation, recall values are generally low across all
+methods; nevertheless, the relative recall among methods still provides a
+meaningful and fair comparison of their performance. Specifically, transcript-level recall is the number of reference
+transcripts whose intron chain is exactly matched by an assembled
+transcript, divided by the number of all multi-exon reference transcripts on the evaluation chromosomes, whether or not they are expressed in the
+sample. Because precision cannot exceed one, transcript-level AuPR is
+bounded by the maximum recall, which equals the sensitivity of the input
+assembly. Site-level recall, in contrast, is computed over the candidate
+sites in the assembly. Transcript-level AuPR values are therefore much
+lower than site-level values and should be compared between methods on
+the same assembly. Telos re-ranks the assembled transcripts without adding
+or removing any, so the maximum recall is identical for Telos and the
+baseline. The exact commands used for alignment, assembly, labeling, and
+precision-recall evaluation are listed in Additional file~1:
+Supplementary Note~6.
+
+We evaluated Stage~II transcript scoring on the \textit{Human-Test} cohort
+using assemblies produced by StringTie and IsoQuant for long-read data
+and by StringTie and Scallop2 for short read Illumina data.
+As in Stage~I, ground truth was defined using GENCODE annotations: 
+a transcript was labeled correct if its intron chain matched that of an annotated isoform (see~``\nameref{sec:annotation}'').
+
+%It is important to note that the x-axis in these figures represents a low
+%recall range (<10\%), as all tools were evaluated against the reference
+%annotation. Because only a small fraction of annotated transcripts are
+%typically expressed, the overall recall values remain low. Despite this,
+
+
+%As a baseline method, we computed a composite score for each transcript by multiplying the classifier-predicted
+%probability with the transcript’s coverage value as reported by the assembler
+%to obtain the updated abundance estimate of the transcripts. 
+
+%Evaluations were conducted across long-read and short-read
+%datasets, using assemblies produced by IsoQuant, StringTie2, and Scallop2.
+
+
+
+\begin{figure}[htbp]
+  \centering
+    \includegraphics[width=0.99\textwidth]{lr-tr.pdf}
+    \caption{Precision-recall (PR) curves for transcript scoring on long-read
+  data across the \textit{Human-Test} cohort.
+  Rows correspond to sequencing technology: panels (a)--(c) PacBio,
+  (d)--(f) ONT cDNA, and (g)--(i) ONT dRNA.
+  Blue and orange curves show results for StringTie and IsoQuant assemblies,
+  respectively.
+  Distinct line styles distinguish the abundance-based baseline, Telos-RF, and Telos-XGB curves; blue and orange denote StringTie and IsoQuant assemblies, respectively. The Stage~II model uses LightGBM in all configurations.}
+    \label{fig:lr-tr}
+  % \vspace{0.5em}
+
+  
+  % \caption{Precision-Recall curves for all cross-validation datasets.}
+  % \label{fig:pr_cv_all}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+    \includegraphics[width=0.99\textwidth]{sr-tr.pdf}
+    \caption{Comparison of precision-recall (PR) curves for transcript scoring on short-read data. Blue and orange denote StringTie and Scallop2 assemblies, respectively. Distinct line styles distinguish the abundance-based baseline, Telos-RF, and Telos-XGB curves. The Stage~II model uses LightGBM in all configurations.}
+    \label{fig:sr-tr}
+  % \vspace{0.5em}
+
+  
+  % \caption{Precision-Recall curves for all cross-validation datasets.}
+  % \label{fig:pr_cv_all}
+\end{figure}
+
+
+% \begin{figure}[htb]
+%     \centering
+%     \includegraphics[width=0.99\linewidth]{tr-bars.pdf}
+%     \caption{AuPR for transcript prediction across the \textit{Human-Test}
+%   datasets, comparing the abundance-based baseline and Telos Stage~II.
+%   Upper and lower panels show results for StringTie and IsoQuant/Scallop2
+%   assemblies, respectively.
+%   Blue bars represent the baseline; orange and green bars represent
+%   Telos-RF and Telos-XGB, respectively.
+%   Bars are grouped by sequencing technology.}
+%     \label{fig:aupr}
+% \end{figure}
+
+
+PR curves for long-read and short-read datasets are shown in
+Figs.~\ref{fig:lr-tr} and~\ref{fig:sr-tr}, and the corresponding AuPR
+values are summarized in Additional file~1: Fig.~S1.
+Telos improves upon the baseline across all technology-assembler
+combinations, with mean AuPR gains ranging from 1.5\% (ONT dRNA,
+IsoQuant) to 16\% (short-read, StringTie).
+ 
+The largest and most consistent gains are observed for short-read and
+ONT cDNA datasets.
+For short-read assemblies, Telos achieves mean AuPR improvements of
+12.2\% over the Scallop2 baseline and 16\% over StringTie.
+For ONT cDNA, gains are similarly strong and consistent: 15.4\%
+over both IsoQuant and StringTie.
+ 
+For PacBio data, improvements are relatively moderate, ranging from 4.4 to 7.3\%.
+Notably, IsoQuant-based assemblies benefit more than StringTie-based ones
+(mean 6.8\% vs.\ 4.3\%), a reversal of the pattern seen for cDNA data.
+ONT dRNA datasets show the most modest improvements overall (1.3--6.0\%).
+The smaller gain for IsoQuant-assembled dRNA data (1.3\%) is consistent
+with the Stage~I finding that dRNA endpoint classification yields smaller
+improvements than other technologies (see~``\nameref{sec:tss_tes_scoring}'').
+
+ 
+Across all conditions, the choice of Stage~I classifier (random forest
+vs.\ XGBoost) has minimal effect on Stage~II AuPR (differences
+$\leq$1.0 percentage point), reinforcing the conclusion from
+the~``\nameref{sec:tss_tes_scoring}'' section that the engineered feature set
+rather than classifier architecture is the primary driver of performance.
+Given the scale of human transcriptome assemblies, even the modest gains
+observed for the data translate to the removal of a meaningful number
+of false-positive transcript models, improving the signal-to-noise ratio
+of downstream isoform analyses.
+ 
+Stage~II transcript scoring incorporates TSS and TES confidence scores and features
+derived from Stage~I using a context window of
+$\pm100$~nt (see~``\nameref{sec:tss_tes_scoring}'').
+To confirm that Stage~II results are not sensitive to this choice, we
+repeated the full two-stage pipeline with window sizes of $\pm25$ to $\pm200$~nt (the transcript-level row of Additional file~1: Fig.~S2).
+Transcript-level AuPR improved from $\pm25$ to $\pm50$~nt, plateaued
+at $\pm100$~nt, and did not increase appreciably at larger windows
+, mirroring the pattern observed at Stage~I.
+We therefore retained $\pm100$~nt as the default window size for all
+reported Stage~II results.
+
+%in terms of area under the precision-recall curve (AUPR) 
+
+
+            
+
+% We also observed that the performance boost provided by Telos was lowest on direct RNA (dRNA) datasets. Telos even performs slightly worse on IsoQuant assembled transcripts. This effect is consistent across both training and test samples. Unlike cDNA protocols, which amplify full-length reverse-transcribed molecules, dRNA sequencing captures native transcripts but is more prone to premature truncation at the $5'$ end. This biological limitation leads to incomplete reads and elevated alignment ambiguity near the transcription start site. Furthermore, the absence of PCR amplification in dRNA can result in lower and more variable coverage, making it more difficult for the classifier to confidently evaluate site-features. There are also fewer soft-clipped reads leading to less information for the model. 
+
+
+\subsection{Cross-species evaluation on mouse datasets}
+
+To assess cross-species generalizability, we applied Telos models trained
+exclusively on \textit{Human-Train} data (with GENCODE annotation serving as the training ground truth)
+to the four \textit{Mouse-Test} datasets from the F121-9 \textit{Mus musculus}
+cell line spanning ONT cDNA, ONT dRNA, PacBio, and Illumina short-read
+sequencing, without any retraining or fine-tuning.
+Ground truth was defined using GENCODE mouse annotations with the same
+$\pm50$~nt site-level tolerance criterion used throughout
+(see~``\nameref{sec:annotation}'').
+Assemblies were produced by StringTie and IsoQuant for long-read data and
+by StringTie and Scallop2 for short-read data, mirroring the human
+evaluation design.
+Performance on Stage~I TSS and TES classification and Stage~II transcript
+scoring is shown in Fig.~\ref{fig:mouse-tissue}(a).
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.99\linewidth]{fig-mouse-tissue.pdf}
+    \caption{Generalization of Telos to an independent species and to primary tissues without retraining. AuPR for Stage~I TSS prediction (top row), Stage~I TES prediction (middle row), and transcript-level scoring (bottom row) on \textbf{(a)} the \textit{Mouse-Test} cohort, and \textbf{(b)} the \textit{Tissue-Test} cohort. Models were trained on \textit{Human-Train} only; bars are grouped by sequencing platform. Dark hatched bars show the abundance-based baseline, while lighter and darker solid bars show Telos-RF and Telos-XGB, respectively.}
+    \label{fig:mouse-tissue}
+\end{figure}
+
+Telos improved TSS AuPR across all technology-assembler combinations, with
+relative gains ranging from 16.0\% (short-read StringTie) to 60.4\%
+(ONT cDNA StringTie).
+The strongest gains were observed for ONT cDNA and PacBio assemblies.
+For cDNA, IsoQuant improved from 0.62 to 0.81 (30.6\%), while StringTie,
+which starts from a substantially lower baseline (0.48), improved to 0.77
+(60.4\%).
+PacBio assemblies showed similarly strong absolute gains, reaching AuPR
+values of 0.77--0.79 from baselines of 0.56 for both assemblers
+(37.5--41.1\%).
+Short-read datasets showed the smallest absolute gains (0.43--0.50 to
+0.53--0.58), and notably, Telos-RF consistently
+outperformed Telos-XGB for short-read TSS prediction (Telos-RF: 0.56--0.58;
+Telos-XGB: 0.53), a pattern not observed for other technology classes.
+% This divergence likely reflects the greater weight Random Forest places
+% on \texttt{strand\_ratio} in the cross-species setting
+% (Section~\ref{sec:tss_tes_scoring}), where sequence-level features are
+% less transferable between human and mouse but strandedness remains
+% a robust signal.
+ 
+TES gains largely mirrored the TSS pattern, with 
+relative improvements ranged from 10.0\% (PacBio IsoQuant) to 83.7\%
+(short-read Scallop2).
+Short-read assemblies showed the most dramatic improvements: Scallop2
+gained 83.7\% and StringTie gained 52.0\%, consistent with
+the pattern observed on human data (see~``\nameref{sec:tss_tes_scoring}'').
+Among long-read technologies, ONT cDNA StringTie assemblies benefited
+most substantially (0.51 to 0.82, i.e., 60.8\%), while IsoQuant
+cDNA, dRNA, and PacBio IsoQuant assemblies, which already achieved strong
+baselines ($\geq$0.77), showed smaller relative but meaningful absolute
+gains.
+% For PacBio StringTie, Telos-XGB outperformed Random Forest by a notable
+% margin (0.88 vs.\ 0.82), a reversal of the short-read TSS pattern,
+% suggesting that the optimal classifier may be platform-dependent for
+% cross-species transfer.
+ 
+
+Improvements in TSS and TES identification translated into consistent,
+though more modest, gains in transcript-level scoring.
+Relative gains ranged from 1.2\% (ONT dRNA IsoQuant) to 21.1\%
+(short-read Scallop2), with RF and Telos-XGB performing
+nearly identically across all conditions ($\leq$2.2 percentage point
+difference).
+Short-read and ONT cDNA assemblies benefited most at the transcript level
+(9.7--21.1\% and 8.1--17.2\%, respectively), mirroring their Stage~I
+performance.
+
+ 
+Collectively, these results demonstrate that Telos generalizes effectively
+to an independent mammalian genome without retraining, with cross-species
+AuPR improvements of comparable or greater magnitude to those observed
+within human datasets.
+As in the human evaluation, even modest percentage improvements translate
+to a meaningful reduction in false-positive transcript models given the
+scale of mouse transcriptome assemblies.
+% The retention of performance across the human--mouse evolutionary distance
+% (\textasciitilde87--88\% coding sequence identity~\cite{mouse_genome})
+% supports the conclusion that the features learned by Telos reflect
+% conserved properties of transcript termini rather than human-specific
+% sequence patterns.
+
+
+
+\subsection{Generalization to primary tissue datasets}
+
+To evaluate model performance beyond cultured cell lines, we applied models trained exclusively on \textit{Human-Train} datasets to independent primary tissue RNA-seq samples without retraining. Performance was assessed for Stage I TSS and TES classification as well as transcript-level scoring (Fig.~\ref{fig:mouse-tissue}(b)).
+
+
+Telos consistently improved TSS prediction across all tissue datasets and sequencing technologies. Mean AuPR increased from 0.78 for the baseline to 0.93 and 0.94 for the Telos-RF and Telos-XGB models, respectively. Relative improvements ranged from 12.9--35.8\% across assembler-platform combinations. The largest gains were observed for short-read Scallop2 assemblies (35.8\%), followed by dRNA StringTie assemblies (26.7\%) and cDNA StringTie assemblies (25.7\%). Notably, all long-read datasets achieved TSS AuPR values above 0.93 following classification, with PacBio assemblies reaching approximately 0.97 regardless of the underlying assembler.
+
+TES prediction exhibited a similar trend. Mean AuPR increased from 0.82 for the baseline to 0.91 and 0.93 for the Telos-RF and Telos-XGB models, respectively. Relative improvements ranged from 2.1--79.2\%. As observed in the primary benchmark datasets, the largest improvements occurred in short-read assemblies, where AuPR increased by 29.7\% for StringTie and 79.2\% for Scallop2. Long-read datasets already exhibited strong baseline performance, resulting in smaller but consistent gains after applying Telos. Across dRNA, cDNA, and PacBio datasets, final TES AuPR values generally exceeded 0.90 and reached as high as 0.98.
+
+%We next evaluated whether improvements in transcript boundary identification translated into improved transcript ranking. 
+At transcript-level, Telos improved AuPR across all assembler-platform combinations, with relative gains ranging from 2.5--16.8\%. The largest gains were observed for short-read assemblies (11.8--16.8\%), followed by ONT cDNA datasets (8.4--12.9\%). Improvements for PacBio and dRNA datasets were more modest but remained consistent across assemblers. StringTie assembled transcripts improved more than IsoQuant assemblies. 
+
+\subsection{Cross-annotation evaluation}
+\label{sec:cross_annotation}
+
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=0.99\linewidth]{xanno_stringtie.pdf}
+%     \caption{Cross-annotation performance of Telos on the
+%     \textit{Human-Test} cohort (StringTie assemblies).
+%     Models were trained on GENCODE-derived labels and evaluated against
+%     RefSeq annotations without retraining.
+%     \textbf{(a)} Stage~I TSS AuPR, \textbf{(b)} Stage~I TES AuPR, and
+%     \textbf{(c)} transcript-level AuPR for StringTie assemblies across
+%     all test datasets.
+%     Blue bars represent the abundance-based baseline;  orange and green bars
+%     represent Telos-RF and Telos-XGB, respectively.
+%     Bars are grouped by sequencing platform .}
+%     \label{fig:xanno_stringtie}
+% \end{figure}
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=0.99\linewidth]{xanno_others.pdf}
+%     \caption{Cross-annotation performance of Telos on the
+%     \textit{Human-Test} cohort (IsoQuant and Scallop2 assemblies).
+%     Models were trained on GENCODE-derived labels and evaluated against
+%     RefSeq annotations without retraining.
+%     \textbf{(a)} Stage~I TSS AuPR, \textbf{(b)} Stage~I TES AuPR, and
+%     \textbf{(c)} transcript-level AuPR for IsoQuant (long-read) and
+%     Scallop2 (short-read) assemblies across all test datasets.
+%     Blue bars represent the abundance-based baseline;  orange and green bars
+%     represent Telos-RF and Telos-XGB, respectively.
+%     Bars are grouped by sequencing platform.}
+%     \label{fig:xanno_others}
+% \end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.99\linewidth]{fig-xanno.pdf}
+    \caption{Cross-annotation performance of Telos on the \textit{Human-Test} cohort. Models were trained on GENCODE-derived labels and evaluated against RefSeq annotations without retraining. The three rows show Stage~I TSS AuPR, Stage~I TES AuPR, and transcript-level AuPR, respectively, across all test datasets grouped by sequencing platform. Blue bars denote StringTie assemblies whereas the orange bars show IsoQuant (long reads) or Scallop2 (short reads) assemblies. Dark hatched bars show the abundance-based baseline, while lighter and darker solid bars show Telos-RF and Telos-XGB, respectively. The remaining five annotation pairings are shown in Additional file~1: Figs.~S5--S9.}
+    \label{fig:xanno}
+\end{figure}
+
+To test whether Telos depends on the annotation used to label its training data, we evaluated all six pairings of training and evaluation annotations among GENCODE, RefSeq, and Ensembl. Fig.~\ref{fig:xanno} shows models trained on GENCODE and evaluated against RefSeq. We chose this pairing as the main benchmark because GENCODE and Ensembl share most of their transcript models, whereas RefSeq is curated independently, relies more on experimental evidence than Ensembl/GENCODE, and differs from it most at the level of complete intron chains~\cite{irtool}. The other five pairings are shown in Additional file~1: Figs.~S5--S9. For this benchmark, the Stage~I and Stage~II models trained with GENCODE-derived labels on the \textit{Human-Train} datasets were evaluated, without retraining, on the \textit{Human-Test} cohort with RefSeq as the ground truth, using the same $\pm50$~nt site tolerance (see ``\nameref{sec:annotation}''). 
+
+
+Telos improved TSS prediction across all eight platform--assembler
+combinations under RefSeq evaluation, with relative gains ranging from
+28.7\% (short-read StringTie) to 74.9\% (short-read Scallop2), and
+final AuPR values exceeding 0.78 across all long-read conditions.
+Short-read Scallop2 assemblies benefited most, followed by PacBio
+(48.1--49.1\%), ONT cDNA (31.8--44.6\%), and ONT dRNA (31.0--31.2\%),
+which showed the smallest but still substantial gains.
+
+TES prediction likewise improved across all conditions (gains: 11.2--79.4\%),
+with short-read assemblies again showing the largest improvements
+(Scallop2: 79.4\%; StringTie: 43.9\%).
+Among long-read technologies, PacBio StringTie benefited most
+(30.9\%), followed by ONT dRNA (18.3\%) and PacBio IsoQuant (13.8\%).
+ONT cDNA IsoQuant TES showed the largest RF--XGB divergence in the
+entire evaluation (Telos-XGB: 12.9\% vs.\ Telos-RF: 2.2\%); all other
+conditions showed differences of $\leq$5 percentage points.
+
+At the transcript level, gains were more modest but consistent across
+all conditions (Telos-XGB: 1.6--14.4\%), mirroring the pattern established
+in the primary human evaluation (see~``\nameref{sec:transcript_scoring}'').
+Short-read assemblies improved most (StringTie: 14.4\%; Scallop2:
+11.6\%), followed by ONT cDNA (12.4--13.3\%), while PacBio and ONT dRNA
+showed the smallest gains (1.6--6.3\%).
+In all assemblies, Telos-RF and Telos-XGB performed similarly.
+
+The choice of reference annotation is known to change the outcome of transcript-level benchmarks, and can even reverse the ranking of assemblers~\cite{irtool}. Here, changing the evaluation annotation affected the two levels in opposite directions. At the site level,
+RefSeq annotates far fewer distinct TSSs and TESs than the GENCODE annotation (43,557 vs 107,285 TSSs
+and 37,698 vs 89,712 TESs on the evaluation chromosomes respectively). Many candidate sites that are correct under GENCODE
+are therefore incorrect under RefSeq, which lowered the baseline AuPR. However, Telos continued to rank the
+annotated sites highly, so its gains over the baseline were larger. At the transcript level, the effect was
+reversed: RefSeq contains fewer multi-exon transcripts on the evaluation chromosomes (96,282 vs 116,404), so
+the same assembly recovers a larger fraction of them and consequently the baseline AuPR was higher. Because the relative
+gain is the absolute gain divided by this higher baseline, it was slightly smaller under RefSeq (e.g. 14.4\%
+vs 16.0\% for short-read StringTie assemblies), even though the absolute gain was similar or larger.
+Taken together, these results demonstrate that Telos does not overfit to
+GENCODE-specific annotation patterns: performance is sustained and in
+some cases stronger when evaluated against an independent annotation
+framework with different curation criteria.
+
+\subsection{Generalization and preservation of novel transcripts}\label{sec:novel_transcripts}
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=0.99\linewidth]{refseq-novel-stringtie.pdf}
+%     \caption{Performance of Telos on RefSeq-novel sites and transcripts
+%     (StringTie assemblies).
+%     Models were trained on RefSeq-derived labels and evaluated on TSSs,
+%     TESs, and transcript models absent from RefSeq. GENCODE annotation was used as the true set for validation.
+%     \textbf{(a)} Stage~I TSS AuPR, \textbf{(b)} Stage~I TES AuPR, and
+%     \textbf{(c)} transcript-level AuPR across all \textit{Human-Test}
+%     datasets.
+%     Blue bars represent the abundance-based baseline;  orange and green bars
+%     represent Telos-RF and Telos-XGB, respectively, grouped by sequencing
+%     platform.}
+%     \label{fig:refseq-novel-stringtie}
+% \end{figure}
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=0.99\linewidth]{refseq-novel-other.pdf}
+%     \caption{Performance of Telos on RefSeq-novel sites and transcripts
+%     (IsoQuant and Scallop2 assemblies).
+%     Experimental design as in Figure~\ref{fig:refseq-novel-stringtie}.
+%     \textbf{(a)} Stage~I TSS AuPR, \textbf{(b)} Stage~I TES AuPR, and
+%     \textbf{(c)} transcript-level AuPR for IsoQuant (long-read) and
+%     Scallop2 (short-read) assemblies.
+%     Blue bars represent the abundance-based baseline;  orange and green bars
+%     represent Telos-RF and Telos-XGB, respectively.}
+%     \label{fig:refseq-novel-other}
+% \end{figure}
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=0.99\linewidth]{aug-novel-stringtie.pdf}
+%     \caption{Performance of Telos on an augmented annotation including
+%     assembler-supported novel features for StringTie assemblies.
+%     Novel TSSs, TESs, and transcripts absent from GENCODE but
+%     independently supported by both assemblers were added to the GENCODE
+%     annotation and treated as positives during evaluation.
+%     \textbf{(a)} Stage~I TSS AuPR, \textbf{(b)} Stage~I TES AuPR, and
+%     \textbf{(c)} transcript-level AuPR across all \textit{Human-Test}
+%     datasets.
+%     Blue bars represent the abundance-based baseline;  orange and green bars
+%     represent Telos-RF and Telos-XGB, respectively, grouped by sequencing
+%     platform.}
+%     \label{fig:novel_aug_stringtie}
+% \end{figure}
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=0.99\linewidth]{aug-novel-other.pdf}
+%     \caption{Performance of Telos on an augmented annotation including
+%     assembler-supported novel features for IsoQuant and Scallop2 assemblies.
+%     Experimental design as in Figure~\ref{fig:novel_aug_stringtie}.
+%     \textbf{(a)} Stage~I TSS AuPR, \textbf{(b)} Stage~I TES AuPR, and
+%     \textbf{(c)} transcript-level AuPR for IsoQuant (long-read) and
+%     Scallop2 (short-read) assemblies.
+%     Blue bars represent the abundance-based baseline;  orange and green bars
+%     represent Telos-RF and Telos-XGB, respectively.}
+%     \label{fig:novel_aug_other}
+% \end{figure}
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=0.99\linewidth]{fig-novel.pdf}
+    \caption{Performance on sites and transcripts absent from the training annotation. \textbf{(a)} In the RefSeq-novel evaluation, models trained on RefSeq labels are evaluated only on sites and transcripts absent from RefSeq, with GENCODE as the ground truth. \textbf{(b)} In the augmented-GENCODE evaluation, novel sites and transcripts that both assemblers recover independently are added to GENCODE and count as correct. The rows show the AuPR for TSS, TES, and transcript scoring on each \textit{Human-Test} dataset, grouped by sequencing technology. Blue bars show StringTie assemblies, and orange bars show IsoQuant (long reads) or Scallop2 (short reads) assemblies. For each assembler, the hatched bar shows the abundance-based baseline, and the light and dark solid bars show Telos-RF and Telos-XGB, respectively.}
+    \label{fig:novel}
+\end{figure}
+
+A central concern for any supervised method trained on reference
+annotations is whether it suppresses unannotated transcripts
+rather than recognizing them as biologically valid.
+We address this with two complementary experiments.
+
+First, we trained Telos on RefSeq-derived labels and evaluated it on sites
+and transcripts absent from RefSeq, using GENCODE as ground truth. This
+directly tests whether the model generalizes to transcripts
+unseen during training
+(Fig.~\ref{fig:novel}(a)).
+Because GENCODE is substantially richer than RefSeq in alternative
+isoforms, novel exons, and alternative splicing~\cite{Frankish2015},
+the set of GENCODE-annotated sites absent from RefSeq is large and
+biologically diverse, making this a strict test of generalization.
+
+Second, we constructed an augmented ground truth for each dataset by
+adding high-confidence novel endpoints and transcripts, those
+absent from GENCODE but independently supported by both assemblers, to
+the GENCODE annotation, and evaluated performance against this augmented
+positive set
+(Fig.~\ref{fig:novel}(b)). Transcript endpoints were considered concordant if they fell within
+$\pm$50~nt of one another. Two transcripts were considered identical
+if both their endpoints and exon chain matched.
+
+
+On RefSeq-novel sites (Fig.~\ref{fig:novel}(a)), 
+Telos improved TSS prediction across all
+technology--assembler combinations, with Telos-XGB gains of 14.4--41.4\%
+and a mean baseline of 0.760 rising to 0.929.
+Short-read assemblies benefited most (mean gain 29.4\%), followed by
+PacBio (22.5\%), ONT cDNA (23.6\%), and ONT dRNA (15.6\%).
+TES gains were similarly consistent (Telos-XGB: 5-75.2\%), again led by
+short-read assemblies (mean 50.1\%), while long-read technologies showed
+smaller but uniform improvements (6.7--12.8\%).
+At the transcript level, gains were modest but positive across all
+conditions (Telos-XGB: 1.4--15.4\%), with short-read (11.6\%) and ONT cDNA
+(12.7\%) assemblies improving most.
+Telos-RF and Telos-XGB performed within 1 percentage point of each other
+across all RefSeq-novel conditions.
+
+
+The augmented-annotation experiment (Fig.~\ref{fig:novel}(b))
+shows that Telos does not suppress
+novel transcript features.
+On average, approximately 5,000 novel TSSs, 4,900 novel TESs, and 1,800
+novel transcript models were added to the positive set per dataset,
+with counts varying by technology: ONT dRNA contributed the fewest
+($\sim$1,700 novel TSSs, $\sim$670 novel transcripts), while short-read
+and PacBio assemblies contributed the most ($\sim$6,500--7,500 novel
+TSSs, $\sim$2,200--2,500 novel transcripts).
+One subtlety in interpreting these results is that expanding the positive
+set increases the AuPR denominator without changing the pool of
+scorable candidates, so the absolute number of correctly ranked novel
+models recovered by Telos is larger than the percentage gain alone
+suggests.
+TSS and TES gains remained
+consistent with those on the primary \textit{Human-Test} cohort
+(see~``\nameref{sec:transcript_scoring}''): TSS improvements of 5.7--38.3\%
+and TES improvements of 4.9--60.6\% followed the same platform
+ordering, with short-read assemblies benefiting most and ONT dRNA least.
+Transcript-level gains (1.2--14.9\%) were likewise comparable to the
+primary cohort (1.5--16\%), with short-read assemblies improving by
+11.8--14.9\%, ONT cDNA by 11.5--13\%, and PacBio and ONT dRNA
+by 1.2--6.5\%.
+Telos-RF and Telos-XGB agreed within 2 improvement percentage points across all
+conditions, with the sole exception of ONT cDNA IsoQuant TES
+(Telos-XGB: 6.3\% vs.\ Telos-RF: 1.3\%), a divergence consistent
+with the pattern observed in the cross-annotation evaluation
+(see~``\nameref{sec:cross_annotation}'').
+
+
+% p
+
+\section{Discussion}
+\label{sec:disc}
+Telos demonstrates that explicitly modeling transcript start and end sites
+is an effective route to improving transcript assembly.
+Using a deliberately simple design, standard ensemble classifiers trained on
+engineered, alignment-derived features, Telos consistently improves on the
+abundance-based ranking of assembled transcripts across diverse sequencing
+technologies, assemblers, species, and tissues. Abundance
+(coverage or transcripts per million, TPM) ranking is the prevailing way assembled
+transcripts are prioritized and filtered in practice by widely used assemblers
+such as StringTie~\cite{StringTie2}, IsoQuant~\cite{isoquant} and Scallop2~\cite{scallop2}, and the strong
+coupling between predicted abundance and correctness is the basis of essentially
+all flow-based assembly methods~\cite{scallop,scallop2,StringTie2,stringtie,transcomb,isoquant}.
+Telos adds an orthogonal, learnable
+post-assembly scoring layer on top of any assembler's output, and the gains it
+delivers are therefore gains over current best practice. Independent of the precision--recall comparisons, the
+sharp increase in cross-assembler concordance after Stage~I filtering
+(Fig.~\ref{fig:overlap}) provides assembler-agnostic evidence that the sites
+Telos removes are genuinely spurious.
+
+A central concern for any supervised method trained on reference annotations is
+that it may simply learn to reproduce its training annotation and thereby
+penalize biologically valid but unannotated transcript structures. Our results
+argue against this. When trained on RefSeq labels and evaluated specifically on
+sites and transcripts that are absent from RefSeq but present in the richer
+GENCODE catalog, Telos ranked these unseen
+boundaries and isoforms well above the abundance baseline (mean novel-TSS AuPR
+rising from $0.760$ to $0.929$). The complementary augmented-annotation
+experiment, in which thousands of assembler-corroborated novel TSSs, TESs, and
+transcripts per dataset were added to the positive set, yielded improvements of
+the same magnitude as on the primary annotated benchmark. Together these
+experiments indicate that Telos recognizes authentic termini that it has never
+seen during training, rather than suppressing novelty, a property that is
+essential if the method is to be used on incompletely annotated samples.
+
+These findings also clarify the precise sense in which Telos is independent of
+annotation. The model never consults annotations or genomic coordinates at
+inference time; annotations are used only to assign training labels. Because
+RefSeq, GENCODE, and Ensembl differ substantially in curation philosophy and
+transcriptome coverage~\cite{RefSeq, gencode, Dyer2024, Frankish2015}, a model that had
+merely memorized one annotation would be expected to degrade when evaluated
+against another. Instead, performance was sustained, and in several cases
+stronger, across all six ordered cross annotation training/evaluation combinations   
+(see~``\nameref{sec:cross_annotation}''), including the GENCODE-trained,
+RefSeq-evaluated setting that represents the largest divergence in annotation
+philosophy. We therefore describe Telos as a method that learns alignment-derived signatures of true
+transcript termini that are largely invariant to the choice of annotation
+used for supervision. 
+
+The same robustness extends beyond the human cell lines used for training.
+Without any retraining or fine-tuning, human-trained models improved TSS, TES,
+and transcript-level ranking on an independent mouse cell line and on primary
+human kidney, brain, heart, and skin tissues, settings that differ markedly
+from cultured cells in cellular heterogeneity, isoform diversity, and the
+abundance distribution of expressed transcripts. The retention of performance
+across this evolutionary and biological distance reinforces the interpretation
+that the learned features reflect conserved, mechanistic properties of
+transcript ends rather than human- or cell-line-specific idiosyncrasies.
+
+% Our feature-importance analysis offers a biological explanation for this
+% transferability (Figure S1 and S2). For TSS prediction across
+% all long-read technologies, the most informative features describe the
+% accumulation of read starts and the downstream rise in coverage
+% (\texttt{read\_start\_density}, \texttt{coverage\_after}, \texttt{delta\_coverage},
+% \texttt{coverage\_efficiency}, and related coverage-gradient measures). This is
+% exactly the signature of transcription initiation, where many independent
+% molecules begin at a common position and coverage steps up immediately
+% downstream of a true start site~\cite{Workman2019}. For TES prediction, the
+% dominant signals shift to features of read termination---\texttt{read\_end\_density},
+% \texttt{coverage\_before}, and soft-clip statistics such as \texttt{num\_clips}
+% and \texttt{softclip\_bias}. Soft-clipped bases accumulate at transcript $3'$
+% ends because reads overhang the cleavage site or carry untemplated and poly(A)
+% sequence that fails to align~\cite{Soneson2019,Workman2019}, consistent with the
+% canonical AAUAAA/AU-rich polyadenylation signal and downstream cleavage geometry
+% that define mammalian $3'$ ends~\cite{Tian2005}. The feature
+% landscape for short-read data differs in an equally interpretable way: because
+% short reads rarely span a complete terminus, sequence-composition and $k$-mer
+% features (together with strand information for stranded libraries) carry
+% proportionally more of the signal, particularly for TES classification. Across
+% every condition, Telos-RF and Telos-XGB ranked the same feature classes as most
+% important, which together with their near-identical predictive performance and
+% the stability of results across context-window sizes
+% (Figure S3) indicates that Telos's accuracy is driven by
+% biologically meaningful boundary signals rather than by the choice of classifier
+% or a finely tuned window.
+
+Telos has limitations that also delineate clear opportunities for further
+improvement. First, gains at the transcript level are smallest for ONT direct
+RNA (dRNA) data, although Stage~I TSS/TES scoring still improves over baseline
+% for this modality. This pattern is expected from the biophysics of the protocol
+% rather than a shortcoming of the model: dRNA is sequenced $3'\!\rightarrow\!5'$
+% and the motor enzyme releases the strand before the $5'$ end is reached, losing
+% roughly $10$--$15$ terminal nucleotides and frequently truncating reads upstream
+% of the true TSS, which produces an intrinsic decay of $5'$
+% coverage~\cite{Workman2019,Soneson2019,Chen2025}. Because dRNA nonetheless yields accurate
+% native $3'$ ends, assemblers already recover strong termini from these data, so
+% the baseline is high and the headroom for additional improvement is
+% correspondingly small. The modest gain reflects an already-good input rather
+% than a failure of Telos. 
+
+for this modality. A plausible contributor is the protocol's $3'\!\rightarrow\!5'$ sequencing direction and the frequent loss of sequence near the $5'$ end, which can reduce completeness around the true TSS~\cite{Workman2019,Soneson2019,Chen2025}.
+At the same time, dRNA provides strong native $3'$-end information and baseline performance is already high in several settings, which may reduce the headroom for further improvement. These factors are consistent with the observed pattern, but our experiments do not isolate their individual contributions. 
+
+Second, Telos refines and ranks the candidate termini produced by an upstream
+assembler rather than generating boundaries de novo. As Fig.~\ref{fig:overlap}
+shows, different assemblers propose substantially divergent candidate sets, so
+the ceiling on recall is ultimately set by those candidates sets.
+Telos's modularity, its ability to operate on the output of any assembler and
+to reconcile their disagreements through filtering, is a strength, but
+incorporating read-level signals directly into candidate generation could raise this ceiling
+further.
+
+Third, Telos relies on curated annotations (e.g., GENCODE, RefSeq, Ensembl) to
+label its training data, and such annotations necessarily omit some
+biologically valid but as-yet-uncataloged transcripts. Our cross-annotation and
+novel-transcript experiments indicate that the practical impact of this
+dependence is limited, because the features Telos learns generalize beyond any
+single annotation. Even so, fully reference-independent training is an
+attractive direction, e.g., deriving training signal from orthogonal
+experimental measurements of transcript ends such as CAGE and polyA-seq, from
+consensus high-confidence transcript sets such as MANE~\cite{MANE}, or
+from semi-supervised strategies that exploit signal reproducibility across
+replicates. We expect such extensions to further sharpen Telos's already strong
+ability to distinguish authentic transcript termini from artifacts.
+
+\section{Conclusions}
+We present Telos,
+a machine learning-based framework that scores TSS/TES %based on alignment-derived features, and then integrates these scores to
+and entire transcripts. Our results show that Telos consistently improves
+transcript assembly across ONT cDNA, ONT dRNA, PacBio Iso-Seq, and Illumina
+short-read RNA-seq datasets.
+Telos is modular, compatible with
+standard RNA-seq alignment and assembly pipelines. It integrates easily with
+existing tools like StringTie, IsoQuant, and Scallop2, offering a principled
+post-scoring step for site refinement and transcript ranking. Given its
+extensibility, Telos can be adapted or re-trained to emerging sequencing technologies and
+used in downstream tasks such as isoform filtering, expression analysis, and
+transcript model validation. 
+
+\section{Methods}
+
+% move to conclusion & discussion
+Telos is a two-stage %, annotation-agnostic 
+machine learning method designed
+to improve the identification of transcript start sites (TSSs) and transcript
+end sites (TESs) in transcript assemblies. Telos infers TSS and TES
+locations directly from features derived from aligned RNA-seq reads.  The
+framework is modular and general-purpose, compatible with transcripts
+assembled from a variety of sequencing platforms. %including Oxford Nanopore
+%Technologies (ONT) cDNA and direct RNA, Pacific Biosciences (PacBio), and
+%Illumina short-read data. 
+
+
+
+The core idea behind Telos is to treat TSS and TES detection as a supervised
+classification problem, decoupled from the transcript assembly process itself.
+Given any assembly and its corresponding aligned reads, Telos
+extracts sequence- and alignment-based features around TSSs/TESs
+and uses these to train classifiers that score each TSSs/TESs as likely true
+or false. These site-level predictions constitute the Stage I of the
+framework. In the Stage II, Telos aggregates the TSS and TES prediction
+scores and additional transcript-level features to estimate the overall quality
+of an assembled transcript. This transcript-ranking model is
+trained to distinguish between biologically accurate transcript models and
+likely artifacts, using only features derived from the input assembly and read
+alignments. The output is a ranked list of assembled transcripts with
+confidence scores that can be used independently or as input to downstream
+analyses such as differential isoform usage, gene model refinement, or
+expression filtering. The exact commands are listed in Additional file~1: Supplementary Note~6 and implemented in the reproduction repository~\cite{githubGitHubShaoGroupTelostest,zenodoTelostest}.
+
+%The general pipeline of this study is described in Figure \ref{fig:1}. Each part of the study is described in the following subsections. Details about the dataset used can be found under the Results section.
+
+
+
+\subsection{Transcript assembly from RNA-seq alignments}
+Telos is designed to operate on data %transcript assemblies 
+constructed from a wide range of RNA-seq technologies, including Oxford
+Nanopore Technologies (ONT) cDNA and direct RNA sequencing, Pacific Biosciences
+(PacBio) Iso-Seq, and Illumina short-read sequencing. Regardless of platform,
+the pipeline requires two primary inputs: (1) a set of aligned RNA-seq
+reads in BAM format, and (2) an assembly in GTF format.
+
+For long-reads data, input reads were aligned to the reference genome using
+Minimap2~\cite{li2018minimap2}
+(version~2.20) in spliced alignment mode (\texttt{-ax splice}),
+with recommended platform-specific options
+e.g., \texttt{-ax splice -uf -k14}
+for ONT direct RNA and \texttt{-ax splice:hq} for PacBio Iso-Seq.
+Alignments are strand-aware and preserve soft-clipped bases to enable accurate
+characterization of TSSs/TESs.
+For short-reads data, reads were aligned with HISAT2~\cite{hisat2}
+(version~2.2.0) using \texttt{--dta --rna-strandness RF} for downstream transcript assembly.
+In all cases the resulting alignments were coordinate-sorted and indexed with
+SAMtools~\cite{Danecek2021}
+(version~1.10); a sorted, indexed BAM file is a required input
+to Telos.
+Transcripts were assembled using StringTie (version~3.0.3) and IsoQuant
+(version~3.6.3) for long-read data, and StringTie and Scallop2 (version~1.1.2)
+for short-read data; these are representative, widely used tools optimized for
+long- and short-read reconstruction, respectively. All assemblers were run with
+default parameters, and human genomes were the GENCODE
+\texttt{GRCh38.primary\_assembly} sequence (mouse: \texttt{GRCm39.primary\_assembly}).
+
+For both short and long reads, Telos processes each transcript from the input GTF file to extract its $5'$ and $3'$ ends (based on strand orientation), forming the initial pool of candidate TSS and TES. Transcripts lacking strand assignment  are excluded from analysis. 
+% To derive candidate TSSs/TESs from the assembled GTF files, we utilized the GTFFormat tool from the RNASeq-Tools~\cite{Shao2021Kingsford} suite, which parses GTF records to identify transcript start and end coordinates. 
+The resulting candidate sites are processed independently for TSS and TES classification in the subsequent stages of the pipeline.
+
+%StringTie builds a splice graph from alignments and uses a network-flow formulation to decompose that graph into the minimal set of transcript paths supported by read coverage. Scallop2 augments this approach by incorporating fragment-phasing information in a two-stage graph optimization, boosting sensitivity to low-abundance and complex isoforms. IsoQuant, a tool specifically designed for long reads, leverages intron graphs and clusters full-length alignments into consensus isoforms. Due to the diversity of the method, we aim to test our framework on a diverse set of candidate TSS and TES sites.
+
+
+
+\subsection{Stage I: TSS and TES scoring}
+In the first stage of the Telos, we aim to assess the correctness of
+TSSs and TESs as predicted by a given 
+assembly. Two independent models~(supervised machine learning models) are trained
+to classify candidate TSSs and TESs, respectively, based on a rich set of
+alignment-derived and sequence-context features.
+
+{\bf Feature extraction from aligned reads.}
+For each candidate site, Telos computes a set of engineered features from the
+aligned reads in the corresponding BAM file. These features are designed to
+capture local patterns of read density, coverage shifts, splicing context, soft clips and
+alignment quality, all of which are informative for TSS/TES classification.
+Feature extraction is performed within a fixed genomic window centered on each
+candidate site. By default Telos uses a context window of $\pm100$~nt, which is
+applied to the read-density, coverage, and coverage-gradient features
+(\texttt{window\_size}, \texttt{density\_window}, \texttt{coverage\_window}, and
+\texttt{gradient\_analysis\_range} all set to $100$~nt). A narrower $\pm10$~nt
+window (\texttt{soft\_clip\_window}) is used to quantify the local concentration
+of soft-clipped reads, the distance to the nearest splice junction is searched
+within $\pm300$~nt (\texttt{splice\_site\_window}), and selected
+degradation/gradient statistics use an extended $\pm1000$~nt window
+(\texttt{extended\_window}). Only reads with mapping quality $\geq 10$
+(\texttt{min\_mapq}) are considered. Sequence-composition features use $k$-mers
+of length $k=3$. The sensitivity of classification accuracy to the primary
+context-window size was assessed by re-training and re-evaluating across
+$\pm25$ to $\pm200$~nt (Additional file~1: Fig.~S2); performance plateaued
+at $\pm100$~nt, which we adopted as the default. All features are computed using a
+custom Python module built on \texttt{pySAM}~\cite{Danecek2021}, and are fully
+assembler- and platform-agnostic. No genomic coordinates or annotation-derived
+features were provided to Telos for training or prediction.
+See Fig.~\ref{fig:feature_figure} for an example in which we illustrate
+three features. An overview of all site-level features is provided in Additional file~1: Table~S2.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\linewidth]{feature-cs.pdf}
+\caption{Example of feature extraction around a candidate TSS. The dashed blue line marks the candidate TSS, and features are extracted from a context window of 100~nt on each side. The top panel shows read coverage, and the bottom panel shows alignments of multi-exon reads. Black circles and red triangles mark read starts and read ends, respectively, and light blue marks soft clips. In this window, six reads start, one read ends, and three reads have a soft clip.}
+\label{fig:feature_figure}
+\end{figure}
+
+
+
+
+{\bf Label assignment.} \label{sec:label}
+To enable supervised learning, each candidate TSS and TES site is assigned a
+binary label by comparing it to a reference annotation. A candidate
+is labeled as true if it lies within $\pm50$ nucleotides
+(\texttt{site\_label\_tolerance\_bp}) of an annotated TSS or TES (depending on
+site type), and false otherwise. This tolerance accounts for
+minor alignment and annotation discrepancies while preserving biological
+resolution. Labels are computed independently for TSS and TES, allowing for
+site-type-specific classifiers, and separately for each sequencing modality so
+that a dedicated model is trained per technology.
+
+Unless otherwise stated, all primary analyses for both long- and short-read
+human data used GENCODE as the labeling annotation, ensuring that the same
+ground-truth standard is applied consistently across modalities. Specifically,
+human datasets were labeled against GENCODE release~49 on the GRCh38 primary assembly, and mouse datasets against GENCODE
+release~M38 on the GRCm39 primary assembly. To evaluate
+robustness to the choice of annotation and to test for annotation-specific
+overfitting (see~``\nameref{sec:cross_annotation}''), we additionally used two
+independent human annotations on GRCh38.p14: NCBI RefSeq release
+GCF\_000001405.40-RS\_2025\_08 and Ensembl
+(genebuild updated 2025-05, assembly GCA\_000001405.29). For these
+cross-annotation experiments, models trained on labels from one annotation were
+evaluated against another, and a separate experiment evaluated performance
+specifically on transcript ends absent from the training annotation
+(see~``\nameref{sec:novel_transcripts}'').
+
+
+{\bf Model training and evaluation.}
+We independently train models for TSS and TES classification using two
+ensemble-based classifiers: random forest (Telos-RF) and XGBoost (Telos-XGB).
+The random forest model uses $300$ trees with unlimited maximum depth,
+$\sqrt{p}$ features considered per split (where $p$ is the number of features),
+and \texttt{balanced\_subsample} class weighting to compensate for the
+imbalance between true and false candidate sites. The XGBoost model uses
+$300$ boosting rounds, a maximum tree depth of $6$, a learning rate of $0.1$,
+row and column subsampling of $0.8$, and L2/L1 regularization of
+$\lambda=3$ and $\alpha=0.5$. All remaining hyperparameters were left at their
+library defaults (\texttt{scikit-learn}~\cite{sklearn_api} for random forest and
+\texttt{xgboost}~\cite{xgbgit} for XGBoost), and a fixed random seed was used
+throughout for reproducibility. The complete hyperparameter settings for all
+three models are summarized in Additional file~1: Table~S3.
+For training, we use data from chromosomes 1 to 10, while data from the remaining chromosomes is reserved for testing, ensuring complete genomic separation between training and evaluation. Once trained, each model assigns a probability score to every candidate site, representing the confidence that the site corresponds to a true TSS or TES. These site-level scores can be used independently to directly rank candidate sites, filter transcript ends, or otherwise support downstream transcript-level modeling in Stage~II.
+
+% \begin{table}[!t]
+% \centering
+% \caption{Hyperparameter settings for the Stage~I (random forest, XGBoost) and
+% Stage~II (LightGBM) models. Parameters not listed were left at their library
+% defaults; a fixed random seed of $42$ was used throughout.}
+% \label{tab:hyperparams}
+% \begin{tabular}{lll}
+% \toprule
+% \textbf{Model} & \textbf{Hyperparameter} & \textbf{Value} \\
+% \midrule
+% \multirow{5}{*}{Random Forest (Stage~I)}
+%   & \texttt{n\_estimators}   & 300 \\
+%   & \texttt{max\_depth}      & None (unbounded) \\
+%   & \texttt{max\_features}   & $\sqrt{p}$ \\
+%   & \texttt{class\_weight}   & balanced\_subsample \\
+%   & \texttt{criterion}       & gini (default) \\
+% \midrule
+% \multirow{7}{*}{XGBoost (Stage~I)}
+%   & \texttt{n\_estimators}    & 300 \\
+%   & \texttt{max\_depth}       & 6 \\
+%   & \texttt{learning\_rate}   & 0.1 \\
+%   & \texttt{subsample}        & 0.8 \\
+%   & \texttt{colsample\_bytree}& 0.8 \\
+%   & \texttt{reg\_lambda}      & 3 \\
+%   & \texttt{reg\_alpha}       & 0.5 \\
+% \midrule
+% \multirow{12}{*}{LightGBM (Stage~II)}
+%   & \texttt{n\_estimators}       & 300 \\
+%   & \texttt{max\_depth}          & 6 \\
+%   & \texttt{learning\_rate}      & 0.03 \\
+%   & \texttt{num\_leaves}         & 15 \\
+%   & \texttt{feature\_fraction}   & 0.7 \\
+%   & \texttt{bagging\_fraction}   & 0.7 \\
+%   & \texttt{bagging\_freq}       & 3 \\
+%   & \texttt{reg\_alpha}          & 0.2 \\
+%   & \texttt{reg\_lambda}         & 0.2 \\
+%   & \texttt{min\_child\_samples} & 20 \\
+%   & \texttt{min\_split\_gain}    & 0.01 \\
+%   & \texttt{subsample\_for\_bin} & 200000 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+\subsection{Stage II: transcript-level scoring}
+\label{sec:st2}
+While Stage I of Telos focuses on assessing individual transcript start and end
+sites, the second stage integrates this site-level information to evaluate
+the overall reliability of full-length transcript models. The goal is to
+distinguish plausible transcripts from likely artifacts
+based on both site-level confidence and features of the transcript.
+
+{\bf Feature construction.}
+\label{sub:stage2-fe}
+For each transcript in the input assembly, Telos constructs a feature vector by
+aggregating (i) TSS related features and (ii) TES related features (extracted
+in Stage I), (iii) TSS and TES probabilities from Stage I
+classification model (i.e., the classifier scores for the transcript’s $5'$ and
+$3'$ ends), (iv) abundance estimates provided by the assembler, such as TPM
+or coverage, and (v) basic statistics about exon lengths from the assembled transcript. The Stage~I site-level features are listed in Additional file~1: Table~S2, and the derived transcript-level features are listed in Additional file~1: Table~S4.
+The intuition behind including Stage I classifier scores is to
+explicitly incorporate site-level confidence into our assessment of full-length
+transcript correctness.
+
+
+
+{\bf Label assignment.}
+To train the transcript-level model, we again use genome annotations as the
+source of ground truth. Each assembled transcript was compared against the
+reference annotation using gffcompare~\cite{gff}
+(version~0.12.10), and a transcript is labeled as true only if its
+intron chain and structure exactly match an annotated isoform (gffcompare class
+code ``='').
+%or is a
+%high-confidence match (e.g., class code ``c'' or ``j''), depending on the
+%evaluation setting. 
+Transcripts assigned any other class code, or with no corresponding annotation,
+are labeled as false. As in Stage~I, the primary labels were derived from
+GENCODE (release~49 for human, release~M38 for mouse), and the same annotation
+was used for both long- and short-read assemblies; the cross-annotation
+experiments (see~``\nameref{sec:cross_annotation}'') repeat this labeling using
+RefSeq and Ensembl.
+
+{\bf Models for scoring transcripts.}
+Telos uses a LightGBM~\cite{lightgbm} gradient-boosting model for
+transcript-level scoring. The model is
+trained on labeled transcripts using the features described above. The complete model hyperparameter settings are reported in Additional file~1: Table~S3.
+
+The same chromosome-based train--test split (chromosomes~1--10 for training, the
+remainder for evaluation) and fixed random seed were used as in Stage~I.
+%Evaluation of the transcript-level classifier is conducted using standard
+%metrics, including accuracy, F1-score, and area under the precision-recall
+%curve (AUPR). 
+Once trained, the model assigns a probability to each transcript, reflecting
+the likelihood that it represents a full-length, biologically valid isoform.
+These probability scores can be used to rank assembled
+transcripts, prioritize high-confidence isoforms, or filter out likely
+artifacts.
+
+\backmatter
+
+%\bmhead{Supplementary information}
+%
+%If your article has accompanying supplementary file/s please state so here. 
+%
+%Authors reporting data from electrophoretic gels and blots should supply the full unprocessed scans for key as part of their Supplementary information. This may be requested by the editorial team/s if it is missing.
+%
+%Please refer to Journal-level guidance for any specific requirements.
+
+
+%Acknowledgements are not compulsory. Where included they should be brief. Grant or contribution numbers may be acknowledged.
+
+%Please refer to Journal-level guidance for any specific requirements.
+
+\section*{Declarations}
+
+\bmhead{Ethics approval and consent to participate}
+Not applicable.
+
+\bmhead{Consent for publication}
+Not applicable.
+
+\bmhead{Competing interests}
+No competing interests.
+
+\bmhead{Availability of data and materials}
+All sequencing datasets analyzed in this study are published and publicly available. Additional file~1: Table~S1 lists each dataset with its accession number, sample, and sequencing platform. All but two of the datasets are available from the following repositories:
+\begin{itemize}
+\raggedright
+\item ENCODE portal~\cite{dataENCODE}: ENCFF023EXJ, ENCFF450VAU, ENCFF771DIX, ENCFF155CFF, ENCFF263YFG, ENCFF694DIE, ENCFF563QZR, ENCFF370NFS, ENCFF683TBO, ENCFF765AEC, ENCFF874VSI, ENCSR982PLD, ENCFF185VYD, and ENCSR321PGV.
+\item NCBI Sequence Read Archive (SRA): SRR307903, SRR307911, SRR545695, SRR315334, SRR534307, SRR545723, SRR315323, SRR534319, SRR534291, and SRR387661~\cite{dataSRshort}; SRR31255649~\cite{dataKidney}; and SRR36400176~\cite{dataBrain}.
+\item European Nucleotide Archive (ENA): ERR6053059 and ERR6053079, from the Singapore Nanopore Expression project~\cite{dataSGNex}.
+\end{itemize}
+The remaining two, the NA12878 ONT cDNA and direct RNA datasets~\cite{Workman2019}, are available from the Nanopore WGS Consortium GitHub repository~\cite{githubNA12878RNAmdMaster}.
+
+Reference genomes and annotations were GENCODE release~49 (GRCh38) and release~M38 (GRCm39) basic annotations~\cite{gencode}, NCBI RefSeq release GCF\_000001405.40-RS\_2025\_08~\cite{RefSeq}, and Ensembl (GCA\_000001405.29, genebuild 2025-05)~\cite{Dyer2024}.
+
+Telos is freely available on GitHub~\cite{githubGitHubShaoGroupTelos} under the BSD 3-Clause License, and the version described here (v2.0.0) is archived at Zenodo~\cite{zenodoTelos}. The code and scripts to reproduce all results and figures are available on GitHub~\cite{githubGitHubShaoGroupTelostest} under the BSD 3-Clause License and are archived at Zenodo~\cite{zenodoTelostest}. The pretrained models for the four sequencing technologies are available at Zenodo~\cite{zenodo_models}.
+
+\bmhead{Funding}
+
+This work is supported by the US National Science Foundation (2145171 to M.S.)
+and by the US National Institutes of Health (R01HG011065 to M.S.).
+
+\bmhead{Authors' contributions}
+%% \section*{Authors' contributions}
+IK designed and implemented the method and conducted the majority of the experiments and analyses. 
+XZ contributed to the design of the method and to feature engineering.
+AT contributed to the method implementation. %the method to extract TSS/TES from the assembled transcripts.
+TZ collected and processed several datasets. % and aligned the reads using minimap2. 
+MS participated in and supervised the study. 
+All authors contributed to the writing of the manuscript and approved the final version.
+%% 
+
+\bmhead{Acknowledgements}
+Not applicable.
+
+\bmhead{Peer review information}
+Kin Fai Au and Wenjing She were the primary editors of this article and managed its editorial process and peer review in collaboration with the rest of the editorial team. The peer-review history is available in the online version of this article.
+
+\section*{Additional files}
+\noindent\textbf{Additional file 1} (PDF). \textbf{Supplementary notes, figures, and tables.} Supplementary Notes~1--7, Figs.~S1--S9, and Tables~S1--S4. Table~S1 lists the datasets used for training and evaluation. Fig.~S1 shows the per-dataset AuPR on the \textit{Human-Test} cohort evaluated against GENCODE, Fig.~S2 the effect of the feature-extraction window size, Figs.~S3 and~S4 the most important Stage~I features, and Figs.~S5--S9 the five remaining pairings of training and evaluation annotations. Supplementary Note~6 gives the exact commands for alignment, assembly, labeling, training, prediction, and evaluation, and Tables~S2--S4 list the features used by Telos and the model hyperparameters.
+
+
+%Some journals require declarations to be submitted in a standardised format. Please check the Instructions for Authors of the journal to which you are submitting to see if you need to complete this section. If yes, your manuscript must contain the following sections under the heading `Declarations':
+%
+%\begin{itemize}
+%\item Funding
+%\item Conflict of interest/Competing interests (check journal-specific guidelines for which heading to use)
+%\item Ethics approval and consent to participate
+%\item Consent for publication
+%\item Data availability 
+%\item Materials availability
+%\item Code availability 
+%\item Author contribution
+%\end{itemize}
+
+%\noindent
+%If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section. 
+
+%%===================================================%%
+%% For presentation purpose, we have included        %%
+%% \bigskip command. Please ignore this.             %%
+%%===================================================%%
+
+% \bigskip
+% \begin{flushleft}%
+% Editorial Policies for:
+% 
+% \bigskip\noindent
+% Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
+% 
+% \bigskip\noindent
+% Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
+% 
+% \bigskip\noindent
+% \textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
+% 
+% \bigskip\noindent
+% BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
+% \end{flushleft}
+
+
+%%===========================================================================================%%
+%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
+%% system, please include the references within the manuscript file itself. You may do this  %%
+%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
+%% file, and delete the associated \verb+\bibliography+ commands.                            %%
+%%===========================================================================================%%
+
+% \bibliographystyle{plain}
+\bibliography{sn-bibliography}% common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+
+\end{document}

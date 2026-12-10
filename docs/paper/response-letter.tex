@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\newenvironment{rev}{\par\color{black!70}\itshape}{\par}
+\newcommand{\fillme}[1]{\textcolor{red}{[FILL: #1]}}
+\begin{document}
+
+\begin{center}
+{\Large Response to the editor and referees}\\[4pt]
+``Telos improves transcript assembly by delineating transcript start and end sites''
+\end{center}
+
+Dear Dr She and Dr Au,
+
+We thank you and the referees for the positive assessment. We have addressed all remaining comments; marked-up versions of the manuscript and of Additional file~1 are provided as Related files. Referee comments are in italics. Figure and table numbers refer to the revised manuscript.
+
+\section*{Reviewer 1}
+
+\begin{rev}
+[\ldots] some of them (as well as some subsections describing additional experiments requested by reviewers) can be moved to the supplementary material, and only the key statements may be kept in the main text. [\ldots]
+\end{rev}
+
+We thank the reviewer for testing Telos and for the positive assessment. We agree and have reorganized the figures: the main text now has 13 figures instead of 21 and no tables. The per-dataset GENCODE bar plots moved to Additional file~1 (Fig.~S1); the mouse and tissue results, the two cross-annotation figures, and the four novel-transcript figures were each merged into one figure (Figs.~10--12); the ten supplementary cross-annotation figures were merged into five (Figs.~S5--S9); and both tables moved to Additional file~1 (Tables~S1 and~S3). The subsections keep only their key statements.
+
+\section*{Reviewer 2}
+
+We thank the reviewer for the constructive comments.
+
+\subsection*{Comment 1. Transcript-level performance}
+
+\begin{rev}
+[\ldots] at the transcript level the AuPR drops sharply ($<0.1$) [\ldots] sensitivity measured against RefSeq generally falls in the range of 15--30\%. [\ldots] I would like to see the exact commands [\ldots] the authors should explicitly discuss the drop in AuPR [\ldots] and explain how these metric values should be interpreted.
+\end{rev}
+
+We first checked that the low values are not an artifact of our evaluation. Running gffcompare with default settings on the complete assemblies against the full annotations (all chromosomes) gives the same single-digit sensitivity; for example, the ENCFF694DIE StringTie assembly matches 4.4\% of GENCODE and 7.0\% of RefSeq transcripts.
+
+The values are low because the denominator contains every annotated transcript, whereas a single cell-line sample expresses only part of the annotation. In our assemblies, most annotated genes (a median of 82\% of GENCODE loci) have no assembled transcript at all. When the reference is restricted to transcripts that overlap the assembly (gffcompare \texttt{-R}), sensitivity against RefSeq rises to a median of 15\% and up to 20\%, in line with the reviewer's experience.
+
+This bound does not affect our conclusions. The maximum recall is a property of the input assembly: Telos re-ranks the assembled transcripts without adding or removing any, so the maximum recall is identical for Telos and the baseline, and AuPR differences reflect ranking quality only. When recall is computed over the assembled candidates, as at the site level, transcript-level AuPR rises from 0.71 for the baseline to 0.79 for Telos-XGB on average.
+
+We added this explanation to the ``Scoring transcripts'' section. The exact commands for alignment, assembly (default parameters, no reference annotation), labeling, training, prediction, and precision--recall evaluation are in Additional file~1: Supplementary Note~6.
+
+\subsection*{Comment 2. RefSeq- versus GENCODE-based evaluation}
+
+\begin{rev}
+[\ldots] The transcript-level gains from Telos decrease from 2.5--16.8\% to 1.6--14.4\%. [\ldots] discuss possible reasons for these differences.
+\end{rev}
+
+\begin{itemize}
+\item \textbf{Telos improves every metric under both annotations.} Under RefSeq, Telos outperforms the baseline at the TSS, TES and transcript levels for all eight technology--assembler combinations, so it does not overfit to GENCODE. Only the size of the gain changes.
+\item \textbf{The two ranges come from different experiments.} The 2.5--16.8\% range is from the primary-tissue experiment; the comparable \textit{Human-Test} range under GENCODE is 1.5--16\%.
+\item \textbf{The size of the gain follows the baseline, which depends on the annotation.} RefSeq annotates fewer than half as many TSSs and TESs as GENCODE, so many abundant candidate sites become negatives, the baseline drops, and the gain from Telos becomes \emph{larger}. RefSeq also has fewer multi-exon transcripts, so the same assembly reaches a higher transcript-level recall and baseline. The absolute transcript-level gain is still larger under RefSeq in seven of eight combinations; only the relative gain is slightly smaller, because it is divided by a higher baseline.
+\item \textbf{This agrees with the literature.} Zhang and Shao (\textit{PLoS Comput Biol} 2023; 19:e1011734) found that RefSeq and Ensembl/GENCODE differ most at the level of complete intron chains and that the choice of annotation can change assembler rankings.
+\end{itemize}
+We added this explanation and reference to the ``Cross-annotation evaluation'' section, and the Availability of data and materials section now states that the GENCODE basic annotation was used.
+
+\subsection*{Comment 3. Number and format of figures}
+
+\begin{rev}
+The main text contains 16 figures, most of which are visually very similar [\ldots]
+\end{rev}
+
+We consolidated the figures as described for Reviewer~1 (13 main figures instead of 21). Each combined figure shows both assemblers side by side for every dataset, with the baseline as a hatched bar and the two Telos models as solid bars, so the consistent improvement over the baseline can be read directly. The bar plots use the same assembler colors as the precision--recall curves, all figures use a colorblind-safe palette, and legends and axis labels were enlarged.
+
+\section*{Editorial requests}
+\begin{itemize}
+\item \textbf{Title and abstract:} adopted as provided, also on the submission system.
+\item \textbf{Sections:} Background, Results, Discussion, Conclusions, Methods; line and section numbers removed; section cross-references use section names.
+\item \textbf{Availability of data and materials:} rewritten to list each dataset by repository with dataset citations in the requested format; Telos and the reproduction code are released under the BSD 3-Clause License and archived on Zenodo, with GitHub and Zenodo in the reference list. The online section has been updated to match.
+\item \textbf{Peer review information} and an \textbf{Additional files} section follow the Declarations.
+\item \textbf{Figures and tables:} figures, supplementary figures, and tables are cited in ascending order. Figures were recolored with a colorblind-safe palette and checked by simulating protanopia, deuteranopia, and tritanopia; Fig.~13 no longer contrasts red with green.
+\item \textbf{Additional file 1:} named and cited as ``Additional file~1: Fig.~S1''; its references all appear in the main reference list.
+\item \textbf{Language and style:} American English; abbreviations checked and defined at first use where needed (e.g. ONT, PacBio, TPM); sentence-case headings.
+\item \textbf{Proofs:} Mingfu Shao will receive the e-proofs \fillme{view-only copies for \ldots, or none}.
+\end{itemize}
+
+Sincerely,\\
+Mingfu Shao, on behalf of all authors
+\end{document}

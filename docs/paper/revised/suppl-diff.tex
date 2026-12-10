@@ -1,0 +1,937 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL suppl-old.tex   Mon Dec  7 21:51:15 2026
+%DIF ADD suppl.tex       Tue Dec  8 20:49:26 2026
+%% Supplementary Materials                                          %%
+%% Boosting Transcript Assembly via Delineating Transcript Start    %%
+%% and End Sites                                                    %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt]{article}
+
+%%%% Standard Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{graphicx}
+%DIF 14a14
+\graphicspath{{suppl-figures/}} %DIF > 
+%DIF -------
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathrsfs}
+\usepackage[table]{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\raggedbottom
+
+\title{\DIFdelbegin \DIFdel{Supplementary Materials }\DIFdelend \DIFaddbegin \DIFadd{Additional file 1}\\[4pt]\large \DIFadd{Supplementary information }\DIFaddend for\\
+``\DIFdelbegin \DIFdel{Boosting Transcript Assembly via Delineating Transcript Start and End Sites}\DIFdelend \DIFaddbegin \DIFadd{Telos improves transcript assembly by delineating transcript start and end sites}\DIFaddend ''}
+\author{Irtesam Mahmud Khan \and Xiaofei Carl Zang \and Ange Teng \and
+Tasfia Zahin \and Mingfu Shao}
+\date{}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+\providecommand{\DIFscaledelfig}{0.3}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\providecommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\providecommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF AMSMATHULEM PREAMBLE %DIF PREAMBLE
+\makeatletter %DIF PREAMBLE
+\let\sout@orig\sout %DIF PREAMBLE
+\renewcommand{\sout}[1]{\ifmmode\text{\sout@orig{\ensuremath{#1}}}\else\sout@orig{#1}\fi} %DIF PREAMBLE
+\makeatother %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+
+\renewcommand{\contentsname}{List of Supplementary Notes}
+
+\DIFdelbegin %DIFDELCMD < \captionsetup[figure]{name={\bf Supplementary Figure}}
+%DIFDELCMD < \captionsetup[table]{name={\bf Supplementary Table}}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \captionsetup[figure]{name={\bf Fig.}}
+\captionsetup[table]{name={\bf Table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\DIFaddend \renewcommand{\listfigurename}{List of Supplementary Figures}
+\renewcommand{\listtablename}{List of Supplementary Tables}
+
+\def\lenx{0.6em}
+\def\leny{1.6em}
+\cftsetindents{subsection}{\lenx}{\leny}
+\cftsetindents{figure}{\lenx}{\leny}
+\cftsetindents{table}{\lenx}{\leny}
+
+\maketitle
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage\newpage
+
+%%======================================================================%%
+%DIF < % Supplementary Note 1: Feature importance
+\DIFaddbegin \section*{\DIFadd{Supplementary Note~1: Datasets}}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{\DIFadd{1}}\DIFadd{Datasets}}
+
+\DIFadd{Table~\ref{tab:dataset-list} lists the datasets used to train and evaluate Telos, with their accession numbers, samples, and sequencing platforms.
+}
+
+\begin{table}[htbp]
+\centering
+\caption{Datasets used for training and evaluation of Telos. Evaluation datasets include independent human cell-line transcriptomes, cross-species mouse transcriptomes, and primary human tissue samples spanning four sequencing technologies.}
+\label{tab:dataset-list}
+\begin{tabular}{p{2.1cm}llp{3cm}l}
+\toprule
+\textbf{Category} & \textbf{Dataset ID} & \textbf{Species} & \textbf{Sample} & \textbf{Platform} \\
+\midrule
+
+\multirow{4}{*}{Human-Train}
+& dRNA NA12878~\cite{Workman2019} & Human & NA12878  & ONT dRNA \\
+& ENCFF023EXJ & Human & WTC11  & ONT cDNA \\
+& ENCFF450VAU & Human & GM12878  & PacBio cDNA \\
+& SRR307903 & Human & BJ  & Illumina \\
+\midrule
+
+\multirow{18}{*}{Human-Test}
+& ENCFF771DIX & Human & WTC11  & ONT dRNA \\
+& ENCFF155CFF & Human & WTC11  & ONT dRNA \\
+& ERR6053059 & Human & HEK293T  & ONT dRNA \\
+& ERR6053079 & Human & K562  & ONT cDNA \\
+& cDNA NA12878~\cite{Workman2019} & Human & NA12878  & ONT cDNA \\
+& ENCFF263YFG & Human & WTC11  & ONT cDNA \\
+& ENCFF694DIE & Human & GM12878  & PacBio cDNA \\
+& ENCFF563QZR & Human & WTC11  & PacBio cDNA \\
+& ENCFF370NFS & Human & WTC11  & PacBio cDNA \\
+& SRR307911 & Human & H1-hESC  & Illumina \\
+& SRR545695 & Human & CD14+ cells & Illumina \\
+& SRR315334 & Human & HeLa-S3  & Illumina \\
+& SRR534307 & Human & MCF-7  & Illumina \\
+& SRR545723 & Human & HMEpC cells & Illumina \\
+& SRR315323 & Human & NHEK cells & Illumina \\
+& SRR534319 & Human & CD20+ cells & Illumina \\
+& SRR534291 & Human & IMR90  & Illumina \\
+& SRR387661 & Human & K562  & Illumina \\
+\midrule
+
+\multirow{4}{*}{Mouse-Test}
+& ENCFF683TBO & Mouse & F121-9  & ONT cDNA \\
+& ENCFF765AEC & Mouse & F121-9  & ONT dRNA \\
+& ENCFF874VSI & Mouse & F121-9  & PacBio cDNA \\
+& ENCSR982PLD & Mouse & F121-9  & Illumina \\
+\midrule
+
+\multirow{4}{*}{Tissue-Test}
+& SRR31255649 & Human & Kidney & ONT cDNA \\
+& SRR36400176 & Human & Brain & ONT dRNA \\
+& ENCFF185VYD & Human & Heart left ventricle & PacBio cDNA \\
+& ENCSR321PGV & Human & Lower leg skin & Illumina \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage\newpage
+
+\DIFaddend %%======================================================================%%
+\section*{Supplementary Note~\DIFdelbegin \DIFdel{1}\DIFdelend \DIFaddbegin \DIFadd{2}\DIFaddend : \DIFdelbegin \DIFdel{Feature Importance For Stage~I Models}\DIFdelend \DIFaddbegin \DIFadd{Per-dataset AuPR on the Human-Test cohort}\DIFaddend }
+\addcontentsline{toc}{subsection}{\DIFdelbegin \makebox[\leny][l]{\DIFdel{1}}%DIFAUXCMD
+\DIFdel{Feature Importance For Stage I Models}\DIFdelend \DIFaddbegin \makebox[\leny][l]{\DIFadd{2}}\DIFadd{Per-dataset AuPR on the Human-Test cohort}\DIFaddend }
+
+\DIFdelbegin \DIFdel{To characterise }\DIFdelend \DIFaddbegin \DIFadd{Fig.~\ref{fig:gencode-bars} shows the per-dataset AuPR of Stage~I TSS and TES classification and of transcript-level scoring on the }\textit{\DIFadd{Human-Test}} \DIFadd{cohort, with GENCODE as the ground truth. The corresponding precision--recall curves are shown in the main text.
+}
+
+\begin{figure}[!htbp]
+    \centering
+    \DIFaddFL{\includegraphics[width=0.99\linewidth]{figS1-gencode.pdf}
+    }\caption[Per-dataset AuPR on the Human-Test cohort (GENCODE)]{\DIFaddFL{Per-dataset AuPR on the }\textit{\DIFaddFL{Human-Test}} \DIFaddFL{cohort. The rows show the AuPR for TSS (top), TES (middle), and transcript (bottom) scoring on each dataset, grouped by sequencing technology, with models trained and evaluated on GENCODE. Blue bars show StringTie assemblies, and orange bars show IsoQuant (long reads) or Scallop2 (short reads) assemblies. For each assembler, the hatched bar shows the abundance-based baseline, and the light and dark solid bars show Telos-RF and Telos-XGB, respectively.}}
+    \label{fig:gencode-bars}
+\end{figure}
+
+\clearpage\newpage
+
+%DIF > %======================================================================%%
+\section*{\DIFadd{Supplementary Note~3: Robustness to the feature-extraction window size}}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{\DIFadd{3}}\DIFadd{Robustness to the feature-extraction window size}}
+
+\DIFadd{Stage~I features are extracted from a fixed-width window centered on each
+candidate site.
+To assess the sensitivity of Telos to this choice, we repeated training and
+evaluation while varying the half-window size from $\pm25$ to $\pm200$~nt
+(Fig.~\ref{fig:window_sweep}).
+Performance improves slightly from $\pm25$ to $\pm50$~nt and plateaus around
+$\pm100$~nt, with negligible gains for larger windows at the cost of
+substantially increased feature-extraction runtime.
+}
+
+\begin{figure}[!htbp]
+    \centering
+    \DIFaddFL{\includegraphics[width=0.99\linewidth]{window_sweep.pdf}
+    }\caption[Robustness to the feature-extraction window size]{\DIFaddFL{Robustness of Telos to the feature-extraction window size. Each panel shows the AuPR on the }\textit{\DIFaddFL{Human-Test}} \DIFaddFL{cohort as the half-window size around each candidate site varies from $\pm25$ to $\pm200$~nt. Rows show TSS, TES, and transcript scoring, and columns show sequencing technologies (PacBio, ONT cDNA, ONT dRNA, and Illumina short reads). Grey triangles, orange circles, and blue squares show the abundance-based baseline, Telos-RF, and Telos-XGB, respectively.}}
+    \label{fig:window_sweep}
+\end{figure}
+
+\clearpage\newpage
+
+%DIF > %======================================================================%%
+\section*{\DIFadd{Supplementary Note~4: Feature importance for Stage~I models}}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{\DIFadd{4}}\DIFadd{Feature importance for Stage~I models}}
+
+\DIFadd{To characterize }\DIFaddend which signal categories drive Stage~I classification, we
+computed \DIFdelbegin \DIFdel{normalised }\DIFdelend \DIFaddbegin \DIFadd{normalized }\DIFaddend feature importances for each combination of sequencing
+technology and site type. \DIFdelbegin \DIFdel{Supplementary Figures}\DIFdelend \DIFaddbegin \DIFadd{Figs.}\DIFaddend ~\ref{fig:fi-rf}
+and~\ref{fig:fi-xgb} show the top-10 features for Telos-RF and Telos-XGB,
+respectively.
+
+For TSS prediction, the leading features captured read-start accumulation and
+the downstream rise in coverage that marks transcription initiation
+\cite{Workman2019,CalvoRoitberg2024}. In the Telos-XGB models,
+\texttt{coverage\_after} was the strongest feature for cDNA (\DIFdelbegin \DIFdel{normalised
+}\DIFdelend \DIFaddbegin \DIFadd{normalized
+}\DIFaddend importance: 0.259) and dRNA (0.219), whereas
+\texttt{read\_start\_density} ranked first for PacBio (0.229).
+Related coverage-shift measures were also consistently informative.
+
+For TES prediction, the dominant features shifted to read-end density,
+upstream coverage, and soft clipping. \texttt{num\_clips} ranked first in the
+PacBio Telos-XGB model (0.268), second in the dRNA model (0.045), and 
+appeared among the top-ranked TES features in multiple long-read configurations. \texttt{softclip\_bias} provided
+complementary signal, particularly for PacBio and cDNA. Such clipping is
+expected when reads extend beyond the cleavage site or contain untemplated
+poly(A) sequence that does not align~\cite{Soneson2019,Workman2019}, and is
+consistent with mammalian polyadenylation-site context~\cite{Tian2005}. In dRNA data,
+\texttt{read\_end\_density} was the strongest feature (0.257), consistent
+with the protocol's $3'$-to-$5'$ sequencing direction and accurate capture of
+$3'$ termini~\cite{Workman2019}.
+
+Short-read models showed a distinct pattern. \texttt{strand\_ratio} was the
+strongest TSS feature for both Telos-RF (0.098) and Telos-XGB (0.205), while
+sequence-composition and $k$-mer features contributed proportionally more to
+TES prediction because short reads rarely span complete transcript termini.
+
+Across technologies and site types, Telos-RF and Telos-XGB \DIFdelbegin \DIFdel{prioritised }\DIFdelend \DIFaddbegin \DIFadd{prioritized }\DIFaddend the
+same feature classes. Together with their similar predictive performance and
+the robustness to context-window size
+(\DIFdelbegin \DIFdel{Supplementary Figure}\DIFdelend \DIFaddbegin \DIFadd{Fig.}\DIFaddend ~\ref{fig:window_sweep}), this agreement indicates that
+Telos primarily uses biologically meaningful boundary signals rather than
+classifier-specific patterns.
+
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{fi-rf.pdf}
+    \caption[Top-10 Stage~I features for Telos-RF]{\DIFdelbeginFL \DIFdelFL{Top-10 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Most important }\DIFaddendFL Stage~I features \DIFdelbeginFL \DIFdelFL{ranked by normalised importance for the }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{of }\DIFaddendFL Telos-RF\DIFdelbeginFL \DIFdelFL{classifier}\DIFdelendFL . \DIFdelbeginFL \DIFdelFL{Columns correspond to }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{The bars show the mean normalized importance of the ten most important features for }\DIFaddendFL TSS (left) and TES (right) classification, \DIFdelbeginFL \DIFdelFL{and rows
+    correspond to }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{for each }\DIFaddendFL sequencing technology (\DIFdelbeginFL \DIFdelFL{PacBio, ONT cDNA, ONT dRNA, and
+    short-read Illumina}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{rows}\DIFaddendFL ). \DIFdelbeginFL \DIFdelFL{Within each panel, vertical bars show }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Bar colors indicate }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{ten most important features,
+    with bar color denoting the }\DIFdelendFL feature category\DIFdelbeginFL \DIFdelFL{(e.g.\ coverage-based}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{: read alignment}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{read-alignment}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{soft clip}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{and $3$-mer }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{nucleotide composition, 3-mer statistics, or 3-mer }\DIFaddendFL counts\DIFdelbeginFL \DIFdelFL{/sequence-composition features)}\DIFdelendFL .\DIFdelbeginFL \DIFdelFL{All importances are computed on the Stage~I models and feature set.}\DIFdelendFL }
+    \label{fig:fi-rf}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{fi-xgb.pdf}
+    \caption[Top-10 Stage~I features for Telos-XGB]{\DIFdelbeginFL \DIFdelFL{Top-10 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Most important }\DIFaddendFL Stage~I features \DIFdelbeginFL \DIFdelFL{ranked by normalised importance for the }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{of }\DIFaddendFL Telos-XGB\DIFdelbeginFL \DIFdelFL{classifier}\DIFdelendFL . Layout \DIFdelbeginFL \DIFdelFL{, panel arrangement, }\DIFdelendFL and \DIFdelbeginFL \DIFdelFL{color coding }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{colors are }\DIFaddendFL as in \DIFdelbeginFL \DIFdelFL{Supplementary Figure}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Fig.}\DIFaddendFL ~\ref{fig:fi-rf}.}
+    \label{fig:fi-xgb}
+\end{figure}
+
+\clearpage\newpage
+
+%%======================================================================%%
+%DIF < % Supplementary Note 2: Window-size robustness
+%DIF < %======================================================================%%
+\section*{Supplementary Note~\DIFdelbegin \DIFdel{2}\DIFdelend \DIFaddbegin \DIFadd{5}\DIFaddend : \DIFdelbegin \DIFdel{Robustness To The Feature-Extraction Window Size}\DIFdelend \DIFaddbegin \DIFadd{Cross-annotation evaluation}\DIFaddend }
+\addcontentsline{toc}{subsection}{\DIFdelbegin \makebox[\leny][l]{\DIFdel{2}}%DIFAUXCMD
+\DIFdel{Robustness To The Feature-Extraction Window Size}\DIFdelend \DIFaddbegin \makebox[\leny][l]{\DIFadd{5}}\DIFadd{Cross-annotation evaluation}\DIFaddend }
+
+\DIFdelbegin \DIFdel{Stage~I features are extracted from a fixed-width window centred on each
+candidate site.
+To assess the sensitivity of Telos to this choice, we repeated training and
+evaluation while varying the half-window size from $\pm25$ to $\pm200$~nt
+(Supplementary Figure~\ref{fig:window_sweep}).
+Performance improves slightly from $\pm25$ to $\pm50$~nt and plateaus around
+$\pm100$~nt, with negligible gains for larger windows at the cost of
+substantially increased feature-extraction runtime.
+}%DIFDELCMD < 
+
+%DIFDELCMD < \begin{figure}[!htbp]
+%DIFDELCMD <     \centering
+%DIFDELCMD <     %%%
+\DIFdelFL{\includegraphics[width=0.99\linewidth]{window_sweep.pdf}
+    }%DIFDELCMD < \caption[Robustness to the feature-extraction window size]{%
+{%DIFAUXCMD
+\DIFdelFL{Robustness of
+    Telos to the feature-extraction window size on the }\textit{\DIFdelFL{Human-Test}}
+    %DIFAUXCMD
+\DIFdelFL{cohort.
+    Each panel plots AuPR as a function of the half-window size, varied from
+    $\pm25$ to $\pm200$~nt.
+    Rows correspond to the evaluation criterion (TSS, TES, and transcript
+    level) and columns correspond to sequencing technology (PacBio, 
+    ONT cDNA, ONT dRNA, and short-read Illumina).
+    Within each panel, blue, orange, and green lines denote the
+    abundance-based baseline, Telos-RF, and Telos-XGB, respectively.}}
+    %DIFAUXCMD
+%DIFDELCMD < \label{fig:window_sweep}
+%DIFDELCMD < \end{figure}
+%DIFDELCMD < 
+
+%DIFDELCMD < \clearpage\newpage
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+%DIF < %======================================================================%%
+%DIF < % Supplementary Note 3: Cross-annotation evaluation
+%DIF < %======================================================================%%
+\section*{\DIFdel{Supplementary Note~3: Cross-Annotation Evaluation}}
+%DIFAUXCMD
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{\DIFdel{3}}%DIFAUXCMD
+\DIFdel{Cross-Annotation Evaluation}}
+%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{To assess whether Telos generalises }\DIFdelend \DIFaddbegin \DIFadd{To assess whether Telos generalizes }\DIFaddend across reference annotations, we evaluated all six pairwise combinations of training and testing annotations among GENCODE, RefSeq, and Ensembl, with the annotation used for training differing from that used for evaluation. The GENCODE-trained, RefSeq-evaluated combination is reported in the main manuscript; the remaining \DIFaddbegin \DIFadd{five }\DIFaddend pairings are provided here (\DIFdelbegin \DIFdel{Supplementary Figures~\ref{fig:ens-gen-stringtie}}\DIFdelend \DIFaddbegin \DIFadd{Figs.~\ref{fig:xanno-ensembl-gencode}}\DIFaddend --\DIFdelbegin \DIFdel{\ref{fig:ref-ens-other}). For each pairing we show two figures: one for StringTie assemblies and one for
+the alternative assemblers }\DIFdelend \DIFaddbegin \DIFadd{\ref{fig:xanno-refseq-ensembl}). Each figure shows StringTie and the alternative assembler }\DIFaddend (IsoQuant for long reads\DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Scallop2 for short reads) \DIFaddbegin \DIFadd{side by side for every test dataset}\DIFaddend .
+
+\begin{figure}[!htbp]
+    \centering
+    \DIFdelbeginFL \DIFdelFL{\includegraphics[width=0.99\linewidth]{ens-gen-stringtie.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: Ensembl$\to$GENCODE, StringTie]{%%%
+\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\includegraphics[width=0.99\linewidth]{figS-xanno-ensembl_to_gencode.pdf}
+    }\caption[Cross-annotation: Ensembl$\to$GENCODE]{\DIFaddendFL Cross-annotation performance of Telos \DIFdelbeginFL \DIFdelFL{on the }\textit{\DIFdelFL{Human-Test}} %DIFAUXCMD
+\DIFdelFL{cohort for StringTie
+    assemblies, }\DIFdelendFL with models trained on \DIFdelbeginFL \DIFdelFL{Ensembl-derived }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Ensembl }\DIFaddendFL labels and evaluated against GENCODE\DIFdelbeginFL \DIFdelFL{annotations}\DIFdelendFL . \DIFdelbeginFL \DIFdelFL{Rows }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{The rows }\DIFaddendFL show \DIFdelbeginFL \DIFdelFL{AuPR at }\DIFdelendFL the \DIFaddbeginFL \DIFaddFL{AuPR for }\DIFaddendFL TSS \DIFaddbeginFL \DIFaddFL{(top)}\DIFaddendFL , TES \DIFaddbeginFL \DIFaddFL{(middle)}\DIFaddendFL , and transcript \DIFdelbeginFL \DIFdelFL{level, respectively.
+    Within each panel, every test dataset }\DIFdelendFL (\DIFdelbeginFL \DIFdelFL{nine long-read and nine short-read}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{bottom}\DIFaddendFL ) \DIFdelbeginFL \DIFdelFL{is represented }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{scoring on each }\textit{\DIFaddFL{Human-Test}} \DIFaddFL{dataset, grouped }\DIFaddendFL by \DIFdelbeginFL \DIFdelFL{three bars}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{sequencing technology}\DIFaddendFL . Blue \DIFaddbeginFL \DIFaddFL{bars show StringTie assemblies}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{orange, }\DIFdelendFL and \DIFdelbeginFL \DIFdelFL{green }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{orange }\DIFaddendFL bars \DIFdelbeginFL \DIFdelFL{correspond to }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{show IsoQuant (long reads) or Scallop2 (short reads) assemblies. For each assembler, }\DIFaddendFL the \DIFaddbeginFL \DIFaddFL{hatched bar shows the }\DIFaddendFL abundance-based baseline, \DIFaddbeginFL \DIFaddFL{and the light and dark solid bars show }\DIFaddendFL Telos-RF \DIFdelbeginFL \DIFdelFL{, }\DIFdelendFL and Telos-XGB, respectively\DIFdelbeginFL \DIFdelFL{, as indicated by the legend}\DIFdelendFL .\DIFdelbeginFL \DIFdelFL{Datasets are grouped by sequencing technology and separated by vertical
+    lines.}\DIFdelendFL }
+    \DIFdelbeginFL %DIFDELCMD < \label{fig:ens-gen-stringtie}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \label{fig:xanno-ensembl-gencode}
+\DIFaddendFL \end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \DIFdelbeginFL \DIFdelFL{\includegraphics[width=0.99\linewidth]{ens-gen-other.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: Ensembl$\to$GENCODE, IsoQuant/Scallop2]{%%%
+\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\includegraphics[width=0.99\linewidth]{figS-xanno-ensembl_to_refseq.pdf}
+    }\caption[Cross-annotation: Ensembl$\to$RefSeq]{\DIFaddendFL Cross-annotation performance of Telos \DIFdelbeginFL \DIFdelFL{on the }\textit{\DIFdelFL{Human-Test}} %DIFAUXCMD
+\DIFdelFL{cohort for IsoQuant
+    (long-read) and Scallop2 (short-read) assemblies, }\DIFdelendFL with models trained on \DIFdelbeginFL \DIFdelFL{Ensembl-derived }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Ensembl }\DIFaddendFL labels and evaluated against \DIFdelbeginFL \DIFdelFL{GENCODE annotations}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{RefSeq}\DIFaddendFL . \DIFdelbeginFL \DIFdelFL{Layout}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{The rows show the AuPR for TSS (top)}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{grouping}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{TES (middle)}\DIFaddendFL , and \DIFdelbeginFL \DIFdelFL{color coding }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{transcript (bottom) scoring on each }\textit{\DIFaddFL{Human-Test}} \DIFaddFL{dataset, grouped by sequencing technology. Colors and shading are }\DIFaddendFL as in \DIFdelbeginFL \DIFdelFL{Supplementary Figure}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Fig.}\DIFaddendFL ~\DIFdelbeginFL \DIFdelFL{\ref{fig:ens-gen-stringtie}}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\ref{fig:xanno-ensembl-gencode}}\DIFaddendFL .}
+    \DIFdelbeginFL %DIFDELCMD < \label{fig:ens-gen-other}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \label{fig:xanno-ensembl-refseq}
+\DIFaddendFL \end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \DIFdelbeginFL \DIFdelFL{\includegraphics[width=0.99\linewidth]{ens-ref-stringtie.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: Ensembl$\to$RefSeq, StringTie]{%%%
+\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\includegraphics[width=0.99\linewidth]{figS-xanno-gencode_to_ensembl.pdf}
+    }\caption[Cross-annotation: GENCODE$\to$Ensembl]{\DIFaddendFL Cross-annotation performance of Telos \DIFdelbeginFL \DIFdelFL{for StringTie assemblies, }\DIFdelendFL with models trained on \DIFdelbeginFL \DIFdelFL{Ensembl-derived }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{GENCODE }\DIFaddendFL labels and evaluated against \DIFdelbeginFL \DIFdelFL{RefSeq annotations on the
+    }\textit{\DIFdelFL{Human-Test}} %DIFAUXCMD
+\DIFdelFL{cohort}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Ensembl}\DIFaddendFL . \DIFdelbeginFL \DIFdelFL{Layout}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{The rows show the AuPR for TSS (top)}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{grouping}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{TES (middle)}\DIFaddendFL , and \DIFdelbeginFL \DIFdelFL{color coding }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{transcript (bottom) scoring on each }\textit{\DIFaddFL{Human-Test}} \DIFaddFL{dataset, grouped by sequencing technology. Colors and shading are }\DIFaddendFL as in \DIFdelbeginFL \DIFdelFL{Supplementary Figure}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Fig.}\DIFaddendFL ~\DIFdelbeginFL \DIFdelFL{\ref{fig:ens-gen-stringtie}}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\ref{fig:xanno-ensembl-gencode}}\DIFaddendFL .}
+    \DIFdelbeginFL %DIFDELCMD < \label{fig:ens-ref-stringtie}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \label{fig:xanno-gencode-ensembl}
+\DIFaddendFL \end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \DIFdelbeginFL \DIFdelFL{\includegraphics[width=0.99\linewidth]{ens-ref-other.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: Ensembl$\to$RefSeq, IsoQuant/Scallop2]{%%%
+\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\includegraphics[width=0.99\linewidth]{figS-xanno-refseq_to_gencode.pdf}
+    }\caption[Cross-annotation: RefSeq$\to$GENCODE]{\DIFaddendFL Cross-annotation performance of Telos \DIFdelbeginFL \DIFdelFL{for IsoQuant (long-read) and Scallop2 (short-read)
+    assemblies, }\DIFdelendFL with models trained on \DIFdelbeginFL \DIFdelFL{Ensembl-derived }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{RefSeq }\DIFaddendFL labels and evaluated against \DIFdelbeginFL \DIFdelFL{RefSeq annotations}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{GENCODE}\DIFaddendFL . \DIFdelbeginFL \DIFdelFL{Layout}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{The rows show the AuPR for TSS (top)}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{grouping}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{TES (middle)}\DIFaddendFL , and \DIFdelbeginFL \DIFdelFL{color coding }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{transcript (bottom) scoring on each }\textit{\DIFaddFL{Human-Test}} \DIFaddFL{dataset, grouped by sequencing technology. Colors and shading are }\DIFaddendFL as in \DIFdelbeginFL \DIFdelFL{Supplementary Figure}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Fig.}\DIFaddendFL ~\DIFdelbeginFL \DIFdelFL{\ref{fig:ens-gen-stringtie}}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\ref{fig:xanno-ensembl-gencode}}\DIFaddendFL .}
+    \DIFdelbeginFL %DIFDELCMD < \label{fig:ens-ref-other}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \label{fig:xanno-refseq-gencode}
+\DIFaddendFL \end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \DIFdelbeginFL \DIFdelFL{\includegraphics[width=0.99\linewidth]{gen-ens-stringtie.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: GENCODE$\to$Ensembl, StringTie]{%%%
+\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\includegraphics[width=0.99\linewidth]{figS-xanno-refseq_to_ensembl.pdf}
+    }\caption[Cross-annotation: RefSeq$\to$Ensembl]{\DIFaddendFL Cross-annotation performance of Telos \DIFdelbeginFL \DIFdelFL{for StringTie assemblies, }\DIFdelendFL with models trained on \DIFdelbeginFL \DIFdelFL{GENCODE-derived }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{RefSeq }\DIFaddendFL labels and evaluated against Ensembl\DIFdelbeginFL \DIFdelFL{annotations on the
+    }\textit{\DIFdelFL{Human-Test}} %DIFAUXCMD
+\DIFdelFL{cohort}\DIFdelendFL . \DIFdelbeginFL \DIFdelFL{Layout}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{The rows show the AuPR for TSS (top)}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{grouping}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{TES (middle)}\DIFaddendFL , and \DIFdelbeginFL \DIFdelFL{color coding }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{transcript (bottom) scoring on each }\textit{\DIFaddFL{Human-Test}} \DIFaddFL{dataset, grouped by sequencing technology. Colors and shading are }\DIFaddendFL as in \DIFdelbeginFL \DIFdelFL{Supplementary Figure}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Fig.}\DIFaddendFL ~\DIFdelbeginFL \DIFdelFL{\ref{fig:ens-gen-stringtie}}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\ref{fig:xanno-ensembl-gencode}}\DIFaddendFL .}
+    \DIFdelbeginFL %DIFDELCMD < \label{fig:gen-ens-stringtie}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \label{fig:xanno-refseq-ensembl}
+\DIFaddendFL \end{figure}
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}[!htbp]
+%DIFDELCMD <     \centering
+%DIFDELCMD <     %%%
+\DIFdelFL{\includegraphics[width=0.99\linewidth]{gen-ens-other.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: GENCODE$\to$Ensembl, IsoQuant/Scallop2]{%
+{%DIFAUXCMD
+\DIFdelFL{Cross-annotation
+    performance of Telos for IsoQuant (long-read) and Scallop2 (short-read)
+    assemblies, with models trained on GENCODE-derived labels and evaluated
+    against Ensembl annotations.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}}
+    %DIFAUXCMD
+%DIFDELCMD < \label{fig:gen-ens-other}
+%DIFDELCMD < \end{figure}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \clearpage\newpage
+\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}[!htbp]
+%DIFDELCMD <     \centering
+%DIFDELCMD <     %%%
+\DIFdelFL{\includegraphics[width=0.99\linewidth]{ref-gen-stringtie.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: RefSeq$\to$GENCODE, StringTie]{%
+{%DIFAUXCMD
+\DIFdelFL{Cross-annotation
+    performance of Telos for StringTie assemblies, with models trained on
+    RefSeq-derived labels and evaluated against GENCODE annotations on the
+    }\textit{\DIFdelFL{Human-Test}} %DIFAUXCMD
+\DIFdelFL{cohort.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}}
+    %DIFAUXCMD
+%DIFDELCMD < \label{fig:ref-gen-stringtie}
+%DIFDELCMD < \end{figure}
+%DIFDELCMD < %%%
+\DIFdelend %DIF > %======================================================================%%
+\DIFaddbegin \section*{\DIFadd{Supplementary Note~6: Exact commands for alignment, assembly, training, and evaluation}}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{\DIFadd{6}}\DIFadd{Exact commands for alignment, assembly, training, and evaluation}}
+\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}[!htbp]
+%DIFDELCMD <     \centering
+%DIFDELCMD <     %%%
+\DIFdelFL{\includegraphics[width=0.99\linewidth]{ref-gen-other.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: RefSeq$\to$GENCODE, IsoQuant/Scallop2]{%
+{%DIFAUXCMD
+\DIFdelFL{Cross-annotation
+    performance of Telos for IsoQuant (long-read) and Scallop2 (short-read)
+    assemblies, with models trained on RefSeq-derived labels and evaluated
+    against GENCODE annotations.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}}
+    %DIFAUXCMD
+%DIFDELCMD < \label{fig:ref-gen-other}
+%DIFDELCMD < \end{figure}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{The commands below are those used to generate the results in the main text. They are implemented in the Snakemake workflow and experiment drivers of the reproduction repository (Telos-test), which also lists the tool versions. }\texttt{\DIFadd{\$T}} \DIFadd{is the number of threads.
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}[!htbp]
+%DIFDELCMD <     \centering
+%DIFDELCMD <     %%%
+\DIFdelFL{\includegraphics[width=0.99\linewidth]{ref-ens-stringtie.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: RefSeq$\to$Ensembl, StringTie]{%
+{%DIFAUXCMD
+\DIFdelFL{Cross-annotation
+    performance of Telos for StringTie assemblies, with models trained on
+    RefSeq-derived labels and evaluated against Ensembl annotations on the
+    }\textit{\DIFdelFL{Human-Test}} %DIFAUXCMD
+\DIFdelFL{cohort.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}}
+    %DIFAUXCMD
+%DIFDELCMD < \label{fig:ref-ens-stringtie}
+%DIFDELCMD < \end{figure}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \textbf{\DIFadd{Alignment}} \DIFadd{(minimap2 2.20, HISAT2 2.2.0, SAMtools 1.10).
+}\begin{verbatim}
+# ONT cDNA
+minimap2 -ax splice -t $T genome.fa reads.fq | samtools sort --threads $T -o aln.bam -
+# ONT direct RNA
+minimap2 -ax splice -uf -k14 -t $T genome.fa reads.fq | samtools sort --threads $T -o aln.bam -
+# PacBio Iso-Seq
+minimap2 -ax splice:hq -t $T genome.fa reads.fq | samtools sort --threads $T -o aln.bam -
+# Illumina (paired-end)
+hisat2 -x genome_index -p $T -1 R1.fq -2 R2.fq --dta --rna-strandness RF \
+  | samtools sort --threads $T -o aln.bam -
+samtools index aln.bam
+\end{verbatim}
+\DIFadd{The genome is the GENCODE }\texttt{\DIFadd{GRCh38.primary\_assembly}} \DIFadd{sequence for human and }\texttt{\DIFadd{GRCm39.primary\_assembly}} \DIFadd{for mouse.
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}[!htbp]
+%DIFDELCMD <     \centering
+%DIFDELCMD <     %%%
+\DIFdelFL{\includegraphics[width=0.99\linewidth]{ref-ens-other.pdf}
+    }%DIFDELCMD < \caption[Cross-annotation: RefSeq$\to$Ensembl, IsoQuant/Scallop2]{%
+{%DIFAUXCMD
+\DIFdelFL{Cross-annotation
+    performance of Telos for IsoQuant (long-read) and Scallop2 (short-read)
+    assemblies, with models trained on RefSeq-derived labels and evaluated
+    against Ensembl annotations.
+    Layout, grouping, and color coding as in
+    Supplementary Figure~\ref{fig:ens-gen-stringtie}.}}
+    %DIFAUXCMD
+%DIFDELCMD < \label{fig:ref-ens-other}
+%DIFDELCMD < \end{figure}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \textbf{\DIFadd{Assembly}} \DIFadd{(default parameters; no reference annotation supplied).
+}\begin{verbatim}
+stringtie -p $T -L -o stringtie.gtf aln.bam                      # long reads (StringTie 3.0.3)
+stringtie -p $T -o stringtie.gtf aln.bam                         # short reads
+isoquant.py --threads $T --reference genome.fa --bam aln.bam \
+  --data_type nanopore -o isoquant_out                           # IsoQuant 3.6.3; pacbio for PacBio
+scallop2 -i aln.bam -o scallop2.gtf                              # Scallop2 1.1.2
+\end{verbatim}
+\DIFadd{For IsoQuant, the transcript models in }\texttt{\DIFadd{OUT.transcript\_models.gtf}} \DIFadd{are used, and the TPM values from }\texttt{\DIFadd{OUT.transcript\_model\_tpm.tsv}} \DIFadd{are written into the }\texttt{\DIFadd{cov}} \DIFadd{attribute of each transcript, so that the IsoQuant baseline ranks transcripts by TPM. StringTie and Scallop2 baselines rank transcripts by the coverage reported by the assembler.
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \clearpage
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \textbf{\DIFadd{Labels}} \DIFadd{(gffcompare 0.12.10). Each assembly is compared with the reference annotation (restricted to transcript and exon records); transcripts with class code ``='' in the }\texttt{\DIFadd{.tmap}} \DIFadd{file are positives:
+}\begin{verbatim}
+gffcompare -r annotation.gtf -o asm asm.gtf
+\end{verbatim}
+\DIFadd{A candidate TSS or TES is labeled positive if it lies within $\pm50$~nt of an annotated TSS or TES.
+}\DIFaddend 
+
+\DIFdelbegin \section*{\DIFdel{Supplementary Note~4: Features Used By Telos}}
+    %DIFAUXCMD
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{\DIFdel{4}}%DIFAUXCMD
+\DIFdel{Features Used By Telos}}
+%DIFAUXCMD
+\DIFdelend \DIFaddbegin \textbf{\DIFadd{Training and prediction}} \DIFadd{(Telos v2.0.0). One model is trained per sequencing technology on the }\textit{\DIFadd{Human-Train}} \DIFadd{dataset, with the StringTie and second-assembler assemblies pooled and chromosomes 1--10 used for training. A new sample is scored with
+}\begin{verbatim}
+telos predict --bam aln.bam --gtf asm.gtf --model-dir models/ \
+  --config config.yaml --outdir out/ --backend both
+\end{verbatim}
+\DIFadd{and the complete benchmark grid (training, prediction on every test dataset, and site- and transcript-level evaluation) is run with
+}\begin{verbatim}
+telos-repro run cross_annotation_repro   # Telos-test; writes reports/benchmark_summary.csv
+\end{verbatim}
+\DIFaddend 
+
+%DIF <  \subsection*{Features In Telos Stage I}\label{secA1}
+    \DIFaddbegin \textbf{\DIFadd{Site-level evaluation.}} \DIFadd{For each candidate TSS or TES on the evaluation chromosomes (all sequences except chromosomes 1--10), AuPR is the average precision (scikit-learn) of the Stage~I probabilities. The baseline scores each site by the mean abundance of the assembled transcripts that contribute it.
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{longtable}{p{0.13\textwidth}p{0.3\textwidth}p{0.50\textwidth}}
+%DIFDELCMD <     \caption{Summary of features for TSS/TES classification.} \\
+%DIFDELCMD <     \toprule
+%DIFDELCMD <     \textbf{Category} & \textbf{Feature} & \textbf{Description} \\
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \endfirsthead
+%DIFDELCMD <     
+
+%DIFDELCMD <     \multicolumn{3}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+%DIFDELCMD <     \toprule
+%DIFDELCMD <     \textbf{Category} & \textbf{Feature} & \textbf{Description} \\
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \endhead
+%DIFDELCMD <     
+
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \multicolumn{3}{r}{{Continued on next page}} \\
+%DIFDELCMD <     \endfoot
+%DIFDELCMD <     
+
+%DIFDELCMD <     \bottomrule
+%DIFDELCMD <     \endlastfoot
+%DIFDELCMD <     
+
+%DIFDELCMD <     \multirow{9}{*}{\shortstack{read\\ alignment}} 
+%DIFDELCMD <       & read\_start\_density & Density of read start positions around the site. \\
+%DIFDELCMD <       & read\_end\_density   & Density of read end positions around the site. \\
+%DIFDELCMD <       & mean\_mapq           & Average mapping quality of reads overlapping the site. \\
+%DIFDELCMD <       & std\_mapq            & Standard deviation of mapping qualities. \\
+%DIFDELCMD <       & strand\_ratio        & Ratio of forward vs. reverse strand reads. \\
+%DIFDELCMD <       & coverage\_before     & Average read coverage upstream of the site. \\
+%DIFDELCMD <       & coverage\_after      & Average read coverage downstream of the site. \\
+%DIFDELCMD <       & delta\_coverage      & Change in read coverage across the site. \\
+%DIFDELCMD <       & coverage\_sharpness & Max coverage change between adjacent bins (the feature window was split into smaller sized bins), normalized by local mean coverage. \\
+%DIFDELCMD <       & max\_coverage\_gradient & Maximum absolute difference in coverage between adjacent windows. \\
+%DIFDELCMD <       & local\_avg\_coverage & Mean coverage across the analyzed windows around the site.  \\
+%DIFDELCMD <       & coverage\_efficiency & Total reads overlapping the region divided by (coverage\_before + coverage\_after). \\
+%DIFDELCMD <       & coverage\_log\_ratio & log2(coverage\_after / coverage\_before), stabilized to avoid division by zero. \\
+%DIFDELCMD <       & coverage\_ratio & The ratio between coverage\_after and coverage\_before. \\
+%DIFDELCMD <       & 5'\_degradation\_score & Negative slope of read-start density across windows\\
+%DIFDELCMD <       & norm\_delta\_coverage & (coverage\_after - coverage\_before) / (coverage\_after + coverage\_before). \\
+%DIFDELCMD <       & norm\_read\_density & Number of read starts divided by coverage\_after (coverage-normalized density).\\
+%DIFDELCMD <       & nearest\_splice\_dist & Distance from site to nearest splice junction in the input assembly. \\
+%DIFDELCMD <       & read\_start\_clustering & Fraction of read starts within 5 bp of the site (clustering measure). \\
+%DIFDELCMD <       & read\_start\_coeff\_var & Variance of read starts divided by their mean position \\
+%DIFDELCMD <       & read\_start\_variance & Variance of read start positions near the site. \\
+%DIFDELCMD <       & up/down\_stream\_ratio & Read starts upstream of the site divided by starts downstream. \\ 
+%DIFDELCMD <       & weighted\_start\_density & Sum of 1/distance for read starts relative to the site. \\
+%DIFDELCMD <       
+
+%DIFDELCMD <     
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \multirow{6}{*}{\shortstack{soft-clip\\ statistic}} 
+%DIFDELCMD <       & start/end soft-clip mean, median, max, count & Summary statistics of soft-clip lengths at the 5$'$ and 3$'$ ends of reads. \\
+%DIFDELCMD <       & avg\_clip\_length          & Average length of soft clipping across reads. \\
+%DIFDELCMD <       & max\_clip\_length          & Maximum soft-clip length observed at the site. \\
+%DIFDELCMD <       & num\_clips                 & Number of clipped reads at the site. \\
+%DIFDELCMD <       & softclip\_bias             & Asymmetry of soft-clip distribution around the site. Defined as the fraction of soft-clipped reads in a tight window compared to the total reads in a wider (original) window. \\
+%DIFDELCMD <       & start\_entropy, end\_entropy & Sequence entropy of clipped bases at the 5$'$ and 3$'$ ends. \\
+%DIFDELCMD <       & softclip\_skewness & Skewness of the distribution of soft-clip lengths. \\
+%DIFDELCMD <       & softclip\_length\_var & Variance of soft-clip lengths. \\
+%DIFDELCMD <       & softclip\_sparsity & Total number of soft clips divided by total overlapping reads. \\
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \multirow{6}{*}{\shortstack{nucleotide\\ composition}} 
+%DIFDELCMD <       & gc\_content     & Fraction of G+C bases in the surrounding soft clipped sequences. \\
+%DIFDELCMD <       & purine\_ratio   & Fraction of purine bases (A+G) compared to all bases in the neighborhood soft clipped sequences. \\
+%DIFDELCMD <       & max\_polyA, max\_polyT, max\_polyG, max\_polyC & Longest homopolymer run of the corresponding bases. \\
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \multirow{9}{*}[2em]{\shortstack{ 3-mer\\ statistics}} 
+%DIFDELCMD <       & k3\_gc\_kmers\_ratio         & Ratio of GC-rich 3-mers to all 3-mers. \\
+%DIFDELCMD <       & k3\_gc\_rich\_kmers          & Count of GC-rich 3-mers. \\
+%DIFDELCMD <       & k3\_at\_rich\_kmers          & Count of AT-rich 3-mers. \\
+%DIFDELCMD <       & k3\_purine\_rich\_kmers      & Count of purine-rich (A/G) 3-mers. \\
+%DIFDELCMD <       & k3\_repeat\_kmers           & Count of repetitive 3-mers (e.g.\ AAA, TTT). \\
+%DIFDELCMD <       & k3\_unique\_kmers           & Number of unique 3-mers around the site. \\
+%DIFDELCMD <       & k3\_kmer\_diversity         & Diversity index of 3-mers. \\
+%DIFDELCMD <       & k3\_kmer\_entropy           & Shannon entropy of 3-mer distribution. \\
+%DIFDELCMD <       & k3\_most\_frequent\_ratio & Proportion of the most frequent 3-mer relative to all k-mers. \\
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \multirow{2}{*}{\shortstack{k-mer\\ counts}} 
+%DIFDELCMD <       & kmer\_AAA, kmer\_TTT, kmer\_TAA, kmer\_TAG, kmer\_TGA, kmer\_ATG, kmer\_GGG, kmer\_CCC, kmer\_CAG, kmer\_GAG, kmer\_CGC, kmer\_CCG, kmer\_GCC, kmer\_GCG, kmer\_GTG, kmer\_AAT  & \multirow{2}{*}{\shortstack{Counts of selected biologically\\ relevant 3-mers in soft clipped sequences.}} 
+%DIFDELCMD <       % \\
+%DIFDELCMD <       % & &
+%DIFDELCMD <     %\bottomrule
+%DIFDELCMD <     \label{tab:features}
+%DIFDELCMD <     \end{longtable}
+%DIFDELCMD <     %%%
+\DIFdelend \DIFaddbegin \textbf{\DIFadd{Transcript-level evaluation (post-filtering and precision--recall).}}
+\begin{enumerate}
+\item \DIFadd{The assembly and the reference annotation are both restricted to the evaluation chromosomes (}\texttt{\DIFadd{gtfformat filter-chrom}}\DIFadd{), and transcripts without a strand are removed.
+}\item \DIFadd{The Telos transcript probability is written into the coverage attribute of each transcript (}\texttt{\DIFadd{gtfformat update-transcript-cov}}\DIFadd{); the baseline keeps the assembler's coverage or TPM.
+}\item \DIFadd{The scored assembly is compared with the restricted reference using }\texttt{\DIFadd{gffcompare -r ref.gtf}}\DIFadd{.
+}\item \DIFadd{The score threshold is swept (}\texttt{\DIFadd{gtfcuff roc}}\DIFadd{). At each threshold, recall is the number of distinct reference transcripts matched with class code ``='' divided by the number of multi-exon reference transcripts, and precision is the matched count divided by the number of assembled transcripts above the threshold. AuPR is the area under the resulting curve.
+}\end{enumerate}
+\texttt{\DIFadd{gtfformat}} \DIFadd{and }\texttt{\DIFadd{gtfcuff}} \DIFadd{are from rnaseqtools (}\url{https://github.com/Kingsford-Group/rnaseqtools}\DIFadd{); the reproduction repository includes equivalent Python implementations.
+}\DIFaddend 
+
+%DIF <  \subsection*{Features In Telos Stage II}\label{secA2}
+    \DIFaddbegin \clearpage\newpage
+\DIFaddend 
+
+%DIF < \normalfont
+    %DIF < \begin{longtable}{p{0.12\textwidth}>{\ttfamily}p{0.55\textwidth}}
+    \DIFdelbegin %DIFDELCMD < \begin{longtable}{>{}p{0.3\textwidth}p{0.65\textwidth}}
+%DIFDELCMD <     %\begin{table}[!htb]
+%DIFDELCMD <     %\renewcommand{\arraystretch}{1.5}
+%DIFDELCMD <       \caption{Transcript-level feature descriptions}\\
+%DIFDELCMD <     %  \begin{tabular}{>{\small }p{0.35\linewidth} p{0.65\linewidth}}
+%DIFDELCMD <     %  \begin{tabular}{>{\ttfamily}p{0.25\linewidth} p{0.45\linewidth}}
+%DIFDELCMD <         \toprule
+%DIFDELCMD <         \textbf{Feature} & \textbf{Description} \\
+%DIFDELCMD <         \midrule
+%DIFDELCMD <         \endfirsthead
+%DIFDELCMD <     
+
+%DIFDELCMD <     \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+%DIFDELCMD <     \toprule
+%DIFDELCMD <     \textbf{Feature} & \textbf{Description} \\
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \endhead
+%DIFDELCMD <     
+
+%DIFDELCMD <     \midrule
+%DIFDELCMD <     \multicolumn{2}{r}{{Continued on next page}} \\
+%DIFDELCMD <     \endfoot
+%DIFDELCMD <     
+
+%DIFDELCMD <     \bottomrule
+%DIFDELCMD <     \endlastfoot
+%DIFDELCMD <     
+
+%DIFDELCMD <         transcript\_length & Absolute distance between $tes\_pos$ and $tss\_pos$. \\
+%DIFDELCMD <         log\_transcript\_length & $\log(1+\text{transcript\_length})$; log-scaled length to reduce skew. \\
+%DIFDELCMD <         tss\_confidence & Confidence score for the TSS ($probability\_tss$). \\
+%DIFDELCMD <         tes\_confidence & Confidence score for the TES ($probability\_tes$). \\
+%DIFDELCMD <         min\_confidence & $\min(\text{tss\_confidence},\ \text{tes\_confidence})$; weakest boundary confidence. \\
+%DIFDELCMD <         confidence\_product & $\text{tss\_confidence} \times \text{tes\_confidence}$; joint boundary confidence. \\
+%DIFDELCMD <         exon\_density & $\text{exon\_count} / \text{transcript\_length}$ (length clipped $\ge 1$); exons per bp. \\
+%DIFDELCMD <         exon\_interaction & $\text{confidence\_product} \times \text{exon\_count}$; boundaries × exon count. \\
+%DIFDELCMD <         coverage\_per\_exon & $\text{coverage} / \text{exon\_count}$  coverage normalized by exon number. \\
+%DIFDELCMD <         avg\_exon\_length & $\text{total\_exon\_length} / \text{exon\_count}$  mean exon size. \\
+%DIFDELCMD <         exon\_length\_ratio & $\text{max\_exon\_length} / \text{min\_exon\_length}$ exon size heterogeneity. \\
+%DIFDELCMD <         coverage\_length\_ratio & $\text{coverage} / \text{transcript\_length}$  coverage per bp. \\
+%DIFDELCMD <         coverage\_interaction & $\text{confidence\_product} \times \text{coverage}$; boundaries × expression. \\
+%DIFDELCMD <         confidence\_sum & $\text{tss\_confidence} + \text{tes\_confidence}$; total boundary support. \\
+%DIFDELCMD <         confidence\_diff & $|\text{tss\_confidence} - \text{tes\_confidence}|$; boundary asymmetry. \\
+%DIFDELCMD <         terminal\_exon\_ratio & $\text{first\_exon\_length} / \text{last\_exon\_length}$  5' vs 3' terminal exon balance. \\
+%DIFDELCMD <         exon\_efficiency & $\text{mean\_exon\_length} / \text{transcript\_length}$ average exon size relative to transcript. \\
+%DIFDELCMD <         log\_coverage & $\log(1+\text{coverage})$\\
+%DIFDELCMD <         log\_total\_reads & $\log(1+\text{total\_reads})$  \\
+%DIFDELCMD <         exon\_length\_entropy & $\log\!\left(1+\frac{\text{max\_exon\_length}-\text{min\_exon\_length}}{\max(1,\ \text{mean\_exon\_length})}\right)$; proxy for exon length dispersion. \\
+%DIFDELCMD <         exon\_length\_skewness & $\frac{\text{max\_exon\_length}-\text{mean\_exon\_length}}{\max(1,\ \text{exon\_length\_std})}$; asymmetry of exon length distribution. 
+%DIFDELCMD <     %\bottomrule
+%DIFDELCMD <     %  \end{tabular}
+%DIFDELCMD <       \label{tab:transcript_features}
+%DIFDELCMD <     \end{longtable}
+%DIFDELCMD <     %%%
+\DIFdelend %DIF > %======================================================================%%
+\DIFaddbegin \section*{\DIFadd{Supplementary Note~7: Features used by Telos and model hyperparameters}}
+\addcontentsline{toc}{subsection}{\makebox[\leny][l]{\DIFadd{7}}\DIFadd{Features used by Telos and model hyperparameters}}
+\DIFaddend 
+
+%DIF < An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
+    \DIFaddbegin \DIFadd{Table~\ref{tab:features} lists the site-level features used in Stage~I, Table~\ref{tab:hyperparams} the model hyperparameters, and Table~\ref{tab:transcript_features} the transcript-level features used in Stage~II.
+}\DIFaddend 
+
+%DIF < %=============================================%%
+    %DIF < % For submissions to Nature Portfolio Journals %%
+    %DIF < % please use the heading ``Extended Data''.   %%
+    %DIF < %=============================================%%
+    \DIFaddbegin \begin{longtable}{p{0.13\textwidth}p{0.3\textwidth}p{0.50\textwidth}}
+    \caption{Summary of features for TSS/TES classification.} \\
+    \toprule
+    \textbf{Category} & \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{3}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+    \toprule
+    \textbf{Category} & \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{3}{r}{{Continued on next page}} \\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    \multirow{9}{*}{\shortstack{read\\ alignment}} 
+      & read\_start\_density & Density of read start positions around the site. \\
+      & read\_end\_density   & Density of read end positions around the site. \\
+      & mean\_mapq           & Average mapping quality of reads overlapping the site. \\
+      & std\_mapq            & Standard deviation of mapping qualities. \\
+      & strand\_ratio        & Ratio of forward vs. reverse strand reads. \\
+      & coverage\_before     & Average read coverage upstream of the site. \\
+      & coverage\_after      & Average read coverage downstream of the site. \\
+      & delta\_coverage      & Change in read coverage across the site. \\
+      & coverage\_sharpness & Max coverage change between adjacent bins (the feature window was split into smaller sized bins), normalized by local mean coverage. \\
+      & max\_coverage\_gradient & Maximum absolute difference in coverage between adjacent windows. \\
+      & local\_avg\_coverage & Mean coverage across the analyzed windows around the site.  \\
+      & coverage\_efficiency & Total reads overlapping the region divided by (coverage\_before + coverage\_after). \\
+      & coverage\_log\_ratio & log2(coverage\_after / coverage\_before), stabilized to avoid division by zero. \\
+      & coverage\_ratio & The ratio between coverage\_after and coverage\_before. \\
+      & 5'\_degradation\_score & Negative slope of read-start density across windows\\
+      & norm\_delta\_coverage & (coverage\_after - coverage\_before) / (coverage\_after + coverage\_before). \\
+      & norm\_read\_density & Number of read starts divided by coverage\_after (coverage-normalized density).\\
+      & nearest\_splice\_dist & Distance from site to nearest splice junction in the input assembly. \\
+      & read\_start\_clustering & Fraction of read starts within 5 bp of the site (clustering measure). \\
+      & read\_start\_coeff\_var & Variance of read starts divided by their mean position \\
+      & read\_start\_variance & Variance of read start positions near the site. \\
+      & up/down\_stream\_ratio & Read starts upstream of the site divided by starts downstream. \\ 
+      & weighted\_start\_density & Sum of 1/distance for read starts relative to the site. \\
+
+    
+    \midrule
+    \multirow{6}{*}{\shortstack{soft-clip\\ statistic}} 
+      & start/end soft-clip mean, median, max, count & Summary statistics of soft-clip lengths at the 5$'$ and 3$'$ ends of reads. \\
+      & avg\_clip\_length          & Average length of soft clipping across reads. \\
+      & max\_clip\_length          & Maximum soft-clip length observed at the site. \\
+      & num\_clips                 & Number of clipped reads at the site. \\
+      & softclip\_bias             & Asymmetry of soft-clip distribution around the site. Defined as the fraction of soft-clipped reads in a tight window compared to the total reads in a wider (original) window. \\
+      & start\_entropy, end\_entropy & Sequence entropy of clipped bases at the 5$'$ and 3$'$ ends. \\
+      & softclip\_skewness & Skewness of the distribution of soft-clip lengths. \\
+      & softclip\_length\_var & Variance of soft-clip lengths. \\
+      & softclip\_sparsity & Total number of soft clips divided by total overlapping reads. \\
+    \midrule
+    \multirow{6}{*}{\shortstack{nucleotide\\ composition}} 
+      & gc\_content     & Fraction of G+C bases in the surrounding soft clipped sequences. \\
+      & purine\_ratio   & Fraction of purine bases (A+G) compared to all bases in the neighborhood soft clipped sequences. \\
+      & max\_polyA, max\_polyT, max\_polyG, max\_polyC & Longest homopolymer run of the corresponding bases. \\
+    \midrule
+    \multirow{9}{*}[2em]{\shortstack{ 3-mer\\ statistics}} 
+      & k3\_gc\_kmers\_ratio         & Ratio of GC-rich 3-mers to all 3-mers. \\
+      & k3\_gc\_rich\_kmers          & Count of GC-rich 3-mers. \\
+      & k3\_at\_rich\_kmers          & Count of AT-rich 3-mers. \\
+      & k3\_purine\_rich\_kmers      & Count of purine-rich (A/G) 3-mers. \\
+      & k3\_repeat\_kmers           & Count of repetitive 3-mers (e.g.\ AAA, TTT). \\
+      & k3\_unique\_kmers           & Number of unique 3-mers around the site. \\
+      & k3\_kmer\_diversity         & Diversity index of 3-mers. \\
+      & k3\_kmer\_entropy           & Shannon entropy of 3-mer distribution. \\
+      & k3\_most\_frequent\_ratio & Proportion of the most frequent 3-mer relative to all k-mers. \\
+    \midrule
+    \multirow{2}{*}{\shortstack{k-mer\\ counts}} 
+      & kmer\_AAA, kmer\_TTT, kmer\_TAA, kmer\_TAG, kmer\_TGA, kmer\_ATG, kmer\_GGG, kmer\_CCC, kmer\_CAG, kmer\_GAG, kmer\_CGC, kmer\_CCG, kmer\_GCC, kmer\_GCG, kmer\_GTG, kmer\_AAT  & \multirow{2}{*}{\shortstack{Counts of selected biologically\\ relevant 3-mers in soft clipped sequences.}} 
+      % \\
+      % & &
+    %\bottomrule
+    \label{tab:features}
+    \end{longtable}
+\DIFaddend 
+
+%DIF < %=============================================================%%
+    %DIF < % Sample for another appendix section			       %%
+    %DIF < %=============================================================%%
+    \DIFaddbegin \begin{table}[htbp]
+\centering
+\caption{Hyperparameter settings for the Stage~I (random forest, XGBoost) and
+Stage~II (LightGBM) models. Parameters not listed were left at their library
+defaults; a fixed random seed of $42$ was used throughout.}
+\label{tab:hyperparams}
+\begin{tabular}{lll}
+\toprule
+\textbf{Model} & \textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+\multirow{5}{*}{Random Forest (Stage~I)}
+  & \texttt{n\_estimators}   & 300 \\
+  & \texttt{max\_depth}      & None (unbounded) \\
+  & \texttt{max\_features}   & $\sqrt{p}$ \\
+  & \texttt{class\_weight}   & balanced\_subsample \\
+  & \texttt{criterion}       & gini (default) \\
+\midrule
+\multirow{7}{*}{XGBoost (Stage~I)}
+  & \texttt{n\_estimators}    & 300 \\
+  & \texttt{max\_depth}       & 6 \\
+  & \texttt{learning\_rate}   & 0.1 \\
+  & \texttt{subsample}        & 0.8 \\
+  & \texttt{colsample\_bytree}& 0.8 \\
+  & \texttt{reg\_lambda}      & 3 \\
+  & \texttt{reg\_alpha}       & 0.5 \\
+\midrule
+\multirow{12}{*}{LightGBM (Stage~II)}
+  & \texttt{n\_estimators}       & 300 \\
+  & \texttt{max\_depth}          & 6 \\
+  & \texttt{learning\_rate}      & 0.03 \\
+  & \texttt{num\_leaves}         & 15 \\
+  & \texttt{feature\_fraction}   & 0.7 \\
+  & \texttt{bagging\_fraction}   & 0.7 \\
+  & \texttt{bagging\_freq}       & 3 \\
+  & \texttt{reg\_alpha}          & 0.2 \\
+  & \texttt{reg\_lambda}         & 0.2 \\
+  & \texttt{min\_child\_samples} & 20 \\
+  & \texttt{min\_split\_gain}    & 0.01 \\
+  & \texttt{subsample\_for\_bin} & 200000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\DIFaddend 
+
+%DIF < % \section{Example of another appendix section}\label{secA2}%
+    %DIF < % Appendices may be used for helpful, supporting or essential material that would otherwise 
+    %DIF < % clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
+    %DIF < % tables and equations etc.
+    \DIFaddbegin \begin{longtable}{>{}p{0.3\textwidth}p{0.65\textwidth}}
+    %\begin{table}[!htb]
+    %\renewcommand{\arraystretch}{1.5}
+      \caption{Transcript-level feature descriptions}\\
+    %  \begin{tabular}{>{\small }p{0.35\linewidth} p{0.65\linewidth}}
+    %  \begin{tabular}{>{\ttfamily}p{0.25\linewidth} p{0.45\linewidth}}
+        \toprule
+        \textbf{Feature} & \textbf{Description} \\
+        \midrule
+        \endfirsthead
+
+    \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+    \toprule
+    \textbf{Feature} & \textbf{Description} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{2}{r}{{Continued on next page}} \\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+        transcript\_length & Absolute distance between $tes\_pos$ and $tss\_pos$. \\
+        log\_transcript\_length & $\log(1+\text{transcript\_length})$; log-scaled length to reduce skew. \\
+        tss\_confidence & Confidence score for the TSS ($probability\_tss$). \\
+        tes\_confidence & Confidence score for the TES ($probability\_tes$). \\
+        min\_confidence & $\min(\text{tss\_confidence},\ \text{tes\_confidence})$; weakest boundary confidence. \\
+        confidence\_product & $\text{tss\_confidence} \times \text{tes\_confidence}$; joint boundary confidence. \\
+        exon\_density & $\text{exon\_count} / \text{transcript\_length}$ (length clipped $\ge 1$); exons per bp. \\
+        exon\_interaction & $\text{confidence\_product} \times \text{exon\_count}$; boundaries × exon count. \\
+        coverage\_per\_exon & $\text{coverage} / \text{exon\_count}$  coverage normalized by exon number. \\
+        avg\_exon\_length & $\text{total\_exon\_length} / \text{exon\_count}$  mean exon size. \\
+        exon\_length\_ratio & $\text{max\_exon\_length} / \text{min\_exon\_length}$ exon size heterogeneity. \\
+        coverage\_length\_ratio & $\text{coverage} / \text{transcript\_length}$  coverage per bp. \\
+        coverage\_interaction & $\text{confidence\_product} \times \text{coverage}$; boundaries × expression. \\
+        confidence\_sum & $\text{tss\_confidence} + \text{tes\_confidence}$; total boundary support. \\
+        confidence\_diff & $|\text{tss\_confidence} - \text{tes\_confidence}|$; boundary asymmetry. \\
+        terminal\_exon\_ratio & $\text{first\_exon\_length} / \text{last\_exon\_length}$  5' vs 3' terminal exon balance. \\
+        exon\_efficiency & $\text{mean\_exon\_length} / \text{transcript\_length}$ average exon size relative to transcript. \\
+        log\_coverage & $\log(1+\text{coverage})$\\
+        log\_total\_reads & $\log(1+\text{total\_reads})$  \\
+        exon\_length\_entropy & $\log\!\left(1+\frac{\text{max\_exon\_length}-\text{min\_exon\_length}}{\max(1,\ \text{mean\_exon\_length})}\right)$; proxy for exon length dispersion. \\
+        exon\_length\_skewness & $\frac{\text{max\_exon\_length}-\text{mean\_exon\_length}}{\max(1,\ \text{exon\_length\_std})}$; asymmetry of exon length distribution. 
+    %\bottomrule
+    %  \end{tabular}
+      \label{tab:transcript_features}
+    \end{longtable}
+\DIFaddend 
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{ref}
+
+\end{document}

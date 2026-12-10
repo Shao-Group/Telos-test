@@ -3,7 +3,7 @@
 ## Mental model
 
 **Product Telos** trains and predicts; **this repo** adds paper experiments, benchmarking,
-plotting, parity checks, and FASTQ→bundle rebuild — without a second train/predict stack.
+plotting, and FASTQ→bundle rebuild — without a second train/predict stack.
 
 ```text
 ┌─────────────────────────────────────────────────────────┐
@@ -14,7 +14,7 @@ plotting, parity checks, and FASTQ→bundle rebuild — without a second train/p
                            │ facade + imports
 ┌──────────────────────────┴──────────────────────────────┐
 │  telos-repro (this repo)                                │
-│    telos-repro list | status | run | plot | parity      │
+│    telos-repro list | status | run | plot               │
 │    paper-only: benchmark, evaluation, plotting, gtfcuff │
 │    workflow/  (FASTQ → bundles)                         │
 └─────────────────────────────────────────────────────────┘
@@ -27,7 +27,6 @@ plotting, parity checks, and FASTQ→bundle rebuild — without a second train/p
 | Train / predict | `telos train` / `telos predict` |
 | Paper experiment | `telos-repro run <experiment>` |
 | Paper figures | `telos-repro plot <figure>` |
-| Golden parity | `telos-repro parity 1 --local-summary …` |
 | Low-level benchmark YAML | `python -m telos_repro.pipeline_cli benchmark …` |
 | Rebuild bundles | `snakemake -s workflow/Snakefile …` (`docs/DATA.md`) |
 
@@ -44,10 +43,9 @@ src/
     labels/novel_vs_refseq.py    # paper-only
     config_loader.py             # telos helpers + repo stage1 path
   experiments/         telos-repro run drivers
-configs/               experiments.yaml, paths, stage1, parity
+configs/               experiments.yaml, paths, stage1
 workflow/              bundle rebuild
-goldens/ figures/ docs/
-scripts/parity/ scripts/legacy/
+figures/ docs/
 ```
 
 Complete clean-machine orchestration is documented in `docs/REPRODUCE.md`. The generic

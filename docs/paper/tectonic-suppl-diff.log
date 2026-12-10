@@ -1,0 +1,149 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+warning: suppl-diff.tex:205: Overfull \hbox (59.0595pt too wide) in paragraph at lines 205--205
+warning: suppl-diff.tex:211: Overfull \hbox (8.85123pt too wide) in paragraph at lines 209--211
+warning: suppl-diff.tex:215: Overfull \hbox (2.10501pt too wide) in paragraph at lines 215--215
+warning: suppl-diff.tex:222: Overfull \hbox (9.32559pt too wide) in paragraph at lines 222--222
+warning: suppl-diff.tex:247: Overfull \hbox (2.10501pt too wide) in paragraph at lines 238--247
+warning: suppl-diff.tex:271: Overfull \hbox (9.96387pt too wide) in paragraph at lines 263--271
+warning: suppl-diff.tex:295: Overfull \hbox (0.18904pt too wide) in paragraph at lines 289--295
+warning: suppl-diff.tex:362: Overfull \hbox (1.80275pt too wide) in paragraph at lines 345--362
+warning: suppl-diff.tex:389: Overfull \hbox (2.10501pt too wide) in paragraph at lines 384--389
+warning: suppl-diff.tex:401: Overfull \hbox (2.10501pt too wide) in paragraph at lines 398--401
+warning: suppl-diff.tex:414: Overfull \hbox (2.10501pt too wide) in paragraph at lines 410--414
+warning: suppl-diff.tex:426: Overfull \hbox (2.10501pt too wide) in paragraph at lines 423--426
+warning: suppl-diff.tex:439: Overfull \hbox (2.10501pt too wide) in paragraph at lines 435--439
+warning: suppl-diff.tex:534: Overfull \hbox (28.99353pt too wide) in paragraph at lines 534--534
+warning: suppl-diff.tex:537: Overfull \hbox (12.08939pt too wide) in paragraph at lines 535--537
+warning: suppl-diff.tex:561: Overfull \hbox (28.99353pt too wide) in paragraph at lines 561--561
+warning: suppl-diff.tex:561: Overfull \hbox (55.24345pt too wide) in paragraph at lines 561--561
+warning: suppl-diff.tex:573: Overfull \hbox (7.88455pt too wide) in paragraph at lines 572--573
+warning: suppl-diff.tex:580: Overfull \hbox (7.99359pt too wide) in paragraph at lines 580--580
+warning: suppl-diff.tex:588: Overfull \hbox (7.38405pt too wide) in paragraph at lines 587--588
+warning: suppl-diff.tex:612: Overfull \hbox (3.12085pt too wide) in alignment at lines 607--612
+warning: suppl-diff.tex:618: Overfull \hbox (3.12085pt too wide) in alignment at lines 612--618
+warning: suppl-diff.tex:622: Overfull \hbox (3.12085pt too wide) in alignment at lines 618--622
+warning: suppl-diff.tex:625: Overfull \hbox (3.12085pt too wide) in alignment at lines 622--625
+warning: suppl-diff.tex:642: Underfull \hbox (badness 10000) in paragraph at lines 641--642
+warning: suppl-diff.tex:655: Underfull \hbox (badness 1297) in paragraph at lines 655--655
+warning: suppl-diff.tex:668: Underfull \hbox (badness 10000) in paragraph at lines 668--668
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:687: Overfull \hbox (3.12085pt too wide) in alignment at lines 625--687
+warning: suppl-diff.tex:745: Overfull \hbox (0.5108pt too wide) in alignment at lines 736--745
+warning: suppl-diff.tex:751: Overfull \hbox (0.5108pt too wide) in alignment at lines 745--751
+warning: suppl-diff.tex:755: Overfull \hbox (0.5108pt too wide) in alignment at lines 751--755
+warning: suppl-diff.tex:758: Overfull \hbox (0.5108pt too wide) in alignment at lines 755--758
+warning: suppl-diff.tex:784: Overfull \hbox (0.5108pt too wide) in alignment at lines 758--784
+note: Running BibTeX on suppl-diff.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: suppl-diff.tex:205: Overfull \hbox (59.0595pt too wide) in paragraph at lines 205--205
+warning: suppl-diff.tex:211: Overfull \hbox (8.54573pt too wide) in paragraph at lines 209--211
+warning: suppl-diff.tex:215: Overfull \hbox (2.10501pt too wide) in paragraph at lines 215--215
+warning: suppl-diff.tex:222: Overfull \hbox (9.32559pt too wide) in paragraph at lines 222--222
+warning: suppl-diff.tex:247: Overfull \hbox (2.10501pt too wide) in paragraph at lines 238--247
+warning: suppl-diff.tex:271: Overfull \hbox (9.96387pt too wide) in paragraph at lines 263--271
+warning: suppl-diff.tex:295: Overfull \hbox (0.18904pt too wide) in paragraph at lines 289--295
+warning: suppl-diff.tex:362: Overfull \hbox (1.80275pt too wide) in paragraph at lines 345--362
+warning: suppl-diff.tex:389: Overfull \hbox (2.10501pt too wide) in paragraph at lines 384--389
+warning: suppl-diff.tex:401: Overfull \hbox (2.10501pt too wide) in paragraph at lines 398--401
+warning: suppl-diff.tex:414: Overfull \hbox (2.10501pt too wide) in paragraph at lines 410--414
+warning: suppl-diff.tex:426: Overfull \hbox (2.10501pt too wide) in paragraph at lines 423--426
+warning: suppl-diff.tex:439: Overfull \hbox (2.10501pt too wide) in paragraph at lines 435--439
+warning: suppl-diff.tex:534: Overfull \hbox (28.99353pt too wide) in paragraph at lines 534--534
+warning: suppl-diff.tex:537: Overfull \hbox (12.08939pt too wide) in paragraph at lines 535--537
+warning: suppl-diff.tex:561: Overfull \hbox (28.99353pt too wide) in paragraph at lines 561--561
+warning: suppl-diff.tex:561: Overfull \hbox (55.24345pt too wide) in paragraph at lines 561--561
+warning: suppl-diff.tex:573: Overfull \hbox (7.88455pt too wide) in paragraph at lines 572--573
+warning: suppl-diff.tex:580: Overfull \hbox (7.99359pt too wide) in paragraph at lines 580--580
+warning: suppl-diff.tex:588: Overfull \hbox (7.38405pt too wide) in paragraph at lines 587--588
+warning: suppl-diff.tex:612: Overfull \hbox (3.12085pt too wide) in alignment at lines 607--612
+warning: suppl-diff.tex:618: Overfull \hbox (3.12085pt too wide) in alignment at lines 612--618
+warning: suppl-diff.tex:622: Overfull \hbox (3.12085pt too wide) in alignment at lines 618--622
+warning: suppl-diff.tex:625: Overfull \hbox (3.12085pt too wide) in alignment at lines 622--625
+warning: suppl-diff.tex:642: Underfull \hbox (badness 10000) in paragraph at lines 641--642
+warning: suppl-diff.tex:655: Underfull \hbox (badness 1297) in paragraph at lines 655--655
+warning: suppl-diff.tex:668: Underfull \hbox (badness 10000) in paragraph at lines 668--668
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:687: Overfull \hbox (3.12085pt too wide) in alignment at lines 625--687
+warning: suppl-diff.tex:745: Overfull \hbox (0.5108pt too wide) in alignment at lines 736--745
+warning: suppl-diff.tex:751: Overfull \hbox (0.5108pt too wide) in alignment at lines 745--751
+warning: suppl-diff.tex:755: Overfull \hbox (0.5108pt too wide) in alignment at lines 751--755
+warning: suppl-diff.tex:758: Overfull \hbox (0.5108pt too wide) in alignment at lines 755--758
+warning: suppl-diff.tex:784: Overfull \hbox (0.5108pt too wide) in alignment at lines 758--784
+warning: suppl-diff.bbl:7: 
+Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning:   you may need to load the `fontspec` package and use (e.g.) \setmainfont to
+warning:   choose a different font that covers the unrepresentable character(s)
+warning: suppl-diff.bbl:20: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: suppl-diff.bbl:30: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+note: Rerunning TeX because "suppl-diff.aux" changed ...
+warning: suppl-diff.tex:205: Overfull \hbox (59.0595pt too wide) in paragraph at lines 205--205
+warning: suppl-diff.tex:211: Overfull \hbox (8.54573pt too wide) in paragraph at lines 209--211
+warning: suppl-diff.tex:215: Overfull \hbox (2.10501pt too wide) in paragraph at lines 215--215
+warning: suppl-diff.tex:222: Overfull \hbox (9.32559pt too wide) in paragraph at lines 222--222
+warning: suppl-diff.tex:247: Overfull \hbox (2.10501pt too wide) in paragraph at lines 238--247
+warning: suppl-diff.tex:271: Overfull \hbox (9.96387pt too wide) in paragraph at lines 263--271
+warning: suppl-diff.tex:295: Overfull \hbox (0.18904pt too wide) in paragraph at lines 289--295
+warning: suppl-diff.tex:362: Overfull \hbox (1.80275pt too wide) in paragraph at lines 345--362
+warning: suppl-diff.tex:389: Overfull \hbox (2.10501pt too wide) in paragraph at lines 384--389
+warning: suppl-diff.tex:401: Overfull \hbox (2.10501pt too wide) in paragraph at lines 398--401
+warning: suppl-diff.tex:414: Overfull \hbox (2.10501pt too wide) in paragraph at lines 410--414
+warning: suppl-diff.tex:426: Overfull \hbox (2.10501pt too wide) in paragraph at lines 423--426
+warning: suppl-diff.tex:439: Overfull \hbox (2.10501pt too wide) in paragraph at lines 435--439
+warning: suppl-diff.tex:534: Overfull \hbox (28.99353pt too wide) in paragraph at lines 534--534
+warning: suppl-diff.tex:537: Overfull \hbox (12.08939pt too wide) in paragraph at lines 535--537
+warning: suppl-diff.tex:561: Overfull \hbox (28.99353pt too wide) in paragraph at lines 561--561
+warning: suppl-diff.tex:561: Overfull \hbox (55.24345pt too wide) in paragraph at lines 561--561
+warning: suppl-diff.tex:573: Overfull \hbox (7.88455pt too wide) in paragraph at lines 572--573
+warning: suppl-diff.tex:580: Overfull \hbox (7.99359pt too wide) in paragraph at lines 580--580
+warning: suppl-diff.tex:588: Overfull \hbox (7.38405pt too wide) in paragraph at lines 587--588
+warning: suppl-diff.tex:612: Overfull \hbox (3.12085pt too wide) in alignment at lines 607--612
+warning: suppl-diff.tex:618: Overfull \hbox (3.12085pt too wide) in alignment at lines 612--618
+warning: suppl-diff.tex:622: Overfull \hbox (3.12085pt too wide) in alignment at lines 618--622
+warning: suppl-diff.tex:625: Overfull \hbox (3.12085pt too wide) in alignment at lines 622--625
+warning: suppl-diff.tex:642: Underfull \hbox (badness 10000) in paragraph at lines 641--642
+warning: suppl-diff.tex:655: Underfull \hbox (badness 1297) in paragraph at lines 655--655
+warning: suppl-diff.tex:668: Underfull \hbox (badness 10000) in paragraph at lines 668--668
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:682: Underfull \hbox (badness 10000) in paragraph at lines 682--682
+warning: suppl-diff.tex:687: Overfull \hbox (3.12085pt too wide) in alignment at lines 625--687
+warning: suppl-diff.tex:745: Overfull \hbox (0.5108pt too wide) in alignment at lines 736--745
+warning: suppl-diff.tex:751: Overfull \hbox (0.5108pt too wide) in alignment at lines 745--751
+warning: suppl-diff.tex:755: Overfull \hbox (0.5108pt too wide) in alignment at lines 751--755
+warning: suppl-diff.tex:758: Overfull \hbox (0.5108pt too wide) in alignment at lines 755--758
+warning: suppl-diff.tex:784: Overfull \hbox (0.5108pt too wide) in alignment at lines 758--784
+warning: suppl-diff.bbl:7: 
+Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning:   you may need to load the `fontspec` package and use (e.g.) \setmainfont to
+warning:   choose a different font that covers the unrepresentable character(s)
+warning: suppl-diff.bbl:20: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: suppl-diff.bbl:30: Missing character: There is no ��� ("2013) in font ec-lmr10!
+warning: could not represent character "–" (0x2013) in font "ec-lmr10"
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `suppl-diff.log` (35.494140625 KiB)
+note: Writing `suppl-diff.pdf` (553.798828125 KiB)
+note: Writing `suppl-diff.blg` (202 B)
+note: Skipped writing 6 intermediate files (use --keep-intermediates to keep them)

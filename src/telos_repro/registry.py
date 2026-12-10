@@ -22,7 +22,6 @@ class Experiment:
     outdir_arg: str | None = "--outdir"
     default_outdir: str | None = None
     summary_glob: str | None = "**/reports/benchmark_summary.csv"
-    golden_run_subdir: str | None = None
     plot_id: str | None = None
     notes: str = ""
 
@@ -42,7 +41,7 @@ class PlotSpec:
     plot_mode: str
     default_args: list[str] = field(default_factory=list)
     expected_outputs: list[str] = field(default_factory=list)
-    golden_figure_subdir: str | None = None
+    figure_subdir: str | None = None
     notes: str = ""
 
 
@@ -74,7 +73,6 @@ def load_registry(repo_root: Path | None = None) -> tuple[dict[str, Experiment],
             outdir_arg=b.get("outdir_arg", "--outdir"),
             default_outdir=b.get("default_outdir"),
             summary_glob=b.get("summary_glob", "**/reports/benchmark_summary.csv"),
-            golden_run_subdir=b.get("golden_run_subdir"),
             plot_id=b.get("plot"),
             notes=str(b.get("notes") or ""),
         )
@@ -88,7 +86,7 @@ def load_registry(repo_root: Path | None = None) -> tuple[dict[str, Experiment],
             plot_mode=str(b["plot_mode"]),
             default_args=[str(x) for x in (b.get("default_args") or [])],
             expected_outputs=[str(x) for x in (b.get("expected_outputs") or [])],
-            golden_figure_subdir=b.get("golden_figure_subdir"),
+            figure_subdir=b.get("figure_subdir"),
             notes=str(b.get("notes") or ""),
         )
 

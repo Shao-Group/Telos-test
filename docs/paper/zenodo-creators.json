@@ -1,0 +1,92 @@
+[
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Khan",
+      "given_name": "Irtesam Mahmud",
+      "identifiers": [
+        {
+          "scheme": "orcid",
+          "identifier": "0000-0002-0170-518X"
+        }
+      ]
+    },
+    "affiliations": [
+      {
+        "name": "Department of Computer Science and Engineering, The Pennsylvania State University"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Zang",
+      "given_name": "Xiaofei Carl",
+      "identifiers": [
+        {
+          "scheme": "orcid",
+          "identifier": "0009-0009-8313-5157"
+        }
+      ]
+    },
+    "affiliations": [
+      {
+        "name": "Huck Institutes of the Life Sciences, The Pennsylvania State University"
+      },
+      {
+        "name": "Center for Computational and Genomic Medicine, The Children's Hospital of Philadelphia"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Teng",
+      "given_name": "Ange"
+    },
+    "affiliations": [
+      {
+        "name": "High Technology High School"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Zahin",
+      "given_name": "Tasfia",
+      "identifiers": [
+        {
+          "scheme": "orcid",
+          "identifier": "0009-0000-7040-210X"
+        }
+      ]
+    },
+    "affiliations": [
+      {
+        "name": "Department of Computer Science and Engineering, The Pennsylvania State University"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Shao",
+      "given_name": "Mingfu",
+      "identifiers": [
+        {
+          "scheme": "orcid",
+          "identifier": "0000-0001-6112-5139"
+        }
+      ]
+    },
+    "affiliations": [
+      {
+        "name": "Department of Computer Science and Engineering, The Pennsylvania State University"
+      },
+      {
+        "name": "Huck Institutes of the Life Sciences, The Pennsylvania State University"
+      }
+    ]
+  }
+]
