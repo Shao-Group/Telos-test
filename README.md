@@ -133,3 +133,7 @@ paths belong only in ignored configuration files.
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
 [docs/HANDOFF.md](docs/HANDOFF.md).
+
+## License
+
+BSD 3-Clause. See [LICENSE](LICENSE).
