@@ -1,8 +1,7 @@
-"""Paper reproduction package: CLI, registry, parity, benchmark/eval/plot.
+"""Paper reproduction package: CLI, registry, benchmark/eval/plot.
 
 Train/predict go through ``telos_repro.backend`` → product ``telos``.
 Shared helpers are imported from ``telos.*``; paper-only modules live here.
-See ``docs/ARCHITECTURE.md``.
 """
 
 from __future__ import annotations

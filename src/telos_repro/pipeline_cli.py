@@ -126,8 +126,7 @@ def build_parser() -> argparse.ArgumentParser:
     bmat = sub.add_parser(
         "benchmark-matrix",
         help=(
-            "Generate benchmark YAML from data_type + train/test annotation, then run benchmark "
-            "(see docs/benchmark-matrix-convention.md)."
+            "Generate benchmark YAML from data_type + train/test annotation, then run benchmark."
         ),
     )
     bmat.add_argument(

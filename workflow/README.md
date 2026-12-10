@@ -5,9 +5,7 @@ Self-contained workflow: FASTQ + genome/annotation → Telos bundles
 gffcompare `.tmap`, `bundle_manifest.yaml`). Intermediates (IsoQuant work dir,
 TPM TSV, gffcompare `.stats`/`.loci`/`.refmap`/etc.) are deleted after each step.
 
-**Accessions, download links, and public-data policy:** see [`docs/DATA.md`](../docs/DATA.md).
-For all paper result families on a new machine, follow
-[`docs/REPRODUCE.md`](../docs/REPRODUCE.md); this file documents only the bundle builder.
+Dataset accessions are listed in the manuscript (Additional file 1: Table S1).
 
 ## Requirements
 
@@ -108,7 +106,7 @@ the workflow writes:
 `genome/derived/<ref_id>/annotation.gffcompare.gtf`
 
 keeping only `transcript` and `exon` lines that have both `gene_id` and `transcript_id`
-(same logic as `scripts/legacy/run_all_fastq_bundles.sh` for RefSeq `*.gffcmp.gtf`). That file
+(the filter used for the RefSeq `*.gffcmp.gtf` references). That file
 is what gffcompare and `bundle_manifest.yaml` use.
 
 Note: older `genome/derived/*/annotation.filtered.gtf` from `genome_prepare.sh` is a

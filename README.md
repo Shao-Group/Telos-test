@@ -15,18 +15,10 @@ public FASTQ + reference releases
 
 ## Start here
 
-For a different machine or a from-scratch rebuild, follow
-[docs/REPRODUCE.md](docs/REPRODUCE.md) from top to bottom. It includes:
-
-- all human, mouse, and tissue inputs and normalized paths;
-- complete paper-oriented Snakemake configurations;
-- the required ordering and dependencies between experiment families;
-- commands for all numeric results, including novel and RefSeq-novel analyses;
-- the registered figures plus the separate main PR/Jaccard driver;
-- expected file counts, failure checks, and provenance capture.
-
-[docs/DATA.md](docs/DATA.md) is the data/accession reference, and
-[workflow/README.md](workflow/README.md) documents bundle construction details.
+Build the alignment and assembly bundles with the Snakemake workflow
+([workflow/README.md](workflow/README.md)), then run the experiments and figures with
+`telos-repro run` and `telos-repro plot` as described below. The exact commands used in the
+paper are also listed in Additional file 1 (Supplementary Note 6) of the manuscript.
 
 ## Requirements
 
@@ -66,17 +58,17 @@ separate disk.
 
 ## Result families
 
-| Output | Expected scope | Command section |
-|---|---:|---|
-| `runs/cross_annotation_repro` | 28 benchmark summaries | [Main matrix](docs/REPRODUCE.md#8-run-the-main-28-cell-benchmark) |
-| `runs/cross-anno-refseq` | 4 RefSeq→GENCODE summaries | [RefSeq source](docs/REPRODUCE.md#9-run-the-refseqgencode-source-for-novel-evaluation) |
-| `runs/novel_ref_all` | 66 augmented refs, 44 GENCODE TMAP rows | [Novel references](docs/REPRODUCE.md#10-build-novel-references-and-run-novel-phase-a) |
-| `runs/novel_phase_a_cross_annotation` | 4 summaries | [Novel Phase A](docs/REPRODUCE.md#10-build-novel-references-and-run-novel-phase-a) |
-| `runs/mouse_cross_species_gencode` | 4 summaries | [Mouse/tissue](docs/REPRODUCE.md#11-run-mouse-and-tissue-transfer-experiments) |
-| `runs/tissue_human_gencode` | 4 summaries | [Mouse/tissue](docs/REPRODUCE.md#11-run-mouse-and-tissue-transfer-experiments) |
-| `runs/human_gencode_feature_window` | 32 summaries | [Feature experiments](docs/REPRODUCE.md#12-run-the-feature-window-and-feature-importance-experiments) |
-| `runs/stage1_feature_importance_gencode` | built-in and permutation reports | [Feature experiments](docs/REPRODUCE.md#12-run-the-feature-window-and-feature-importance-experiments) |
-| `runs/refseq_novel_eval` | site and transcript reports | [RefSeq-novel](docs/REPRODUCE.md#13-evaluate-refseq-novel-performance) |
+| Output | Expected scope |
+|---|---:|
+| `runs/cross_annotation_repro` | 28 benchmark summaries |
+| `runs/cross-anno-refseq` | 4 RefSeq→GENCODE summaries |
+| `runs/novel_ref_all` | 66 augmented refs, 44 GENCODE TMAP rows |
+| `runs/novel_phase_a_cross_annotation` | 4 summaries |
+| `runs/mouse_cross_species_gencode` | 4 summaries |
+| `runs/tissue_human_gencode` | 4 summaries |
+| `runs/human_gencode_feature_window` | 32 summaries |
+| `runs/stage1_feature_importance_gencode` | built-in and permutation reports |
+| `runs/refseq_novel_eval` | site and transcript reports |
 
 The 28-cell matrix is four modalities multiplied by seven annotation pairs:
 GENCODE→GENCODE and all six directions where the training and test annotations differ.
@@ -125,14 +117,11 @@ See [figures/CATALOG.md](figures/CATALOG.md) for the output catalog.
 | Layer | Responsibility |
 |---|---|
 | Product Telos | train, predict, features, labels, and model artifacts |
-| This repository | bundle matrices, paper evaluations, experiments, plots, and parity |
+| This repository | bundle matrices, paper evaluations, experiments, and plots |
 
 Paper-only code lives under `src/telos_repro/` and `src/experiments/`. It should not be
 merged into the product Telos repository unless explicitly requested. Machine-local
 paths belong only in ignored configuration files.
-
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
-[docs/HANDOFF.md](docs/HANDOFF.md).
 
 ## License
 

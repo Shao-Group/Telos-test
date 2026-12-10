@@ -2,7 +2,7 @@
 # modality: sr | cdna | drna | pacbio
 # fastq: single path (long-read) or [R1, R2] (short-read paired)
 #
-# Accessions and download notes: docs/DATA.md
+# Accessions: see the manuscript, Additional file 1: Table S1
 # Copy → samples.yaml and edit paths after downloading FASTQ.
 
 samples:

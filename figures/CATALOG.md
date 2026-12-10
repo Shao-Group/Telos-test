@@ -33,8 +33,7 @@ Underlying driver: `python -m telos_repro.plotting.plot_experiments …`
 
 `telos-repro plot all` covers the standard cross-annotation bars, mouse, tissue, merged mouse+tissue,
 RefSeq-novel, feature-importance, and window outputs. Run Novel Phase A and the
-standalone main PR/Jaccard driver explicitly as shown above. The full command sequence
-is in [`docs/REPRODUCE.md`](../docs/REPRODUCE.md#14-generate-every-result-figure).
+standalone main PR/Jaccard driver explicitly as shown above.
 
 ## Paper layouts (compact)
 
@@ -57,7 +56,7 @@ StringTie blue, IsoQuant/Scallop2 orange; baseline dark and hatched, Telos-RF a 
 PYTHONPATH=src python -m telos_repro.plotting.thin_aupr_bars   # -> plot_v2/manuscript_thin_bars/
 ```
 
-| Paper file (`docs/paper/`) | Output |
+| Paper figure file | Output |
 |---|---|
 | `lr-tss`, `lr-tes`, `sr-tss`, `sr-tes` | `plot_v2/cross_annotation_repro/gencode__to__gencode/fig03…fig06*.pdf` |
 | Suppl. `figS1-gencode` (was `tss-bars`, `tes-bars`, `tr-bars`) | `plot_v2/manuscript_thin_bars/suppl_xanno_gencode_to_gencode.pdf` |

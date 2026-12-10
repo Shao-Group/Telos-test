@@ -1,7 +1,7 @@
 # Copy to configs/paths.yaml (gitignored) and edit for your machine.
 # Relative paths are resolved against the repository root.
 
-# Complete human paper bundles after Snakemake (see docs/REPRODUCE.md):
+# Complete human paper bundles after Snakemake (see workflow/README.md):
 bundles_root: data/paper_bundles
 genome_root: genome
 fastq_root: fastq
@@ -9,10 +9,6 @@ fastq_root: fastq
 # Writable outputs for this clone:
 runs_root: runs
 figures_root: plot_v2
-
-# Optional: reference summaries/figures for maintainer parity only
-# goldens_runs_root: /path/to/reference/runs
-# goldens_figures_root: /path/to/reference/plot_v2
 
 # Prefer a bare command on PATH, or an absolute path to the binary:
 gffcompare_bin: gffcompare

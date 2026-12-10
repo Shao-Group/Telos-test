@@ -13,8 +13,6 @@ _PATH_KEYS = (
     "bundles_root",
     "genome_root",
     "fastq_root",
-    "goldens_runs_root",
-    "goldens_figures_root",
     "runs_root",
     "figures_root",
     "gffcompare_bin",

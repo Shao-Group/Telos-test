@@ -117,7 +117,7 @@ rule filter_ref_gtf:
     """
     Build a gffcompare-safe reference GTF from config ref_gtf.
 
-    Same filter as scripts/legacy/run_all_fastq_bundles.sh (RefSeq *.gffcmp.gtf):
+    Same filter as for the RefSeq *.gffcmp.gtf references:
     keep transcript/exon lines that have both gene_id and transcript_id.
     Drops gene (and CDS/UTR/etc.) rows that make gffcompare abort on some annotations.
     """
