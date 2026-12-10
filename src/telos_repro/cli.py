@@ -30,12 +30,16 @@ def _cmd_list(args: argparse.Namespace) -> int:
         print(f"  {eid:40s} [{kind}]{plot}")
         if args.verbose and exp.description:
             print(f"      {exp.description}")
+        if args.verbose and exp.notes:
+            print(f"      Notes: {exp.notes}")
     print()
     print("Plots:")
     for pid, plot in plots.items():
         print(f"  {pid:40s} mode={plot.plot_mode}")
         if args.verbose and plot.description:
             print(f"      {plot.description}")
+        if args.verbose and plot.notes:
+            print(f"      Notes: {plot.notes}")
     return 0
 
 

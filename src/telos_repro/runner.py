@@ -18,7 +18,7 @@ def _env_for_run(repo_root: Path, paths: dict[str, Any]) -> dict[str, str]:
     path_parts: list[str] = [str(repo_root / "src")]
     telos_checkout = paths.get("telos_checkout")
     if telos_checkout:
-        telos_src = str(Path(telos_checkout) / "src")
+        telos_src = str(path_value(paths, "telos_checkout") / "src")
         if telos_src not in path_parts:
             path_parts.append(telos_src)
     existing = env.get("PYTHONPATH", "")
@@ -56,7 +56,13 @@ def build_experiment_argv(
     paths: dict[str, Any],
     extra_args: list[str] | None = None,
 ) -> list[str]:
-    argv = [sys.executable, *exp.command_target(repo_root), *exp.default_args]
+    default_args = list(exp.default_args)
+    for index, value in enumerate(default_args):
+        if value == "runs" or value.startswith("runs/"):
+            resolved = _resolve_outdir(repo_root, paths, value)
+            if resolved is not None:
+                default_args[index] = str(resolved)
+    argv = [sys.executable, *exp.command_target(repo_root), *default_args]
     # Inject --outdir / equivalent unless caller already overrides it.
     extra = list(extra_args or [])
     outdir_flag = exp.outdir_arg
@@ -76,23 +82,31 @@ def build_plot_argv(
     paths: dict[str, Any],
     extra_args: list[str] | None = None,
 ) -> list[str]:
+    default_args = list(plot.default_args)
+    # Registry paths are repository-relative for readability. When a user moves
+    # runs_root, rewrite registered runs/... inputs to that configured root.
+    for index, value in enumerate(default_args):
+        if value == "runs" or value.startswith("runs/"):
+            resolved = _resolve_outdir(repo_root, paths, value)
+            if resolved is not None:
+                default_args[index] = str(resolved)
+
     argv = [
         sys.executable,
         "-m",
         "telos_repro.plotting.plot_experiments",
         plot.plot_mode,
-        *plot.default_args,
+        *default_args,
     ]
     extra = list(extra_args or [])
     if "--outdir" not in extra and not any(a.startswith("--outdir=") for a in extra):
         figures_root = path_value(paths, "figures_root")
-        # plot_experiments defaults to plot_v2/<run_name>; pass parent override only when useful.
-        # Keep default relative behavior unless figures_root differs from repo plot_v2.
-        default_plot = (repo_root / "plot_v2").resolve()
-        if figures_root.resolve() != default_plot:
-            # Subcommand-specific roots still write under figures_root/<name> via CWD;
-            # ensure CWD is repo_root and figures_root exists.
-            figures_root.mkdir(parents=True, exist_ok=True)
+        # For one plot, --outdir is that plot's directory. For ``all``, it is
+        # the common parent; plot_experiments adds one subdirectory per family.
+        outdir = figures_root
+        if plot.id != "all" and plot.golden_figure_subdir:
+            outdir = figures_root / plot.golden_figure_subdir
+        argv.extend(["--outdir", str(outdir)])
     argv.extend(extra)
     return argv
 

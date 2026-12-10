@@ -1,142 +1,189 @@
-# Public data path — accessions + Snakemake bundle rebuild
+# Public inputs and normalized local layout
 
-**Policy:** do **not** publish BAM/GTF bundle tarballs. Public reproduction downloads
-raw reads by accession, prepares references, then builds Telos bundles with Snakemake.
+Public reproduction starts from raw reads and released reference FASTA/GTF files.
+Do not publish the generated BAM/GTF bundle trees as substitutes for the public inputs.
+The complete command sequence is in [REPRODUCE.md](REPRODUCE.md).
 
-Internal development may still point `TELOS_BUNDLES_ROOT` at the frozen Telos-test
-tree (read-only). That is a convenience path, not the public distribution path.
+## Bundle groups
 
-## End-to-end flow
+Build three independent trees:
 
-```text
-1. Download FASTQ by accession  →  fastq/<modality>/…
-2. Obtain genome + annotation   →  genome/…
-3. Snakemake workflow           →  data/bundles/<ref>/<modality>/<sample>/…
-4. telos-repro / benchmark      →  runs/…  (compare to goldens/)
-```
+| Group | Config | Output root | Why separate |
+|---|---|---|---|
+| Human cell-line matrix | `workflow/config/config.paper-human.example.yaml` | `data/paper_bundles` | Exactly 22 samples × 3 annotations |
+| Mouse transfer | `workflow/config/config.paper-mouse.example.yaml` | `data/paper_mouse_bundles` | Must not enter human matrix/novel sweeps |
+| Tissue transfer | `workflow/config/config.paper-tissue.example.yaml` | `data/paper_tissue_bundles` | Must not enter cell-line tests |
 
-## Short-read (sr) — NCBI SRA
+The sample templates are complete and define the filenames the workflow expects.
+Download files from their public providers, verify them, and rename or link them to
+these normalized locations.
 
-Paper cross-annotation SR grid (train = `SRR307903`; others = held-out tests):
+Primary provider entrypoints:
 
-| Accession | Role |
-|-----------|------|
-| SRR307903 | Shared train sample |
-| SRR307911 | Test |
-| SRR315323 | Test |
-| SRR315334 | Test |
-| SRR387661 | Test |
-| SRR534291 | Test |
-| SRR534307 | Test |
-| SRR534319 | Test |
-| SRR545695 | Test |
-| SRR545723 | Test |
+- NCBI reads: [Sequence Read Archive](https://www.ncbi.nlm.nih.gov/sra)
+- ENCODE file accessions: [ENCODE data portal](https://www.encodeproject.org/)
+- SG-NEx: [project release and AWS access instructions](https://github.com/GoekeLab/sg-nex-data)
+- GENCODE human: [release 49](https://www.gencodegenes.org/human/release_49.html)
+- GENCODE mouse: [release M38](https://www.gencodegenes.org/mouse/release_M38.html)
+- Ensembl: [release 115 archive](https://sep2025.archive.ensembl.org/)
+- RefSeq/GRCh38.p14: [NCBI Datasets genome packages](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/data-packages/genome/)
 
-Portal: https://www.ncbi.nlm.nih.gov/sra (search by `SRR…`).
+For an ENCFF file accession, the standard download form is
+`https://www.encodeproject.org/files/<ENCFF>/@@download/<ENCFF>.fastq.gz`.
+Record the response metadata and provider checksum rather than relying only on the URL.
 
-Helper (sra-toolkit `prefetch` + `fasterq-dump`):
+## Human short reads
+
+The canonical training sample is `SRR307903`; the other nine are held-out tests.
+
+| Accession | Role | Required paired FASTQ prefix |
+|---|---|---|
+| SRR307903 | train | `fastq/sr/SRR307903/SRR307903.sra_{1,2}.fastq` |
+| SRR307911 | test | `fastq/sr/SRR307911/SRR307911.sra_{1,2}.fastq` |
+| SRR315323 | test | `fastq/sr/SRR315323/SRR315323.sra_{1,2}.fastq` |
+| SRR315334 | test | `fastq/sr/SRR315334/SRR315334.sra_{1,2}.fastq` |
+| SRR387661 | test | `fastq/sr/SRR387661/SRR387661.sra_{1,2}.fastq` |
+| SRR534291 | test | `fastq/sr/SRR534291/SRR534291.sra_{1,2}.fastq` |
+| SRR534307 | test | `fastq/sr/SRR534307/SRR534307.sra_{1,2}.fastq` |
+| SRR534319 | test | `fastq/sr/SRR534319/SRR534319.sra_{1,2}.fastq` |
+| SRR545695 | test | `fastq/sr/SRR545695/SRR545695.sra_{1,2}.fastq` |
+| SRR545723 | test | `fastq/sr/SRR545723/SRR545723.sra_{1,2}.fastq` |
+
+Retrieve these accessions with NCBI SRA Toolkit `prefetch` and `fasterq-dump`.
+[REPRODUCE.md](REPRODUCE.md#5-download-reads-and-references) contains a complete loop.
+
+## Human long reads
+
+ENCFF identifiers are ENCODE file accessions. The NA12878 and SG-NEx inputs must be
+obtained from their public project distributions. Preserve the biological input; the
+right-hand column is only the normalized local filename consumed by the templates.
+
+| Modality | ID | Role | Required local path |
+|---|---|---|---|
+| cDNA | ENCFF023EXJ | train | `fastq/cdna/ENCFF023EXJ.fastq.gz` |
+| cDNA | ENCFF263YFG | test | `fastq/cdna/ENCFF263YFG.fastq.gz` |
+| cDNA | NA12878-cDNA_All_Guppy_4.2.2 | test | `fastq/cdna/NA12878-cDNA_All_Guppy_4.2.2.fastq.gz` |
+| cDNA | SGNex_K562_cDNA_replicate1_run3 | test | `fastq/cdna/SGNex_K562_cDNA_replicate1_run3.fastq.gz` |
+| dRNA | NA12878-DirectRNA_All_Guppy_4.2.2 | train | `fastq/drna/NA12878-DirectRNA_All_Guppy_4.2.2.fastq.gz` |
+| dRNA | ENCFF155CFF | test | `fastq/drna/ENCFF155CFF.fastq.gz` |
+| dRNA | ENCFF771DIX | test | `fastq/drna/ENCFF771DIX.fastq.gz` |
+| dRNA | SGNex_Hek293T_directRNA_replicate1_run1 | test | `fastq/drna/SGNex_Hek293T_directRNA_replicate1_run1.fastq.gz` |
+| PacBio | ENCFF450VAU | train | `fastq/pacbio/ENCFF450VAU.fastq.gz` |
+| PacBio | ENCFF370NFS | test | `fastq/pacbio/ENCFF370NFS.fastq.gz` |
+| PacBio | ENCFF563QZR | test | `fastq/pacbio/ENCFF563QZR.fastq.gz` |
+| PacBio | ENCFF694DIE | test | `fastq/pacbio/ENCFF694DIE.fastq.gz` |
+
+Compressed FASTQs are accepted directly by the alignment tools and are the normalized
+form used by the paper templates.
+
+The repository currently preserves normalized names but not the original public object
+IDs/checksums for the two NA12878 Guppy 4.2.2 files. Before a public release, recover
+those exact object IDs and checksums from the original run records. For an immediate
+second-machine reproduction, transfer the already-frozen raw FASTQs and verify them
+against the source machine's `sha256sum`; do not silently replace them with a newer
+NA12878 basecall.
+
+## Mouse transfer inputs
+
+| Sample ID used by workflow | Input files | Required paths |
+|---|---|---|
+| `mouse_sr` | ENCFF006WNS, ENCFF521IDK | `fastq/mouse/sr/<accession>.fastq.gz` |
+| `mouse_cdna` | ENCFF683TBO | `fastq/mouse/cdna/ENCFF683TBO.fastq.gz` |
+| `mouse_drna` | ENCFF765AEC | `fastq/mouse/drna/ENCFF765AEC.fastq.gz` |
+| `mouse_pacbio` | ENCFF874VSI | `fastq/mouse/pacbio/ENCFF874VSI.fastq.gz` |
+
+The two mouse short-read accessions are the ordered paired inputs in
+`samples.paper-mouse.example.yaml`.
+
+## Tissue transfer inputs
+
+| Sample ID used by workflow | Input files | Required paths |
+|---|---|---|
+| `tissue_sr` | ENCFF431RAQ (R1), ENCFF008OVI (R2) | `fastq/tissue/sr/ENCFF431RAQ_R1.fastq.gz`, `ENCFF008OVI_R2.fastq.gz` |
+| `tissue_cdna` | SRR31255649 | `fastq/tissue/cdna/SRR31255649.fastq` |
+| `tissue_drna` | SRR36400176 | `fastq/tissue/drna/SRR36400176.fastq` |
+| `tissue_pacbio` | ENCFF185VYD | `fastq/tissue/pacbio/ENCFF185VYD.fastq.gz` |
+
+Use SRA Toolkit for SRR inputs and the ENCODE download endpoint for ENCFF inputs.
+
+## Reference releases and normalized paths
+
+| Reference | Required FASTA | Required annotation |
+|---|---|---|
+| GENCODE v49 / GRCh38 primary assembly | `genome/gencode/GRCh38.primary_assembly.genome.fa` | `genome/gencode/gencode.v49.primary_assembly.basic.annotation.gtf` |
+| Ensembl release 115 / GRCh38 primary assembly | `genome/ensembl/Homo_sapiens.GRCh38.dna.primary_assembly.fa` | `genome/ensembl/Homo_sapiens.GRCh38.115.chr.gtf` |
+| NCBI RefSeq GRCh38.p14 | `genome/refseq/GCF_000001405.40_GRCh38.p14_genomic.fna` | `genome/refseq/GCF_000001405.40_GRCh38.p14_genomic.gtf` |
+| GENCODE M38 / GRCm39 primary assembly | `genome/mouse/GRCm39.primary_assembly.genome.fa` | `genome/mouse/gencode.vM38.primary_assembly.basic.annotation.gtf` |
+
+Use matching FASTA/GTF releases exactly. In particular, do not align against one provider's
+FASTA and silently label against another provider's contig namespace. Before running,
+compare representative GTF sequence names with the matching FASTA index.
+
+The workflow creates a gffcompare-safe transcript/exon-only GTF under
+`genome/derived/<ref_id>/annotation.gffcompare.gtf`. The RefSeq-novel evaluator should
+receive that same generated effective annotation.
+
+Stable release downloads can be normalized with:
 
 ```bash
-# Discovers SRR* under ENCODE10_DIR and writes paired FASTQ under fastq/sr/
-ENCODE10_DIR=/path/with/SRR*dirs \
-  OUT_DIR=fastq/sr \
-  PREFETCH_MAX_SIZE=100G \
-  ./scripts/data/download_sra_encode10_fastq.sh
+mkdir -p genome/gencode genome/ensembl genome/refseq genome/mouse
+
+wget -P genome/gencode \
+  https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_49/GRCh38.primary_assembly.genome.fa.gz \
+  https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_49/gencode.v49.primary_assembly.basic.annotation.gtf.gz
+gzip -d genome/gencode/*.gz
+
+wget -P genome/ensembl \
+  https://ftp.ensembl.org/pub/release-115/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz \
+  https://ftp.ensembl.org/pub/release-115/gtf/homo_sapiens/Homo_sapiens.GRCh38.115.chr.gtf.gz
+gzip -d genome/ensembl/*.gz
+
+datasets download genome accession GCF_000001405.40 \
+  --include genome,gtf --filename genome/refseq/GRCh38.p14.zip
+unzip genome/refseq/GRCh38.p14.zip -d genome/refseq/ncbi_package
+cp genome/refseq/ncbi_package/ncbi_dataset/data/GCF_000001405.40/GCF_000001405.40_GRCh38.p14_genomic.fna genome/refseq/
+cp genome/refseq/ncbi_package/ncbi_dataset/data/GCF_000001405.40/genomic.gtf \
+  genome/refseq/GCF_000001405.40_GRCh38.p14_genomic.gtf
+
+wget -P genome/mouse \
+  https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M38/GRCm39.primary_assembly.genome.fa.gz \
+  https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M38/gencode.vM38.primary_assembly.basic.annotation.gtf.gz
+gzip -d genome/mouse/*.gz
 ```
 
-Expected local layout after dump (paired):
+If a provider changes transport endpoints, use the linked release page to obtain the
+same named release artifact and verify its provider checksum.
+
+## Output contract
+
+Every bundle directory contains:
 
 ```text
-fastq/sr/SRR307903/SRR307903.sra_1.fastq
-fastq/sr/SRR307903/SRR307903.sra_2.fastq
-```
-
-## Long-read / ENCODE / other public files
-
-Human long-read bundles used in paper grids (sample_id = local folder / file stem):
-
-| Modality | Sample IDs |
-|----------|------------|
-| ont_cdna | ENCFF023EXJ, ENCFF263YFG, NA12878-cDNA_All_Guppy_4.2.2, SGNex_K562_cDNA_replicate1_run3 |
-| ont_drna | ENCFF155CFF, ENCFF771DIX, NA12878-DirectRNA_All_Guppy_4.2.2, SGNex_Hek293T_directRNA_replicate1_run1 |
-| pacbio | ENCFF370NFS, ENCFF450VAU, ENCFF563QZR, ENCFF694DIE |
-
-- **ENCFF\*** — ENCODE portal: https://www.encodeproject.org/ (search file accession; download FASTQ).
-- **NA12878-*** / **SGNex_*** — public long-read community datasets; place as
-  `fastq/cdna/…` or `fastq/drna/…` matching the sample_id filename used in
-  `workflow/config/samples.yaml`.
-
-### Mouse / tissue extras (optional paper experiments)
-
-| Set | Accessions / files (under `fastq/`) |
-|-----|--------------------------------------|
-| mouse sr | ENCFF006WNS, ENCFF521IDK |
-| mouse cdna | ENCFF683TBO |
-| mouse drna | ENCFF765AEC |
-| mouse pacbio | ENCFF874VSI |
-| tissue cdna | SRR31255649 |
-| tissue drna | SRR36400176 |
-| tissue pacbio | ENCFF185VYD |
-| tissue sr | ENCFF431RAQ (R1), ENCFF008OVI (R2) — paired |
-
-## Reference genomes
-
-Configure under `workflow/config/config.yaml` → `references`:
-
-| `ref_id` | Typical use |
-|----------|-------------|
-| `GRCh38_gencode49` | Primary human paper grids |
-| `GRCh38_ensembl115` | Cross-annotation |
-| `GRCh38_refseq_p14` | Cross-annotation / novel eval |
-
-Obtain primary assembly FASTA + matching annotation GTF from GENCODE / Ensembl / NCBI
-RefSeq as appropriate; point `genome_fasta` and `ref_gtf` at local paths. Do not
-commit large FASTA/GTF blobs to git.
-
-## Snakemake: FASTQ → bundles
-
-From the **repository root** of this clone:
-
-```bash
-cp workflow/config/config.example.yaml workflow/config/config.yaml
-cp workflow/config/samples.example.yaml workflow/config/samples.yaml
-# edit samples.yaml (accessions → local fastq paths) and config.yaml references
-
-snakemake -s workflow/Snakefile \
-  --configfile workflow/config/config.yaml \
-  --use-conda --cores 16
-```
-
-Dry-run:
-
-```bash
-snakemake -s workflow/Snakefile --configfile workflow/config/config.yaml --use-conda -n
-```
-
-Details: [`workflow/README.md`](../workflow/README.md).
-
-Outputs:
-
-```text
-{bundles_root}/{ref_id}/{sr|ont_cdna|ont_drna|pacbio}/{sample_id}/
-  align/aln.sorted.bam(+.bai)
+<bundles_root>/<ref_id>/<sr|ont_cdna|ont_drna|pacbio>/<sample_id>/
+  align/aln.sorted.bam
+  align/aln.sorted.bam.bai
   stringtie.gtf
   isoquant.gtf | scallop2.gtf
-  *.tmap
+  stringtie.stringtie.gtf.tmap
+  isoquant.isoquant.gtf.tmap | scallop2.scallop2.gtf.tmap
   bundle_manifest.yaml
 ```
 
-Then set:
+The human matrix code depends on the exact reference folder names
+`GRCh38_gencode49`, `GRCh38_refseq_p14`, and `GRCh38_ensembl115`, and on these
+canonical training sample IDs:
 
-```bash
-export TELOS_BUNDLES_ROOT=$PWD/data/bundles
-export TELOS_REPRO_BACKEND=telos
-```
+| Modality | Training sample |
+|---|---|
+| short read | SRR307903 |
+| cDNA | ENCFF023EXJ |
+| dRNA | NA12878-DirectRNA_All_Guppy_4.2.2 |
+| PacBio | ENCFF450VAU |
 
-and run experiments (`telos-repro run …`).
+## Integrity and provenance
 
-## Notes on numeric match
-
-Rebuilding bundles from FASTQ can introduce aligner/assembler version drift versus
-any prior reference runs. Treat rebuilt bundles as the public reproduction path;
-pin tool versions where you need tight numeric agreement.
+Keep a checksum manifest for downloaded FASTQs and references. Also record source URLs,
+download dates, decompression/renaming operations, and any provider-issued checksums.
+Generated `bundle_manifest.yaml` files are useful routing metadata, but the release run
+should preserve the external checksum manifest and resolved Conda environments as the
+authoritative provenance record.

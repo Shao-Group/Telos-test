@@ -1,0 +1,19 @@
+samples:
+  - sample_id: tissue_sr
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq:
+      - fastq/tissue/sr/ENCFF431RAQ_R1.fastq.gz
+      - fastq/tissue/sr/ENCFF008OVI_R2.fastq.gz
+  - sample_id: tissue_cdna
+    ref_id: GRCh38_gencode49
+    modality: cdna
+    fastq: fastq/tissue/cdna/SRR31255649.fastq
+  - sample_id: tissue_drna
+    ref_id: GRCh38_gencode49
+    modality: drna
+    fastq: fastq/tissue/drna/SRR36400176.fastq
+  - sample_id: tissue_pacbio
+    ref_id: GRCh38_gencode49
+    modality: pacbio
+    fastq: fastq/tissue/pacbio/ENCFF185VYD.fastq.gz

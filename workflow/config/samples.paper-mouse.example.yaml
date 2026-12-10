@@ -1,0 +1,19 @@
+samples:
+  - sample_id: mouse_sr
+    ref_id: GRCm39_gencodeM38
+    modality: sr
+    fastq:
+      - fastq/mouse/sr/ENCFF006WNS.fastq.gz
+      - fastq/mouse/sr/ENCFF521IDK.fastq.gz
+  - sample_id: mouse_cdna
+    ref_id: GRCm39_gencodeM38
+    modality: cdna
+    fastq: fastq/mouse/cdna/ENCFF683TBO.fastq.gz
+  - sample_id: mouse_drna
+    ref_id: GRCm39_gencodeM38
+    modality: drna
+    fastq: fastq/mouse/drna/ENCFF765AEC.fastq.gz
+  - sample_id: mouse_pacbio
+    ref_id: GRCm39_gencodeM38
+    modality: pacbio
+    fastq: fastq/mouse/pacbio/ENCFF874VSI.fastq.gz

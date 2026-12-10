@@ -1,0 +1,38 @@
+# Complete human bundle build used by the reproduction guide.
+# Run from the repository root. Keep local edits in an untracked copy.
+
+bundles_root: data/paper_bundles
+samples_file: workflow/config/samples.paper-human.example.yaml
+hisat2_strandness: RF
+
+threads:
+  align: 16
+  assembly: 8
+  isoquant: 32
+  hisat2_build: 16
+
+references:
+  GRCh38_gencode49:
+    genome_fasta: genome/gencode/GRCh38.primary_assembly.genome.fa
+    ref_gtf: genome/gencode/gencode.v49.primary_assembly.basic.annotation.gtf
+    hisat2_index_prefix: genome/derived/GRCh38_gencode49/hisat2/grch38_primary_gencode49
+
+  GRCh38_ensembl115:
+    genome_fasta: genome/ensembl/Homo_sapiens.GRCh38.dna.primary_assembly.fa
+    ref_gtf: genome/ensembl/Homo_sapiens.GRCh38.115.chr.gtf
+    hisat2_index_prefix: genome/derived/GRCh38_ensembl115/hisat2/grch38_primary_ensembl115
+
+  GRCh38_refseq_p14:
+    genome_fasta: genome/refseq/GCF_000001405.40_GRCh38.p14_genomic.fna
+    ref_gtf: genome/refseq/GCF_000001405.40_GRCh38.p14_genomic.gtf
+    hisat2_index_prefix: genome/derived/GRCh38_refseq_p14/hisat2/grch38_p14_refseq
+
+tools:
+  hisat2: null
+  hisat2_build: null
+  minimap2: null
+  samtools: null
+  stringtie: null
+  isoquant: null
+  scallop2: null
+  gffcompare: null

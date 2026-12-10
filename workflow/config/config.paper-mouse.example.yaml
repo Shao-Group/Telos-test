@@ -1,0 +1,27 @@
+# Mouse bundles are built separately so they do not enter the human benchmark matrix.
+
+bundles_root: data/paper_mouse_bundles
+samples_file: workflow/config/samples.paper-mouse.example.yaml
+hisat2_strandness: RF
+
+threads:
+  align: 16
+  assembly: 8
+  isoquant: 32
+  hisat2_build: 16
+
+references:
+  GRCm39_gencodeM38:
+    genome_fasta: genome/mouse/GRCm39.primary_assembly.genome.fa
+    ref_gtf: genome/mouse/gencode.vM38.primary_assembly.basic.annotation.gtf
+    hisat2_index_prefix: genome/derived/GRCm39_gencodeM38/hisat2/grcm39
+
+tools:
+  hisat2: null
+  hisat2_build: null
+  minimap2: null
+  samtools: null
+  stringtie: null
+  isoquant: null
+  scallop2: null
+  gffcompare: null

@@ -13,7 +13,7 @@ Typically ``human_root`` is the Phase A shared-train directory, e.g.::
 
     runs/novel_phase_a_cross_annotation/_phase_a_shared_train
 
-Tissue bundle layout (from ``scripts/pipeline-tissue.sh`` / ``rnaseq_pipeline``)::
+Tissue bundle layout (historically from ``scripts/legacy/pipeline-tissue.sh``)::
 
     data/tissue/<data_type>/
       align/aln.sorted.bam

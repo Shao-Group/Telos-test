@@ -26,6 +26,7 @@ import yaml
 from telos_repro.config_loader import default_stage1_config_path, load_mapping_config
 from telos_repro.evaluation.transcript_pr_pipeline import (
     count_multi_exon_reference_transcripts,
+    resolve_gffcompare_executable,
     run_transcript_pr_benchmark,
 )
 from telos_repro.labels.novel_vs_refseq import (
@@ -42,18 +43,22 @@ from telos.models.chrom_split import parse_split_policy
 CELL_RE = re.compile(
     r"^(?P<data_type>.+?)__train_(?P<train>refseq)__test_(?P<test>gencode|ensembl)$"
 )
+
+
 def _resolve_gffcompare_bin(explicit: str | None, mapping: dict[str, Any]) -> str | None:
     """Prefer explicit arg, then YAML, then GFFCOMPARE env / PATH (via pipeline resolver)."""
-    if explicit and str(explicit).strip():
-        return str(explicit).strip()
+    configured = str(explicit).strip() if explicit and str(explicit).strip() else None
     analysis = mapping.get("analysis") or {}
-    if isinstance(analysis, dict):
+    if configured is None and isinstance(analysis, dict):
         pr = analysis.get("pr_vs_baseline") or {}
         if isinstance(pr, dict):
             raw = pr.get("gffcompare_bin")
             if raw and str(raw).strip():
-                return str(raw).strip()
-    return None
+                configured = str(raw).strip()
+    try:
+        return resolve_gffcompare_executable(configured)
+    except FileNotFoundError:
+        return None
 
 
 def _load_benchmark_yaml(path: Path) -> dict[str, Any]:

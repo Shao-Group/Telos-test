@@ -6,6 +6,8 @@ gffcompare `.tmap`, `bundle_manifest.yaml`). Intermediates (IsoQuant work dir,
 TPM TSV, gffcompare `.stats`/`.loci`/`.refmap`/etc.) are deleted after each step.
 
 **Accessions, download links, and public-data policy:** see [`docs/DATA.md`](../docs/DATA.md).
+For all paper result families on a new machine, follow
+[`docs/REPRODUCE.md`](../docs/REPRODUCE.md); this file documents only the bundle builder.
 
 ## Requirements
 
@@ -35,6 +37,17 @@ snakemake -s workflow/Snakefile \
   --use-conda --cores 16
 ```
 
+The generic example is intentionally small. Complete paper templates are:
+
+| Group | Workflow config | Sample config | Output root |
+|---|---|---|---|
+| Human cell lines × three annotations | `config/config.paper-human.example.yaml` | `config/samples.paper-human.example.yaml` | `data/paper_bundles` |
+| Mouse | `config/config.paper-mouse.example.yaml` | `config/samples.paper-mouse.example.yaml` | `data/paper_mouse_bundles` |
+| Tissue | `config/config.paper-tissue.example.yaml` | `config/samples.paper-tissue.example.yaml` | `data/paper_tissue_bundles` |
+
+Run these separately and sequentially. Combining mouse/tissue with human cell-line
+samples would change which bundles are discovered by the human novel-reference sweep.
+
 Dry-run (DAG only):
 
 ```bash
@@ -56,6 +69,9 @@ cp workflow/config/samples.example.yaml workflow/config/samples.yaml
 # edit samples_file path inside config.yaml, then:
 snakemake -s workflow/Snakefile --configfile workflow/config/config.yaml --use-conda --cores 16
 ```
+
+For paper reproduction, copy the relevant `*.paper-*.example.yaml` files instead and
+keep their `bundles_root` values distinct.
 
 ### Sample fields
 
@@ -92,7 +108,7 @@ the workflow writes:
 `genome/derived/<ref_id>/annotation.gffcompare.gtf`
 
 keeping only `transcript` and `exon` lines that have both `gene_id` and `transcript_id`
-(same logic as `scripts/run_all_fastq_bundles.sh` for RefSeq `*.gffcmp.gtf`). That file
+(same logic as `scripts/legacy/run_all_fastq_bundles.sh` for RefSeq `*.gffcmp.gtf`). That file
 is what gffcompare and `bundle_manifest.yaml` use.
 
 Note: older `genome/derived/*/annotation.filtered.gtf` from `genome_prepare.sh` is a

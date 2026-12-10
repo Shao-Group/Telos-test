@@ -1,216 +1,135 @@
-# Telos — paper reproduction
+# Telos paper reproduction
 
-This repository reproduces the **Telos paper experiments and figures**.
-
-Training and prediction use the product **Telos** package. This repo adds the
-benchmark grid, evaluation, and plotting so you can regenerate results end to end.
+This repository rebuilds the datasets, numeric results, and figures for the Telos
+manuscript. Product training and prediction come from a pinned checkout of **Telos**;
+this repository owns paper-specific orchestration, evaluation, plotting, and the
+FASTQ-to-bundle workflow.
 
 ```text
-FASTQ / public accessions  →  bundles (BAM, assembly GTF, tmap)
-                           →  telos train / predict  (via this repo’s runners)
-                           →  runs/*/reports/benchmark_summary.csv
-                           →  telos-repro plot …  →  PDF figures
+public FASTQ + reference releases
+  → Snakemake bundles (BAM, assembly GTF, gffcompare TMAP)
+  → Telos train/predict through telos-repro experiment runners
+  → runs/* machine-readable reports
+  → plot_v2/* figures
 ```
 
----
+## Start here
 
-## What you need
+For a different machine or a from-scratch rebuild, follow
+[docs/REPRODUCE.md](docs/REPRODUCE.md) from top to bottom. It includes:
 
+- all human, mouse, and tissue inputs and normalized paths;
+- complete paper-oriented Snakemake configurations;
+- the required ordering and dependencies between experiment families;
+- commands for all numeric results, including novel and RefSeq-novel analyses;
+- the registered figures plus the separate main PR/Jaccard driver;
+- expected file counts, failure checks, and provenance capture.
 
-| Requirement                                         | Notes                                                                                     |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Python ≥ 3.10                                       | Conda env with Telos deps (pysam, scikit-learn, xgboost, lightgbm, pandas, PyYAML, …)     |
-| [Telos](https://github.com/) product checkout       | Pinned install or `PYTHONPATH=…/Telos/src`                                                |
-| [gffcompare](https://github.com/gpertea/gffcompare) | For transcript PR metrics                                                                 |
-| Compute                                             | Full cross-annotation grid is large (many BAM Stage I extracts); start with a small slice |
+[docs/DATA.md](docs/DATA.md) is the data/accession reference, and
+[workflow/README.md](workflow/README.md) documents bundle construction details.
 
+## Requirements
 
-Optional: an existing bundle tree if you already have aligned assemblies (skips FASTQ rebuild).
+| Requirement | Purpose |
+|---|---|
+| Python 3.12 environment from `environment.yml` | Telos experiments and plotting |
+| Compatible pinned Telos checkout | Product `train` and `predict` implementation |
+| Snakemake with Conda support | FASTQ-to-bundle workflow |
+| SRA Toolkit | SRA downloads |
+| gffcompare | bundle labels and transcript PR evaluation |
+| Large multicore machine or scheduler | full alignment, assembly, and benchmark grid |
 
----
+The workflow pins its bioinformatics tools in `workflow/envs/`. Record the exact
+Telos and Telos-repro commits and the resolved Conda environment for every release run.
 
-## 1. Install
+## Minimal installation check
+
+Assuming sibling clones named `Telos-repro` and `Telos`:
 
 ```bash
-git clone <this-repo-url> Telos-repro
 cd Telos-repro
-
-# Product Telos (sibling checkout is fine)
-#   ../Telos
-
-conda activate <your-env>
-pip install -e .                    # provides `telos-repro`
-pip install -e ../Telos             # or: export PYTHONPATH="$PWD/src:../Telos/src:$PYTHONPATH"
+conda env create -f environment.yml
+conda activate telos-repro
+conda install -c conda-forge -c bioconda \
+  snakemake-minimal sra-tools gffcompare=0.12.10 ncbi-datasets-cli
+python -m pip install -e ../Telos
+python -m pip install -e .
 
 cp configs/paths.example.yaml configs/paths.yaml
+telos-repro list -v
+pytest -q
 ```
 
-Edit `configs/paths.yaml` (local only; not committed):
+`configs/paths.yaml` is ignored by Git. Relative values resolve from the repository
+root; absolute values allow large bundle, run, cache, and figure trees to live on a
+separate disk.
 
-```yaml
-telos_checkout: /absolute/path/to/Telos
-bundles_root:   /absolute/path/to/data/bundles   # after Snakemake, or your existing bundles
-runs_root:      /absolute/path/to/Telos-repro/runs
-figures_root:   /absolute/path/to/Telos-repro/plot_v2
-gffcompare_bin: /absolute/path/to/gffcompare
-backend: telos
-```
+## Result families
 
-Check the registry:
+| Output | Expected scope | Command section |
+|---|---:|---|
+| `runs/cross_annotation_repro` | 28 benchmark summaries | [Main matrix](docs/REPRODUCE.md#8-run-the-main-28-cell-benchmark) |
+| `runs/cross-anno-refseq` | 4 RefSeq→GENCODE summaries | [RefSeq source](docs/REPRODUCE.md#9-run-the-refseqgencode-source-for-novel-evaluation) |
+| `runs/novel_ref_all` | 66 augmented refs, 44 GENCODE TMAP rows | [Novel references](docs/REPRODUCE.md#10-build-novel-references-and-run-novel-phase-a) |
+| `runs/novel_phase_a_cross_annotation` | 4 summaries | [Novel Phase A](docs/REPRODUCE.md#10-build-novel-references-and-run-novel-phase-a) |
+| `runs/mouse_cross_species_gencode` | 4 summaries | [Mouse/tissue](docs/REPRODUCE.md#11-run-mouse-and-tissue-transfer-experiments) |
+| `runs/tissue_human_gencode` | 4 summaries | [Mouse/tissue](docs/REPRODUCE.md#11-run-mouse-and-tissue-transfer-experiments) |
+| `runs/human_gencode_feature_window` | 32 summaries | [Feature experiments](docs/REPRODUCE.md#12-run-the-feature-window-and-feature-importance-experiments) |
+| `runs/stage1_feature_importance_gencode` | built-in and permutation reports | [Feature experiments](docs/REPRODUCE.md#12-run-the-feature-window-and-feature-importance-experiments) |
+| `runs/refseq_novel_eval` | site and transcript reports | [RefSeq-novel](docs/REPRODUCE.md#13-evaluate-refseq-novel-performance) |
+
+The 28-cell matrix is four modalities multiplied by seven annotation pairs:
+GENCODE→GENCODE and all six directions where the training and test annotations differ.
+RefSeq→RefSeq and Ensembl→Ensembl are not part of the retained result scope.
+
+## Experiment interface
 
 ```bash
-telos-repro list
+telos-repro list -v
+telos-repro status -v
+telos-repro run -n <experiment-id> -- <experiment arguments>
+telos-repro run <experiment-id> -- <experiment arguments>
 ```
 
----
+Arguments after `--` are forwarded to the experiment. Use `-n` before the experiment ID to inspect
+the resolved command without running it. Train/predict calls go through
+`telos_repro.backend` to the product `telos` package; paper-only logic remains here.
 
-## 2. Prepare data (bundles)
+## Figures
 
-**Public path (recommended for outsiders):** download reads by accession, then build bundles.
-
-1. Follow accession lists and layout in `[docs/DATA.md](docs/DATA.md)`.
-2. Configure and run Snakemake:
+No single registered target currently covers the main PR/Jaccard driver and Novel
+Phase A in addition to the standard plots. Regenerate every figure family with:
 
 ```bash
-cp workflow/config/config.example.yaml workflow/config/config.yaml
-cp workflow/config/samples.example.yaml workflow/config/samples.yaml
-# edit samples + genome/annotation paths
-
-snakemake -s workflow/Snakefile \
-  --configfile workflow/config/config.yaml \
-  --use-conda --cores 16
-```
-
-1. Point `bundles_root` (or `TELOS_BUNDLES_ROOT`) at the resulting
-  `data/bundles` tree.
-
-Each sample directory should contain a BAM, assembler GTFs, gffcompare `.tmap`
-files, and `bundle_manifest.yaml` (see `docs/DATA.md`).
-
----
-
-## 3. Run experiments (produce numeric results)
-
-Experiments write under `runs/<experiment_id>/` (CSV summaries drive the figures).
-
-### Cross-annotation grid (main paper benchmark)
-
-Dry-run one train→test pair:
-
-```bash
-telos-repro run cross_annotation_repro -n -- \
-  --annotation-pairs gencode-gencode
-```
-
-Run it (retrains shared models per modality, then scores held-out tests):
-
-```bash
-# Optional: disable Stage I feature disk cache for a fully fresh extract
-unset TELOS_STAGE1_CACHE_DIR
-
-telos-repro run cross_annotation_repro -- \
-  --outdir runs/cross_annotation_repro \
-  --annotation-pairs gencode-gencode \
-  --stage1-config configs/stage1.nocache.yaml \
-  --max-parallel-trains 4 \
-  --max-parallel-cells 4 \
-  --max-parallel-tests 4 \
-  --total-cpus 64
-```
-
-Useful slices:
-
-
-| Goal                                                     | Extra args                                                                                       |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Same-annotation only (gencode↔gencode, refseq↔refseq, …) | `--only-same-annotation`                                                                         |
-| Specific pairs                                           | `--annotation-pairs gencode-refseq gencode-ensembl`                                              |
-| Full cross grid (large)                                  | omit `--annotation-pairs` (default excludes same-annotation diagonal unless flags say otherwise) |
-
-
-Primary outputs:
-
-```text
-runs/cross_annotation_repro/
-  _cross_annotation_shared_train/<modality>__train_<anno>/models/
-  <modality>__train_<anno>__test_<anno>/reports/benchmark_summary.csv
-```
-
-### Other paper experiments
-
-```bash
-telos-repro list          # ids + linked plots
-telos-repro status        # whether local summaries exist
-
-telos-repro run novel_phase_a_cross_annotation -- …
-telos-repro run human_gencode_feature_window -- …
-telos-repro run stage1_feature_importance_gencode -- …
-# mouse / tissue / refseq-novel: see notes from `telos-repro list -v`
-```
-
-Stage I settings: `configs/stage1.defaults.yaml` (or `configs/stage1.nocache.yaml`
-with `cache_dir: null`). That YAML is passed into product Telos as each job’s config.
-
----
-
-## 4. Make figures
-
-After summaries exist:
-
-```bash
-# Cross-annotation AUPR bar PDFs
-telos-repro plot cross_annotation -- --root runs/cross_annotation_repro
-
-# Or regenerate everything registered
 telos-repro plot all
+telos-repro plot novel_phase_a_cross
+
+python -m experiments.plot_pr_curves_from_predictions \
+  --root runs/cross_annotation_repro \
+  --outdir plot_v2/cross_annotation_repro \
+  --train-annotation gencode \
+  --test-annotation gencode \
+  --subset all \
+  --recompute-jaccard
 ```
 
+Configured `runs_root` and `figures_root` are honored by registered run/plot commands.
+Pass explicit absolute roots to the standalone PR/Jaccard driver when using another disk.
+Figure-driving data include `benchmark_summary.csv`, RefSeq-novel TSV reports, and
+feature-importance TSV/JSON reports; they are not all named `benchmark_summary.csv`.
 
-| Plot id               | Typical source run                       |
-| --------------------- | ---------------------------------------- |
-| `cross_annotation`    | `runs/cross_annotation_repro`            |
-| `novel_phase_a_cross` | `runs/novel_phase_a_cross_annotation`    |
-| `mouse`               | `runs/mouse_cross_species_gencode`       |
-| `tissue`              | `runs/tissue_human_gencode`              |
-| `window`              | `runs/human_gencode_feature_window`      |
-| `feature_importance`  | `runs/stage1_feature_importance_gencode` |
-| `refseq_novel`        | `runs/refseq_novel_eval`                 |
+See [figures/CATALOG.md](figures/CATALOG.md) for the output catalog.
 
+## Repository boundaries
 
-PDFs go under `plot_v2/` (or `figures_root` from paths). Full map: `[figures/CATALOG.md](figures/CATALOG.md)`.
+| Layer | Responsibility |
+|---|---|
+| Product Telos | train, predict, features, labels, and model artifacts |
+| This repository | bundle matrices, paper evaluations, experiments, plots, and parity |
 
-Figure-driving numbers live in `benchmark_summary.csv`; PDF pixels need not match a prior run byte-for-byte.
+Paper-only code lives under `src/telos_repro/` and `src/experiments/`. It should not be
+merged into the product Telos repository unless explicitly requested. Machine-local
+paths belong only in ignored configuration files.
 
----
-
-## How Telos fits in
-
-
-| Layer               | Responsibility                                                         |
-| ------------------- | ---------------------------------------------------------------------- |
-| **Telos** (product) | `train` / `predict`, Stage I–II features & models                      |
-| **This repo**       | Bundle matrix, shared-train grid, PR evaluation, experiment CLI, plots |
-
-
-You do not need a second train stack. Orchestration calls Telos through
-`telos_repro.backend` (see `[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)`).
-
----
-
-## Layout
-
-```text
-src/telos_repro/     CLI, backend → Telos, benchmark, evaluation, plotting
-src/experiments/     Paper experiment entrypoints
-configs/             paths template, stage1, experiment registry
-workflow/            FASTQ → bundles (Snakemake)
-figures/             Figure catalog
-docs/                DATA, ARCHITECTURE, …
-```
-
----
-
-## More documentation
-
-- `[docs/DATA.md](docs/DATA.md)` — accessions, Snakemake, bundle layout  
-
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
+[docs/HANDOFF.md](docs/HANDOFF.md).

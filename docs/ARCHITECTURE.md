@@ -47,8 +47,12 @@ src/
 configs/               experiments.yaml, paths, stage1, parity
 workflow/              bundle rebuild
 goldens/ figures/ docs/
-scripts/parity/ scripts/data/ scripts/legacy/
+scripts/parity/ scripts/legacy/
 ```
+
+Complete clean-machine orchestration is documented in `docs/REPRODUCE.md`. The generic
+workflow examples are small; paper-oriented human, mouse, and tissue templates live in
+`workflow/config/` and intentionally write separate bundle roots.
 
 Shared helpers are imported from **product `telos`** (not forked copies):
 `telos.labels`, `telos.backends.gtfformat`, `telos.candidates`, `telos.models`,

@@ -3,7 +3,7 @@ Train and benchmark human GENCODE models across Stage I feature window sizes.
 
 For each ``window_size`` in ``stage1.feature_extraction``, materializes a Stage I YAML,
 trains on the canonical bundle sample, and evaluates on all other samples under
-``data/bundles/GRCh38_gencode49`` (train and test both use GENCODE v49).
+``<bundles_root>/GRCh38_gencode49`` (train and test both use GENCODE v49).
 
 Stage I feature disk cache is disabled (``cache_dir: null`` and ``TELOS_STAGE1_CACHE_DIR``
 unset for each benchmark) so every run recomputes features for the active window size.
@@ -56,10 +56,6 @@ from telos.config_validation import validate_benchmark_config
 
 ANNOTATION = "gencode"
 DEFAULT_WINDOW_SIZES = (25, 50, 75, 100, 125, 150, 175, 200)
-
-
-def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
 
 
 def _default_analysis_block() -> dict[str, Any]:
@@ -455,7 +451,6 @@ def run_sweep(
 
 
 def main() -> int:
-    repo = _repo_root()
     p = argparse.ArgumentParser(
         description=(
             "Sweep Stage I feature window_size on human GENCODE bundles "
@@ -478,8 +473,8 @@ def main() -> int:
     p.add_argument(
         "--bundles-root",
         type=Path,
-        default=repo / "data" / "bundles",
-        help="Root containing GRCh38_gencode49/ (default: <repo>/data/bundles).",
+        default=None,
+        help="Root containing GRCh38_gencode49/ (default: TELOS_BUNDLES_ROOT or auto-resolve).",
     )
     p.add_argument(
         "--stage1-config",

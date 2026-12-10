@@ -1,0 +1,167 @@
+# The 22 human cell-line datasets used by the benchmark, repeated for each
+# annotation-specific alignment/bundle tree. YAML anchors keep the repeated
+# FASTQ paths identical across GENCODE, RefSeq, and Ensembl.
+
+samples:
+  # GENCODE: four train samples plus 18 held-out tests.
+  - &sr_307903
+    sample_id: SRR307903
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR307903/SRR307903.sra_1.fastq, fastq/sr/SRR307903/SRR307903.sra_2.fastq]
+  - &sr_307911
+    sample_id: SRR307911
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR307911/SRR307911.sra_1.fastq, fastq/sr/SRR307911/SRR307911.sra_2.fastq]
+  - &sr_315323
+    sample_id: SRR315323
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR315323/SRR315323.sra_1.fastq, fastq/sr/SRR315323/SRR315323.sra_2.fastq]
+  - &sr_315334
+    sample_id: SRR315334
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR315334/SRR315334.sra_1.fastq, fastq/sr/SRR315334/SRR315334.sra_2.fastq]
+  - &sr_387661
+    sample_id: SRR387661
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR387661/SRR387661.sra_1.fastq, fastq/sr/SRR387661/SRR387661.sra_2.fastq]
+  - &sr_534291
+    sample_id: SRR534291
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR534291/SRR534291.sra_1.fastq, fastq/sr/SRR534291/SRR534291.sra_2.fastq]
+  - &sr_534307
+    sample_id: SRR534307
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR534307/SRR534307.sra_1.fastq, fastq/sr/SRR534307/SRR534307.sra_2.fastq]
+  - &sr_534319
+    sample_id: SRR534319
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR534319/SRR534319.sra_1.fastq, fastq/sr/SRR534319/SRR534319.sra_2.fastq]
+  - &sr_545695
+    sample_id: SRR545695
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR545695/SRR545695.sra_1.fastq, fastq/sr/SRR545695/SRR545695.sra_2.fastq]
+  - &sr_545723
+    sample_id: SRR545723
+    ref_id: GRCh38_gencode49
+    modality: sr
+    fastq: [fastq/sr/SRR545723/SRR545723.sra_1.fastq, fastq/sr/SRR545723/SRR545723.sra_2.fastq]
+
+  - &cdna_023
+    sample_id: ENCFF023EXJ
+    ref_id: GRCh38_gencode49
+    modality: cdna
+    fastq: fastq/cdna/ENCFF023EXJ.fastq.gz
+  - &cdna_263
+    sample_id: ENCFF263YFG
+    ref_id: GRCh38_gencode49
+    modality: cdna
+    fastq: fastq/cdna/ENCFF263YFG.fastq.gz
+  - &cdna_na12878
+    sample_id: NA12878-cDNA_All_Guppy_4.2.2
+    ref_id: GRCh38_gencode49
+    modality: cdna
+    fastq: fastq/cdna/NA12878-cDNA_All_Guppy_4.2.2.fastq.gz
+  - &cdna_sgnex
+    sample_id: SGNex_K562_cDNA_replicate1_run3
+    ref_id: GRCh38_gencode49
+    modality: cdna
+    fastq: fastq/cdna/SGNex_K562_cDNA_replicate1_run3.fastq.gz
+
+  - &drna_na12878
+    sample_id: NA12878-DirectRNA_All_Guppy_4.2.2
+    ref_id: GRCh38_gencode49
+    modality: drna
+    fastq: fastq/drna/NA12878-DirectRNA_All_Guppy_4.2.2.fastq.gz
+  - &drna_155
+    sample_id: ENCFF155CFF
+    ref_id: GRCh38_gencode49
+    modality: drna
+    fastq: fastq/drna/ENCFF155CFF.fastq.gz
+  - &drna_771
+    sample_id: ENCFF771DIX
+    ref_id: GRCh38_gencode49
+    modality: drna
+    fastq: fastq/drna/ENCFF771DIX.fastq.gz
+  - &drna_sgnex
+    sample_id: SGNex_Hek293T_directRNA_replicate1_run1
+    ref_id: GRCh38_gencode49
+    modality: drna
+    fastq: fastq/drna/SGNex_Hek293T_directRNA_replicate1_run1.fastq.gz
+
+  - &pacbio_450
+    sample_id: ENCFF450VAU
+    ref_id: GRCh38_gencode49
+    modality: pacbio
+    fastq: fastq/pacbio/ENCFF450VAU.fastq.gz
+  - &pacbio_370
+    sample_id: ENCFF370NFS
+    ref_id: GRCh38_gencode49
+    modality: pacbio
+    fastq: fastq/pacbio/ENCFF370NFS.fastq.gz
+  - &pacbio_563
+    sample_id: ENCFF563QZR
+    ref_id: GRCh38_gencode49
+    modality: pacbio
+    fastq: fastq/pacbio/ENCFF563QZR.fastq.gz
+  - &pacbio_694
+    sample_id: ENCFF694DIE
+    ref_id: GRCh38_gencode49
+    modality: pacbio
+    fastq: fastq/pacbio/ENCFF694DIE.fastq.gz
+
+  # RefSeq copies.
+  - {<<: *sr_307903, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_307911, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_315323, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_315334, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_387661, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_534291, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_534307, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_534319, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_545695, ref_id: GRCh38_refseq_p14}
+  - {<<: *sr_545723, ref_id: GRCh38_refseq_p14}
+  - {<<: *cdna_023, ref_id: GRCh38_refseq_p14}
+  - {<<: *cdna_263, ref_id: GRCh38_refseq_p14}
+  - {<<: *cdna_na12878, ref_id: GRCh38_refseq_p14}
+  - {<<: *cdna_sgnex, ref_id: GRCh38_refseq_p14}
+  - {<<: *drna_na12878, ref_id: GRCh38_refseq_p14}
+  - {<<: *drna_155, ref_id: GRCh38_refseq_p14}
+  - {<<: *drna_771, ref_id: GRCh38_refseq_p14}
+  - {<<: *drna_sgnex, ref_id: GRCh38_refseq_p14}
+  - {<<: *pacbio_450, ref_id: GRCh38_refseq_p14}
+  - {<<: *pacbio_370, ref_id: GRCh38_refseq_p14}
+  - {<<: *pacbio_563, ref_id: GRCh38_refseq_p14}
+  - {<<: *pacbio_694, ref_id: GRCh38_refseq_p14}
+
+  # Ensembl copies.
+  - {<<: *sr_307903, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_307911, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_315323, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_315334, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_387661, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_534291, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_534307, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_534319, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_545695, ref_id: GRCh38_ensembl115}
+  - {<<: *sr_545723, ref_id: GRCh38_ensembl115}
+  - {<<: *cdna_023, ref_id: GRCh38_ensembl115}
+  - {<<: *cdna_263, ref_id: GRCh38_ensembl115}
+  - {<<: *cdna_na12878, ref_id: GRCh38_ensembl115}
+  - {<<: *cdna_sgnex, ref_id: GRCh38_ensembl115}
+  - {<<: *drna_na12878, ref_id: GRCh38_ensembl115}
+  - {<<: *drna_155, ref_id: GRCh38_ensembl115}
+  - {<<: *drna_771, ref_id: GRCh38_ensembl115}
+  - {<<: *drna_sgnex, ref_id: GRCh38_ensembl115}
+  - {<<: *pacbio_450, ref_id: GRCh38_ensembl115}
+  - {<<: *pacbio_370, ref_id: GRCh38_ensembl115}
+  - {<<: *pacbio_563, ref_id: GRCh38_ensembl115}
+  - {<<: *pacbio_694, ref_id: GRCh38_ensembl115}

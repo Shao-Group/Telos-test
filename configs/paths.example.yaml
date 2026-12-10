@@ -1,8 +1,8 @@
 # Copy to configs/paths.yaml (gitignored) and edit for your machine.
 # Relative paths are resolved against the repository root.
 
-# Bundles after Snakemake (see docs/DATA.md), or any existing bundle tree:
-bundles_root: data/bundles
+# Complete human paper bundles after Snakemake (see docs/REPRODUCE.md):
+bundles_root: data/paper_bundles
 genome_root: genome
 fastq_root: fastq
 
@@ -23,4 +23,5 @@ gffcompare_bin: gffcompare
 # Product Telos (sibling checkout is typical):
 backend: telos
 telos_checkout: ../Telos
-# telos_pin_sha: <optional commit SHA>
+# Record the compatible release commit and verify the checkout as documented.
+# telos_pin_sha: <Telos commit SHA>

@@ -1,10 +1,10 @@
 """
 Cross-species benchmark: **human GENCODE–trained** Telos models → predict on **mouse** bundles.
 
-Training is skipped; models are loaded from the Phase A shared-train tree produced by the
-human-only cross-annotation / novel Phase A pipeline:
+Training is skipped; models are loaded from a shared human GENCODE training tree produced by
+the cross-annotation or novel Phase A pipeline:
 
-    <human_phase_a_root>/_phase_a_shared_train/<data_type>__train_gencode/models/
+    <human_root>/<data_type>__train_gencode/models/
 
 Mouse inputs are expected under ``<mouse_bundle_root>/<data_type>/`` (same layout as ``rnaseq_pipeline``):
 
@@ -19,12 +19,12 @@ artifacts differ per ``(data_type, train_gencode)``.
 Usage (from repo root)::
 
     PYTHONPATH=src python src/experiments/mouse_cross_species_human_gencode_train.py \\
-      --human-phase-a-root runs/novel_phase_a_cross_annotation
+      --human-root runs/cross_annotation_repro/_cross_annotation_shared_train
 
 Optional::
 
     PYTHONPATH=src python src/experiments/mouse_cross_species_human_gencode_train.py \\
-      --human-phase-a-root runs/novel_phase_a_cross_annotation \\
+      --human-root runs/cross_annotation_repro/_cross_annotation_shared_train \\
       --outdir runs/mouse_cross_species_gencode \\
       --mouse-bundle-root data/mouse \\
       --mouse-ref-gtf genome/mouse/gencode.vM38.primary_assembly.basic.annotation.gtf \\
