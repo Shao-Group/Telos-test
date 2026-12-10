@@ -5,6 +5,7 @@ Usage::
 
   PYTHONPATH=src python -m telos_repro.plotting.plot_experiments mouse
   PYTHONPATH=src python -m telos_repro.plotting.plot_experiments tissue
+  PYTHONPATH=src python -m telos_repro.plotting.plot_experiments mouse-tissue
   PYTHONPATH=src python -m telos_repro.plotting.plot_experiments cross-annotation
   PYTHONPATH=src python -m telos_repro.plotting.plot_experiments novel-phase-a-cross
   PYTHONPATH=src python -m telos_repro.plotting.plot_experiments refseq-novel
@@ -30,6 +31,7 @@ from telos_repro.plotting.grouped_aupr_bars import (
     load_benchmark_summaries,
     load_novel_summary,
     plot_benchmark_aupr_bars,
+    plot_benchmark_aupr_bars_side_by_side,
     plot_cross_annotation_per_dataset_bars,
     plot_novel_per_dataset_bars,
 )
@@ -100,6 +102,26 @@ def run_tissue(root: Path, outdir: Path) -> None:
     )
 
 
+MOUSE_TISSUE_COLUMN_TITLES: tuple[str, str] = ("(a) Mouse-Test", "(b) Tissue-Test")
+
+
+def run_mouse_tissue(mouse_root: Path, tissue_root: Path, outdir: Path) -> None:
+    """Paper figure: mouse (left) and tissue (right) AUPR bars in one compact PDF."""
+    mouse = load_benchmark_summaries(
+        mouse_root, row_filter=lambda d: _filter_train_test(d, "gencode", "mouse")
+    )
+    tissue = load_benchmark_summaries(
+        tissue_root, row_filter=lambda d: _filter_train_test(d, "gencode", "tissue")
+    )
+    plot_benchmark_aupr_bars_side_by_side(
+        [
+            (MOUSE_TISSUE_COLUMN_TITLES[0], mouse, MOUSE_DATASET_GROUP_TITLES),
+            (MOUSE_TISSUE_COLUMN_TITLES[1], tissue, TISSUE_DATASET_GROUP_TITLES),
+        ],
+        outdir / "aupr_bars_mouse_tissue.pdf",
+    )
+
+
 def run_cross_annotation(root: Path, outdir: Path, pairings: tuple[str, ...]) -> None:
     df = load_benchmark_summaries(root)
     for pairing in pairings:
@@ -157,6 +179,10 @@ def main(argv: list[str] | None = None) -> int:
 
     pt = sub.add_parser("tissue", help="Human GENCODE → tissue benchmarks")
     pt.add_argument("--root", type=Path, default=Path("runs/tissue_human_gencode"))
+
+    pmt = sub.add_parser("mouse-tissue", help="Mouse | tissue AUPR bars side by side (one PDF)")
+    pmt.add_argument("--mouse-root", type=Path, default=Path("runs/mouse_cross_species_gencode"))
+    pmt.add_argument("--tissue-root", type=Path, default=Path("runs/tissue_human_gencode"))
 
     pc = sub.add_parser("cross-annotation", help="Cross-annotation pairing bar plots")
     pc.add_argument("--root", type=Path, default=Path("runs/cross_annotation_repro"))
@@ -223,6 +249,10 @@ def main(argv: list[str] | None = None) -> int:
         out = _plot_v2_outdir(root, out_override)
         run_tissue(root, out)
         print(f"[telos_repro] tissue -> {out}")
+    elif args.mode == "mouse-tissue":
+        out = out_override or (DEFAULT_PLOT_V2_ROOT / "mouse_tissue").resolve()
+        run_mouse_tissue(args.mouse_root.resolve(), args.tissue_root.resolve(), out)
+        print(f"[telos_repro] mouse-tissue -> {out}")
     elif args.mode == "cross-annotation":
         root = args.root.resolve()
         out = _plot_v2_outdir(root, out_override)
@@ -254,25 +284,35 @@ def main(argv: list[str] | None = None) -> int:
         croot = args.cross_root.resolve()
         firoot = args.fi_root.resolve()
         wroot = args.window_root.resolve()
-        run_mouse(mroot, _plot_v2_outdir(mroot, out_override))
-        run_tissue(troot, _plot_v2_outdir(troot, out_override))
+
+        def all_out(root: Path, name: str | None = None) -> Path:
+            if out_override is None:
+                return _plot_v2_outdir(root, None)
+            return (out_override / (name or root.name)).resolve()
+
+        run_mouse(mroot, all_out(mroot))
+        run_tissue(troot, all_out(troot))
+        run_mouse_tissue(mroot, troot, all_out(mroot, "mouse_tissue"))
         run_cross_annotation(
             croot,
-            _plot_v2_outdir(croot, out_override),
+            all_out(croot),
             tuple(DEFAULT_CROSS_PAIRINGS),
         )
-        novel_out = out_override or (DEFAULT_PLOT_V2_ROOT / "refseq_novel_eval").resolve()
+        novel_out = all_out(args.novel_reports.resolve().parent, "refseq_novel_eval")
         run_refseq_novel(args.novel_reports.resolve(), novel_out, facet=True)
         run_feature_importance(
             firoot,
-            out_override or (DEFAULT_PLOT_V2_ROOT / firoot.name).resolve(),
+            all_out(firoot),
             top_n=args.top_n,
         )
         run_window_sweep(
             wroot,
-            out_override or (DEFAULT_PLOT_V2_ROOT / wroot.name).resolve(),
+            all_out(wroot),
         )
-        print(f"[telos_repro] all figures under {DEFAULT_PLOT_V2_ROOT.resolve()}")
+        print(
+            f"[telos_repro] all figures under "
+            f"{(out_override or DEFAULT_PLOT_V2_ROOT).resolve()}"
+        )
     else:
         raise SystemExit(f"Unknown mode: {args.mode}")
 

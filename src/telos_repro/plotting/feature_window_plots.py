@@ -39,21 +39,21 @@ from telos_repro.plotting.grouped_aupr_bars import (
 
 _BAR_DPI = 300
 _FONT_TICK = 14
-_FONT_FEATURE_Y = 11
-_FONT_LEGEND = 15
+_FONT_FEATURE_Y = 12
+_FONT_LEGEND = 20
 _FONT_XLABEL = 14
 _FONT_MODALITY = 15
 _FONT_SECTION = 16
 _FI_SITE_TYPES = ("TSS", "TES")
 
 # Feature-importance stacked bars (4 rows × 2 cols). Layout mirrors grouped_aupr_bars stacked panels.
-_FI_STACKED_FIG_W = 12.0  # figure width (inches)
-_FI_STACKED_PANEL_H = 3.4  # height per data-type row (inches); increase if bars or x ticks feel cramped
-_FI_STACKED_FIG_PAD = 0.6  # extra figure height (inches) above row sum for legend margin
-_FI_STACKED_LEFT = _STACKED_LEFT  # left margin; room for shared y-label + second-column row labels
+_FI_STACKED_FIG_W = 10.0  # figure width (inches)
+_FI_STACKED_PANEL_H = 2.9  # height per data-type row (inches); increase if bars or x ticks feel cramped
+_FI_STACKED_FIG_PAD = 1.0  # extra figure height (inches) above row sum for legend margin
+_FI_STACKED_LEFT = 0.16  # left margin; room for shared y-label + second-column row labels
 _FI_STACKED_RIGHT = 0.99  # right margin
 _FI_STACKED_BOTTOM = 0.10  # bottom margin; room for lowest row's rotated feature tick labels
-_FI_STACKED_TOP = 0.88  # top of axes area; lower = more gap between legend and panels
+_FI_STACKED_TOP = 0.89  # top of axes area; lower = more gap between legend and panels
 _FI_STACKED_HSPACE = 0.85  # vertical gap between data-type rows (larger = more separation)
 _FI_STACKED_WSPACE = 0.22  # horizontal gap between TSS and TES columns
 _FI_STACKED_LEGEND_Y = 0.995  # legend anchor y in figure coords (higher = closer to page top)
@@ -62,12 +62,13 @@ _FI_STACKED_YLABEL = "Mean normalized importance"  # shared figure-level y-label
 _FI_VBAR_WIDTH = 0.72  # bar width in category units (0–1 scale on x positions)
 
 FI_GROUP_COLORS = {
-    "read_alignment": "#4C78A8",
-    "soft_clip": "#72B7B2",
-    "nucleotide_composition": "#B279A2",
-    "k3_statistics": "#F58518",
-    "kmer_counts": "#FF9DA6",
-    "other": "#9D9D9D",
+    # Okabe-Ito (colorblind-safe)
+    "read_alignment": "#0072B2",
+    "soft_clip": "#56B4E9",
+    "nucleotide_composition": "#CC79A7",
+    "k3_statistics": "#E69F00",
+    "kmer_counts": "#009E73",
+    "other": "#999999",
 }
 
 FI_GROUP_LABELS = {
@@ -91,7 +92,7 @@ _FI_HEATMAP_HSPACE = 0.34
 _FI_SECTION_TOP_PAD = 0.022
 _FI_HEATMAP_FEATURE_FONT = 10
 _FI_HEATMAP_MODALITY_FONT = 14
-_STACKED_TOP = 0.90
+_STACKED_TOP = 0.84
 
 WINDOW_METRIC_ROWS: tuple[tuple[str, str, str, str, str], ...] = (
     ("stage1_tss", "TSS", "stage1_test_aupr_tss_rf", "stage1_test_aupr_tss_xgb", "stage1_test_aupr_tss_baseline"),
@@ -400,11 +401,15 @@ def plot_feature_importance_heatmap(
         tbl.to_csv(out_pdf.with_suffix(".csv"), index=False, sep="\t")
 
 
-def _fi_stacked_legend(fig: plt.Figure) -> None:
-    """Feature-group legend in the top figure margin (mirrors grouped_aupr_bars ``_figure_legend``)."""
+def _fi_stacked_legend(fig: plt.Figure, groups: set[str] | None = None) -> None:
+    """Feature-group legend in the top figure margin (mirrors grouped_aupr_bars ``_figure_legend``).
+
+    Only groups that occur in the data (``groups``) are listed, so no empty legend entries.
+    """
     handles = [
         mpatches.Patch(color=FI_GROUP_COLORS[g], label=FI_GROUP_LABELS.get(g, g))
         for g in STAGE1_FEATURE_GROUP_ORDER
+        if groups is None or g in groups
     ]
     fig.legend(
         handles=handles,
@@ -412,9 +417,9 @@ def _fi_stacked_legend(fig: plt.Figure) -> None:
         bbox_to_anchor=(0.5, _FI_STACKED_LEGEND_Y),
         bbox_transform=fig.transFigure,
         ncol=3,
-        fontsize=_FONT_LEGEND,
+        fontsize=_FONT_LEGEND - 2,
         frameon=True,
-        columnspacing=_LEGEND_COLUMNSPACING,
+        columnspacing=1.2,
         handletextpad=_LEGEND_HANDLETEXTPAD,
         handlelength=1.6,
         borderaxespad=0.0,
@@ -522,12 +527,12 @@ def plot_feature_importance_stacked(
         hspace=_FI_STACKED_HSPACE,
         wspace=_FI_STACKED_WSPACE,
     )
-    _add_figure_side_ylabel(fig, _FI_STACKED_YLABEL)
+    _add_figure_side_ylabel(fig, _FI_STACKED_YLABEL, x=0.018)
     for i, dt in enumerate(DATA_TYPE_PLOT_ORDER):
         ax0 = axes[i, 0]
         if ax0.get_visible():
-            _add_metric_row_label_fig(fig, ax0, DATA_TYPE_TITLE.get(dt, dt))
-    _fi_stacked_legend(fig)
+            _add_metric_row_label_fig(fig, ax0, DATA_TYPE_TITLE.get(dt, dt), x=0.05)
+    _fi_stacked_legend(fig, set(long_df["group"].astype(str)) if "group" in long_df.columns else None)
 
     out_pdf = _pdf_path(out_path)
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
@@ -583,7 +588,7 @@ def plot_window_sweep_stacked(df: pd.DataFrame, out_path: Path) -> None:
     fig, axes = plt.subplots(
         n_metrics,
         n_dt,
-        figsize=(3.2 * n_dt, 3.0 * n_metrics),
+        figsize=(2.6 * n_dt, 2.4 * n_metrics),
         dpi=_BAR_DPI,
         sharex="col",
     )
@@ -630,7 +635,7 @@ def plot_window_sweep_stacked(df: pd.DataFrame, out_path: Path) -> None:
                 )
 
     _figure_legend(fig)
-    fig.subplots_adjust(left=0.14, right=0.99, bottom=0.08, top=_STACKED_TOP, hspace=0.35, wspace=0.28)
+    fig.subplots_adjust(left=0.16, right=0.99, bottom=0.09, top=_STACKED_TOP, hspace=0.30, wspace=0.38)
     for i, (_stem, row_lbl, *_cols) in enumerate(WINDOW_METRIC_ROWS):
         ax0 = axes[i, 0]
         if ax0.get_visible():

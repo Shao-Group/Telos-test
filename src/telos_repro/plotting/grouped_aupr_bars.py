@@ -24,6 +24,7 @@ from telos_repro.plotting.v1_style_labels import (
     annotate_v1_labels,
     expected_panel_size,
     row_matches_tool_panel,
+    sort_index_v1,
 )
 
 # gtfcuff transcript PR AUC integrates recall(%)×precision(%); v1 normalizes by 10000 to 0–1 AuPR.
@@ -93,6 +94,20 @@ DEFAULT_PLOT_V2_ROOT = Path("plot_v2")
 MODEL_BASELINE_LABEL = "Baseline"
 MODEL_RF_LABEL = "Telos-RF"
 MODEL_XGB_LABEL = "Telos-XGB"
+
+
+# LaTeX look without a TeX install: matplotlib ships the Computer Modern TTFs.
+# Applied via ``plt.rc_context`` to the AUPR bar figures only.
+LATEX_FONT_RC: dict[str, Any] = {
+    "font.family": "serif",
+    "font.serif": ["cmr10"],
+    "mathtext.fontset": "cm",
+    "axes.formatter.use_mathtext": True,
+    "pdf.fonttype": 42,
+    "hatch.linewidth": 0.6,
+}
+# cmr10 has no bold face; select Computer Modern Bold explicitly.
+_BOLD: dict[str, Any] = {"fontfamily": "cmb10"}
 
 
 def apply_plot_style() -> None:
@@ -275,29 +290,30 @@ _BAR_INCHES_PER_XUNIT = 0.38
 _STACKED_HSPACE = 0.22
 _STACKED_PANEL_H = 3.4
 _STACKED_LEFT = 0.14
-_AUPR_YLABEL_FIG = "Area Under Precision–Recall Curve (AuPR)"
+_AUPR_YLABEL_FIG = "Area Under Precision-Recall Curve (AuPR)"
 _AUPR_LABEL_X = 0.028
 # Metric/panel column (TSS / TES / Transcript): left of y-tick labels (figure coords, ha=left).
 _METRIC_LABEL_INSET = 0.3
 _METRIC_LABEL_X = 0.058
 _LEGEND_FIG_Y = 0.98
-_STACKED_TOP = 0.90
+_STACKED_TOP = 0.86
 _GROUP_LABEL_Y = 1.015
 # v1 shifts "Short Reads" left for wide SR blocks (9 datasets); not for 2–3 aggregated bars.
 _SR_GROUP_LABEL_SHIFT_MIN_SIZE = 6
 _SR_GROUP_LABEL_SHIFT_X = 2.2 * _BAR_SPACING_FACTOR
-_FONT_GROUP_TOP = 13
-_FONT_AUPR_LABEL = 15
-_FONT_METRIC_LABEL = 15
-_FONT_XTICK = 12
-_FONT_YTICK = 12
-_FONT_LEGEND = 15
+_FONT_GROUP_TOP = 16
+_FONT_AUPR_LABEL = 18
+_FONT_METRIC_LABEL = 18
+_FONT_XTICK = 15
+_FONT_YTICK = 14
+_FONT_LEGEND = 20
 _LEGEND_COLUMNSPACING = 2.4
 _LEGEND_HANDLETEXTPAD = 1.0
 
-COLOR_BASELINE = "#1f77b4"
-COLOR_TELOS_RF = "#ff7f0e"
-COLOR_TELOS_XGB = "#2ca02c"
+# Colorblind-safe (Okabe-Ito orange/blue on grey); no red/green pairing.
+COLOR_BASELINE = "#BBBBBB"
+COLOR_TELOS_RF = "#E69F00"
+COLOR_TELOS_XGB = "#0072B2"
 
 METRIC_ROW_LABEL: dict[str, str] = {
     "stage1_tss": "TSS",
@@ -388,6 +404,8 @@ def _add_group_labels_top(
     x_pos: np.ndarray,
     *,
     group_title_overrides: dict[str, str] | None = None,
+    fontsize: float = _FONT_GROUP_TOP,
+    sr_shift: bool = True,
 ) -> None:
     """Data-type block titles above the plot (PacBio / cDNA / dRNA / Short Reads)."""
     group_col = "v1_group" if "v1_group" in ordered.columns else "data_type"
@@ -399,7 +417,7 @@ def _add_group_labels_top(
         if size == 0:
             continue
         mid = (float(x_pos[pos]) + float(x_pos[pos + size - 1])) / 2.0
-        if str(grp_key) in ("srr", "sr") and size >= _SR_GROUP_LABEL_SHIFT_MIN_SIZE:
+        if sr_shift and str(grp_key) in ("srr", "sr") and size >= _SR_GROUP_LABEL_SHIFT_MIN_SIZE:
             mid -= _SR_GROUP_LABEL_SHIFT_X
         title = overrides.get(str(grp_key).lower()) or _group_title_for_key(str(grp_key))
         ax.text(
@@ -409,8 +427,8 @@ def _add_group_labels_top(
             transform=ax.get_xaxis_transform(),
             ha="center",
             va="bottom",
-            fontsize=_FONT_GROUP_TOP,
-            fontweight="bold",
+            fontsize=fontsize,
+            **_BOLD,
             clip_on=False,
         )
         pos += size
@@ -443,11 +461,10 @@ def _bar_figsize(n_clusters: int, x_pos: np.ndarray | None = None) -> tuple[floa
     return (w, h)
 
 
-def _lock_xaxis(ax: plt.Axes, x_pos: np.ndarray) -> None:
+def _lock_xaxis(ax: plt.Axes, x_pos: np.ndarray, pad: float = 0.75 * _BAR_SPACING_FACTOR) -> None:
     """Prevent tight_layout / savefig from collapsing the spaced x-axis to ~0–1."""
     if len(x_pos) == 0:
         return
-    pad = 0.75 * _BAR_SPACING_FACTOR
     ax.set_xlim(float(x_pos[0]) - pad, float(x_pos[-1]) + pad)
     ax.set_autoscale_on(False)
     ax.autoscale(enable=False, axis="x")
@@ -508,9 +525,9 @@ def _stacked_bottom_margin(n_clusters: int, *, single_line_xticks: bool = False)
     return 0.18
 
 
-def _add_figure_side_ylabel(fig: plt.Figure, text: str) -> None:
+def _add_figure_side_ylabel(fig: plt.Figure, text: str, x: float = _AUPR_LABEL_X) -> None:
     fig.text(
-        _AUPR_LABEL_X,
+        x,
         0.5,
         text,
         transform=fig.transFigure,
@@ -522,8 +539,8 @@ def _add_figure_side_ylabel(fig: plt.Figure, text: str) -> None:
     )
 
 
-def _add_figure_aupr_ylabel(fig: plt.Figure) -> None:
-    _add_figure_side_ylabel(fig, _AUPR_YLABEL_FIG)
+def _add_figure_aupr_ylabel(fig: plt.Figure, x: float = _AUPR_LABEL_X) -> None:
+    _add_figure_side_ylabel(fig, _AUPR_YLABEL_FIG, x)
 
 
 def _pdf_output_path(path: Path) -> Path:
@@ -538,13 +555,15 @@ def _aupr_ylim_max(base_v: np.ndarray, rf_v: np.ndarray, xgb_v: np.ndarray) -> f
     return float(vals.max())*1.1
 
 
-def _add_metric_row_label_fig(fig: plt.Figure, ax: plt.Axes, text: str) -> None:
+def _add_metric_row_label_fig(
+    fig: plt.Figure, ax: plt.Axes, text: str, x: float = _METRIC_LABEL_X
+) -> None:
     """Second y-label column (TSS / assembler panel), just right of the y-axis."""
     if not text.strip():
         return
     pos = ax.get_position()
     fig.text(
-        _METRIC_LABEL_X,
+        x,
         pos.y0 + pos.height * 0.5,
         text.strip(),
         transform=fig.transFigure,
@@ -552,7 +571,7 @@ def _add_metric_row_label_fig(fig: plt.Figure, ax: plt.Axes, text: str) -> None:
         va="center",
         ha="left",
         fontsize=_FONT_METRIC_LABEL,
-        fontweight="bold"
+        **_BOLD,
     )
 
 
@@ -562,6 +581,10 @@ def _plot_three_bars_at_positions(
     base_v: np.ndarray,
     rf_v: np.ndarray,
     xgb_v: np.ndarray,
+    *,
+    bar_width: float = _BAR_WIDTH,
+    shift: float = 0.0,
+    hatch: str | None = None,
 ) -> None:
     """Draw baseline / Telos-RF / Telos-XGB clusters at spaced x positions."""
     n = len(x_pos)
@@ -573,9 +596,10 @@ def _plot_three_bars_at_positions(
     n_cat = len(categories)
     for idx, (values, color, alpha) in enumerate(categories):
         offsets = [
-            float(x_pos[i]) + (idx - (n_cat - 1) / 2) * _BAR_WIDTH for i in range(n)
+            float(x_pos[i]) + shift + (idx - (n_cat - 1) / 2) * bar_width for i in range(n)
         ]
-        ax.bar(offsets, values, width=_BAR_WIDTH, color=color, alpha=alpha)
+        hatch_kw = {"hatch": hatch, "edgecolor": "white", "linewidth": 0} if hatch else {}
+        ax.bar(offsets, values, width=bar_width, color=color, alpha=alpha, **hatch_kw)
 
 
 @dataclass(frozen=True)
@@ -598,6 +622,7 @@ def _decorate_panel_groups(
     *,
     draw_group_titles: bool,
     group_title_overrides: dict[str, str] | None = None,
+    **group_title_kw: Any,
 ) -> None:
     group_col = "v1_group" if "v1_group" in ordered.columns else "data_type"
     group_sizes = [
@@ -609,7 +634,7 @@ def _decorate_panel_groups(
         ax.axvline(sep_x, color="#888888", linestyle="--", linewidth=1.5, alpha=0.85, zorder=0)
     if draw_group_titles:
         _add_group_labels_top(
-            ax, ordered, x_pos, group_title_overrides=group_title_overrides
+            ax, ordered, x_pos, group_title_overrides=group_title_overrides, **group_title_kw
         )
 
 
@@ -621,8 +646,13 @@ def _render_panel_on_ax(
     show_xticklabels: bool,
     draw_group_titles: bool = False,
     ylim_max: float | None = None,
+    bar_width: float = _BAR_WIDTH,
+    x_pad: float = 0.75 * _BAR_SPACING_FACTOR,
+    group_title_kw: dict[str, Any] | None = None,
 ) -> None:
-    _plot_three_bars_at_positions(ax, x_pos, panel.base_v, panel.rf_v, panel.xgb_v)
+    _plot_three_bars_at_positions(
+        ax, x_pos, panel.base_v, panel.rf_v, panel.xgb_v, bar_width=bar_width
+    )
     if panel.ordered is not None and not panel.ordered.empty:
         _decorate_panel_groups(
             ax,
@@ -630,12 +660,13 @@ def _render_panel_on_ax(
             x_pos,
             draw_group_titles=draw_group_titles,
             group_title_overrides=panel.group_title_overrides,
+            **(group_title_kw or {}),
         )
     ymax = float(ylim_max) if ylim_max is not None else _aupr_ylim_max(
         panel.base_v, panel.rf_v, panel.xgb_v
     )
     ax.set_ylim(0.0, ymax)
-    _lock_xaxis(ax, x_pos)
+    _lock_xaxis(ax, x_pos, x_pad)
     ax.set_ylabel("")
     ax.tick_params(axis="y", labelsize=_FONT_YTICK)
     ax.grid(axis="y", linestyle=":", alpha=0.3, linewidth=0.6)
@@ -646,6 +677,7 @@ def _render_panel_on_ax(
         ax.tick_params(axis="x", labelbottom=False)
 
 
+@plt.rc_context(LATEX_FONT_RC)
 def draw_stacked_bar_panels(
     panels: list[BarPanel],
     out_path: Path,
@@ -697,8 +729,212 @@ def draw_stacked_bar_panels(
     _figure_legend(fig)
     pdf_path = _pdf_output_path(out_path)
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(pdf_path, format="pdf", bbox_inches="tight", pad_inches=0.05)
+    plt.close(fig)
+
+
+# --- Compact layouts for the paper (merged mouse|tissue, StringTie+other per dataset) ---
+
+# Side-by-side columns (mouse | tissue): tight clusters, wide bars.
+_SBS_SPACING = 1.0
+_SBS_BAR_WIDTH = 0.2
+_SBS_X_PAD = 0.6
+_SBS_COL_W = 5.6
+_SBS_PANEL_H = 2.3
+_SBS_GROUP_FONT = 10.5
+
+# Paired tool triplets per dataset: StringTie (solid) | IsoQuant/Scallop2 (hatched).
+_PAIR_BAR_WIDTH = 0.125
+_PAIR_GAP = 0.03
+_PAIR_X_PAD = 0.6
+_PAIR_FIG_W = 12.0
+_PAIR_PANEL_H = 2.7
+OTHER_TOOL_HATCH = "////"
+OTHER_TOOL_LABEL = "IsoQuant / Scallop2"
+_TOOL_KEY_COLOR = "#8c8c8c"
+
+
+def _left_labels_compact(fig: plt.Figure, axes_left: list[plt.Axes], row_labels: list[str]) -> None:
+    """AuPR label + bold row labels at fixed inch offsets left of the first axes column."""
+    fig_w = fig.get_size_inches()[0]
+    x0 = axes_left[0].get_position().x0
+    _add_figure_aupr_ylabel(fig, x0 - 1.0 / fig_w)
+    for ax, label in zip(axes_left, row_labels):
+        _add_metric_row_label_fig(fig, ax, label, x0 - 0.85 / fig_w)
+
+
+def _figure_legend_compact(fig: plt.Figure, *, tool_key: bool = False, y: float = _LEGEND_FIG_Y) -> None:
+    from matplotlib.patches import Patch
+
+    handles = [
+        Patch(facecolor=COLOR_BASELINE, alpha=0.9, label=MODEL_BASELINE_LABEL),
+        Patch(facecolor=COLOR_TELOS_RF, alpha=0.9, label=MODEL_RF_LABEL),
+        Patch(facecolor=COLOR_TELOS_XGB, alpha=0.9, label=MODEL_XGB_LABEL),
+    ]
+    if tool_key:
+        handles += [
+            Patch(facecolor=_TOOL_KEY_COLOR, label="StringTie"),
+            Patch(
+                facecolor=_TOOL_KEY_COLOR,
+                hatch=OTHER_TOOL_HATCH,
+                edgecolor="white",
+                linewidth=0,
+                label=OTHER_TOOL_LABEL,
+            ),
+        ]
+    fig.legend(
+        handles=handles,
+        loc="upper center",
+        bbox_to_anchor=(0.5, y),
+        bbox_transform=fig.transFigure,
+        fontsize=_FONT_LEGEND - 1,
+        ncol=len(handles),
+        frameon=True,
+        columnspacing=1.6,
+        handletextpad=0.6,
+        handlelength=1.6,
+        borderaxespad=0.0,
+    )
+
+
+@plt.rc_context(LATEX_FONT_RC)
+def draw_side_by_side_bar_panels(
+    columns: list[tuple[str, list[BarPanel]]],
+    out_path: Path,
+) -> None:
+    """Columns of stacked panels (e.g. Mouse-Test | Tissue-Test) in one compact PDF."""
+    columns = [(t, p) for t, p in columns if p]
+    if not columns:
+        return
+    n_rows = max(len(p) for _, p in columns)
+    n_cols = len(columns)
+    fig_w = _SBS_COL_W * n_cols + 1.3
+    fig_h = _SBS_PANEL_H * n_rows + 2.2
+    fig, axes = plt.subplots(n_rows, n_cols, figsize=(fig_w, fig_h), dpi=_BAR_DPI, squeeze=False)
+    fig.subplots_adjust(
+        left=1.3 / fig_w, right=0.99, bottom=1.0 / fig_h, top=1.0 - 1.2 / fig_h,
+        hspace=0.15, wspace=0.13,
+    )
+
+    for c, (title, panels) in enumerate(columns):
+        x_pos = np.arange(len(panels[0].labels), dtype=float) * _SBS_SPACING
+        for r in range(n_rows):
+            ax = axes[r][c]
+            if r >= len(panels):
+                ax.set_visible(False)
+                continue
+            _render_panel_on_ax(
+                ax,
+                x_pos,
+                panels[r],
+                show_xticklabels=(r == len(panels) - 1),
+                draw_group_titles=(r == 0),
+                bar_width=_SBS_BAR_WIDTH,
+                x_pad=_SBS_X_PAD,
+                group_title_kw={"fontsize": _SBS_GROUP_FONT},
+            )
+        top_pos = axes[0][c].get_position()
+        fig.text(
+            (top_pos.x0 + top_pos.x1) / 2.0,
+            1.0 - 0.75 / fig_h,
+            title,
+            ha="center",
+            va="bottom",
+            fontsize=_FONT_METRIC_LABEL,
+            **_BOLD,
+        )
+
+    first = columns[0][1]
+    _left_labels_compact(fig, [axes[r][0] for r in range(len(first))], [p.row_label for p in first])
+    _figure_legend_compact(fig, y=1.0 - 0.08 / fig_h)
+    pdf_path = _pdf_output_path(out_path)
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(pdf_path, format="pdf", bbox_inches=None)
     plt.close(fig)
+
+
+_PAIR_ID_COLS = ("v1_dataset_key", "v1_group", "dataset_label")
+
+
+def _paired_tool_frame(stringtie: pd.DataFrame | None, other: pd.DataFrame | None) -> pd.DataFrame:
+    """One row per dataset: ``*_st`` (StringTie) and ``*_ot`` (IsoQuant/Scallop2) scores."""
+    parts = [d for d in (stringtie, other) if d is not None and not d.empty]
+    ids = pd.concat([d[list(_PAIR_ID_COLS)] for d in parts]).drop_duplicates("v1_dataset_key")
+    ids = ids.assign(_ord=ids.apply(sort_index_v1, axis=1))
+    ids = ids.sort_values(["_ord", "dataset_label"], kind="stable").drop(columns="_ord")
+    out = ids.reset_index(drop=True)
+    for d, sfx in ((stringtie, "_st"), (other, "_ot")):
+        score_cols = ["baseline", "rf", "xgb"]
+        if d is None or d.empty:
+            for c in score_cols:
+                out[c + sfx] = np.nan
+            continue
+        sub = d[["v1_dataset_key", *score_cols]].rename(columns={c: c + sfx for c in score_cols})
+        out = out.merge(sub, on="v1_dataset_key", how="left")
+    return out
+
+
+@plt.rc_context(LATEX_FONT_RC)
+def draw_tool_paired_bar_panels(
+    rows: list[tuple[str, pd.DataFrame]],
+    out_path: Path,
+) -> None:
+    """
+    Stacked metric rows; per dataset two triplets: StringTie (solid) and
+    IsoQuant/Scallop2 (hatched). *rows* = ``[(row_label, _paired_tool_frame(...)), ...]``.
+    """
+    if not rows:
+        return
+    n = len(rows)
+    n_clusters = len(rows[0][1])
+    x_pos = np.arange(n_clusters, dtype=float)
+    half = 1.5 * _PAIR_BAR_WIDTH + _PAIR_GAP / 2.0
+    fig, axes_arr = plt.subplots(
+        n, 1, figsize=(_PAIR_FIG_W, _PAIR_PANEL_H * n + 1.6), dpi=_BAR_DPI, sharex=True
+    )
+    axes = [axes_arr] if n == 1 else list(axes_arr)
+    for i, (ax, (row_label, frame)) in enumerate(zip(axes, rows)):
+        st = [frame[f"{m}_st"].to_numpy(dtype=float) for m in ("baseline", "rf", "xgb")]
+        ot = [frame[f"{m}_ot"].to_numpy(dtype=float) for m in ("baseline", "rf", "xgb")]
+        _plot_three_bars_at_positions(ax, x_pos, *st, bar_width=_PAIR_BAR_WIDTH, shift=-half)
+        _plot_three_bars_at_positions(
+            ax, x_pos, *ot, bar_width=_PAIR_BAR_WIDTH, shift=half, hatch=OTHER_TOOL_HATCH
+        )
+        _decorate_panel_groups(ax, frame, x_pos, draw_group_titles=(i == 0), sr_shift=False)
+        ax.set_ylim(0.0, _aupr_ylim_max(np.concatenate(st), np.concatenate(ot), np.array([])))
+        _lock_xaxis(ax, x_pos, _PAIR_X_PAD)
+        ax.tick_params(axis="y", labelsize=_FONT_YTICK)
+        ax.grid(axis="y", linestyle=":", alpha=0.3, linewidth=0.6)
+        if i == n - 1:
+            ax.set_xticks(list(x_pos))
+            ax.set_xticklabels(
+                frame["dataset_label"].tolist(), rotation=45, ha="right", fontsize=_FONT_XTICK
+            )
+        else:
+            ax.tick_params(axis="x", labelbottom=False)
+    fig_w, fig_h = fig.get_size_inches()
+    fig.subplots_adjust(
+        left=1.2 / fig_w, right=0.99, bottom=1.5 / fig_h, top=1.0 - 0.95 / fig_h, hspace=0.12
+    )
+    _left_labels_compact(fig, axes, [label for label, _f in rows])
+    _figure_legend_compact(fig, tool_key=True, y=1.0 - 0.08 / fig_h)
+    pdf_path = _pdf_output_path(out_path)
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(pdf_path, format="pdf", bbox_inches=None)
+    plt.close(fig)
+
+
+def _draw_combined_tool_figure(
+    by_metric: dict[str, tuple[str, dict[str, pd.DataFrame]]],
+    out_path: Path,
+) -> None:
+    """*by_metric*: ``stem -> (row_label, {panel: ordered})`` in metric order."""
+    rows = [
+        (label, _paired_tool_frame(per_panel.get("stringtie"), per_panel.get("other")))
+        for label, per_panel in by_metric.values()
+        if per_panel
+    ]
+    draw_tool_paired_bar_panels(rows, out_path)
 
 
 def order_scores_for_v1_tool_panel(scores: pd.DataFrame, *, panel: str) -> pd.DataFrame:
@@ -757,6 +993,7 @@ def plot_cross_annotation_per_dataset_bars(
         stale_tx.unlink()
     long_rows: list[dict[str, Any]] = []
     n_exp = expected_panel_size()
+    by_metric: dict[str, tuple[str, dict[str, pd.DataFrame]]] = {}
 
     for panel in panels:
         stack_panels: list[BarPanel] = []
@@ -781,6 +1018,7 @@ def plot_cross_annotation_per_dataset_bars(
             ordered = ordered.copy()
             ordered["plot_panel"] = panel
             ordered.to_csv(outdir / f"aupr_per_dataset_{stem}__{panel}.tsv", sep="\t", index=False)
+            by_metric.setdefault(stem, (metric_row_label(stem, title), {}))[1][panel] = ordered
 
             stack_panels.append(
                 BarPanel(
@@ -815,6 +1053,9 @@ def plot_cross_annotation_per_dataset_bars(
 
         if stack_panels:
             draw_stacked_bar_panels(stack_panels, outdir / f"aupr_bars_{panel}.pdf")
+
+    # Paper layout: StringTie + IsoQuant/Scallop2 side by side per dataset in one PDF.
+    _draw_combined_tool_figure(by_metric, outdir / "aupr_bars_combined.pdf")
 
     if long_rows:
         pd.DataFrame.from_records(long_rows).to_csv(
@@ -860,12 +1101,59 @@ def plot_benchmark_aupr_bars(
     long_csv_name: str = "aupr_long.csv",
     group_title_overrides: dict[str, str] | None = None,
 ) -> None:
-    """Aggregate benchmark summaries; one stacked PNG (TSS / TES / transcript PR)."""
+    """Aggregate benchmark summaries; one stacked PDF (TSS / TES / transcript PR)."""
     outdir.mkdir(parents=True, exist_ok=True)
+    prefix = f"{file_prefix}_" if file_prefix else ""
+    stack_panels, long_parts = _benchmark_bar_panels(
+        df,
+        group_cols=group_cols,
+        metric_specs=metric_specs,
+        group_title_overrides=group_title_overrides,
+        tsv_dir=outdir,
+        tsv_prefix=prefix,
+    )
+
+    if stack_panels:
+        draw_stacked_bar_panels(stack_panels, outdir / f"{prefix}aupr_bars_stacked.pdf")
+
+    if long_parts:
+        pd.concat(long_parts, axis=0, ignore_index=True).to_csv(
+            outdir / long_csv_name, index=False
+        )
+
+
+def plot_benchmark_aupr_bars_side_by_side(
+    columns: list[tuple[str, pd.DataFrame, dict[str, str] | None]],
+    out_path: Path,
+    *,
+    metric_specs: tuple[BenchmarkMetricSpec, ...] = CORE_BENCHMARK_METRICS,
+) -> None:
+    """One compact PDF with one column per ``(title, summaries, group_title_overrides)``."""
+    cols = [
+        (
+            title,
+            _benchmark_bar_panels(
+                df, metric_specs=metric_specs, group_title_overrides=overrides
+            )[0],
+        )
+        for title, df, overrides in columns
+    ]
+    draw_side_by_side_bar_panels(cols, out_path)
+
+
+def _benchmark_bar_panels(
+    df: pd.DataFrame,
+    *,
+    group_cols: list[str] | None = None,
+    metric_specs: tuple[BenchmarkMetricSpec, ...] = CORE_BENCHMARK_METRICS,
+    group_title_overrides: dict[str, str] | None = None,
+    tsv_dir: Path | None = None,
+    tsv_prefix: str = "",
+) -> tuple[list[BarPanel], list[pd.DataFrame]]:
+    """Per-metric aggregated BarPanels (+ long-format parts); optional per-metric TSVs."""
     groups = group_cols or ["data_type", "assembler_id"]
     long_parts: list[pd.DataFrame] = []
     stack_panels: list[BarPanel] = []
-    prefix = f"{file_prefix}_" if file_prefix else ""
 
     for spec in metric_specs:
         stem, title, _crf, _cxgb, _cbase, _scale = spec
@@ -877,7 +1165,8 @@ def plot_benchmark_aupr_bars(
         if agg.empty:
             continue
         agg = sort_rows_for_plot(agg)
-        agg.to_csv(outdir / f"{prefix}aupr_agg_{stem}.tsv", sep="\t", index=False)
+        if tsv_dir is not None:
+            agg.to_csv(tsv_dir / f"{tsv_prefix}aupr_agg_{stem}.tsv", sep="\t", index=False)
         long_parts.append(_melt_agg_long(agg, stem, title, tuple(groups)))
 
         labels = [combo_label(r) for _, r in agg.iterrows()]
@@ -892,14 +1181,7 @@ def plot_benchmark_aupr_bars(
                 group_title_overrides=group_title_overrides,
             )
         )
-
-    if stack_panels:
-        draw_stacked_bar_panels(stack_panels, outdir / f"{prefix}aupr_bars_stacked.pdf")
-
-    if long_parts:
-        pd.concat(long_parts, axis=0, ignore_index=True).to_csv(
-            outdir / long_csv_name, index=False
-        )
+    return stack_panels, long_parts
 
 
 # --- RefSeq-novel eval adapter ---
@@ -1039,6 +1321,7 @@ def plot_novel_per_dataset_bars(
 
         long_rows: list[dict[str, Any]] = []
         n_exp = expected_panel_size()
+        by_metric: dict[str, tuple[str, dict[str, pd.DataFrame]]] = {}
 
         for panel in panels:
             stack_panels: list[BarPanel] = []
@@ -1072,6 +1355,7 @@ def plot_novel_per_dataset_bars(
                 ordered.to_csv(
                     facet_out / f"aupr_per_dataset_{stem}__{panel}.tsv", sep="\t", index=False
                 )
+                by_metric.setdefault(stem, (metric_row_label(stem, title), {}))[1][panel] = ordered
 
                 stack_panels.append(
                     BarPanel(
@@ -1107,6 +1391,8 @@ def plot_novel_per_dataset_bars(
 
             if stack_panels:
                 draw_stacked_bar_panels(stack_panels, facet_out / f"aupr_bars_{panel}.pdf")
+
+        _draw_combined_tool_figure(by_metric, facet_out / "aupr_bars_combined.pdf")
 
         if long_rows:
             csv_name = long_csv_name

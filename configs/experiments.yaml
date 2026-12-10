@@ -28,8 +28,10 @@ experiments:
     default_outdir: runs/mouse_cross_species_gencode
     golden_run_subdir: mouse_cross_species_gencode
     plot: mouse
-    default_args: []
-    notes: Needs --human-root pointing at shared GENCODE train models.
+    default_args:
+      - --human-root
+      - runs/cross_annotation_repro/_cross_annotation_shared_train
+    notes: Override --human-root when shared GENCODE models live elsewhere.
 
   tissue_human_gencode:
     description: Human GENCODE models → tissue benchmarks.
@@ -38,7 +40,10 @@ experiments:
     default_outdir: runs/tissue_human_gencode
     golden_run_subdir: tissue_human_gencode
     plot: tissue
-    notes: Needs --human-root pointing at shared GENCODE train models.
+    default_args:
+      - --human-root
+      - runs/cross_annotation_repro/_cross_annotation_shared_train
+    notes: Override --human-root when shared GENCODE models live elsewhere.
 
   human_gencode_feature_window:
     description: Stage I feature window_size sweep on human GENCODE bundles.
@@ -85,7 +90,7 @@ experiments:
     outdir_arg: null
     default_outdir: null
     summary_glob: null
-    notes: Typically takes --refs-index and --gffcompare-bin; see scripts/run_exp1.sh.
+    notes: Typically takes --refs-index and --gffcompare-bin; see docs/REPRODUCE.md.
 
 plots:
   cross_annotation:
@@ -95,6 +100,7 @@ plots:
     expected_outputs:
       - plot_v2/cross_annotation_repro/gencode__to__gencode/aupr_bars_stringtie.pdf
       - plot_v2/cross_annotation_repro/gencode__to__gencode/aupr_bars_other.pdf
+      - plot_v2/cross_annotation_repro/gencode__to__gencode/aupr_bars_combined.pdf
     default_args:
       - --root
       - runs/cross_annotation_repro
@@ -127,6 +133,18 @@ plots:
       - plot_v2/tissue_human_gencode/
     default_args:
       - --root
+      - runs/tissue_human_gencode
+
+  mouse_tissue:
+    description: Paper figure - mouse | tissue AUPR bars side by side in one PDF.
+    plot_mode: mouse-tissue
+    golden_figure_subdir: mouse_tissue
+    expected_outputs:
+      - plot_v2/mouse_tissue/aupr_bars_mouse_tissue.pdf
+    default_args:
+      - --mouse-root
+      - runs/mouse_cross_species_gencode
+      - --tissue-root
       - runs/tissue_human_gencode
 
   window:
@@ -164,3 +182,16 @@ plots:
     plot_mode: all
     expected_outputs:
       - plot_v2/
+    default_args:
+      - --cross-root
+      - runs/cross_annotation_repro
+      - --mouse-root
+      - runs/mouse_cross_species_gencode
+      - --tissue-root
+      - runs/tissue_human_gencode
+      - --novel-reports
+      - runs/refseq_novel_eval/reports
+      - --fi-root
+      - runs/stage1_feature_importance_gencode
+      - --window-root
+      - runs/human_gencode_feature_window
